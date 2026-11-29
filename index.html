@@ -13387,5 +13387,258 @@ openFoodDrink = function(id) {
 };
 </script>
 
+<script>
+const dartmoorTakeawayListings = {
+
+    "kempleys-catch": {
+        name: "Kempley's Catch",
+        location: "Okehampton",
+        address: "1 Kempley Road, Okehampton, Devon, EX20 1DS",
+        phone: "01837 52503",
+        description: "An independent traditional fish and chip shop in Okehampton, offering freshly prepared takeaway food with a small seating area.",
+        products: "Fish and chips, scampi, pies, sausages, battered favourites and traditional sides.",
+        openingHours: "Opening days and times vary. Check before travelling."
+    },
+
+    "famous-chippie": {
+        name: "The Famous Chippie",
+        location: "Horrabridge",
+        address: "17 Station Road, Horrabridge, Yelverton, Devon, PL20 7ST",
+        phone: "01822 854464",
+        description: "An independent fish and chip takeaway in Horrabridge, conveniently placed for visitors exploring the western side of Dartmoor.",
+        products: "Traditional fish and chips, battered fish, sausages, chips and takeaway favourites.",
+        openingHours: "Opening times vary by day. Check before visiting."
+    },
+
+    "red-mullet": {
+        name: "The Red Mullet",
+        location: "Ashburton",
+        address: "1 St Lawrence Lane, Ashburton, Devon, TQ13 7DD",
+        phone: "01364 652943",
+        description: "A traditional takeaway in Ashburton serving classic fish and chips alongside other popular quick meals.",
+        products: "Fish and chips, cod, chicken, burgers and takeaway sides.",
+        openingHours: "Generally opens for evening service. Check current times before travelling."
+    },
+
+    "roscos-pizza": {
+        name: "Rosco's Pizza & Takeaway",
+        location: "Tavistock",
+        address: "Unit 6B, Westbridge Industrial Estate, Tavistock, Devon, PL19 8DG",
+        phone: "07386 388003",
+        description: "An independent Tavistock takeaway specialising in freshly prepared pizzas and burgers.",
+        products: "Freshly made pizzas, speciality toppings, burgers and takeaway meals.",
+        openingHours: "Opening days and times vary. Check before ordering."
+    },
+
+    "happy-belly-bakery": {
+        name: "Happy Belly Bakery",
+        location: "Princetown",
+        address: "Unit RG13, Duchy Square Centre, Princetown, Devon, PL20 6QE",
+        phone: "",
+        description: "A small family-run bakery in Princetown producing sourdough bread and handmade baked treats, ideal for a quick stop while exploring Dartmoor.",
+        products: "Sourdough loaves, freshly baked bread, sweet treats and pastries.",
+        openingHours: "Wednesday to Friday, 10am–3pm. Saturday, 9am–3pm. Check before visiting."
+    },
+
+    "currant-bun": {
+        name: "The Currant Bun",
+        location: "Sourton, near Okehampton",
+        address: "Sourton Services, Sourton, Devon, near Okehampton",
+        phone: "07721 314657",
+        description: "A friendly roadside catering truck near Sourton Cross, providing a convenient food stop for travellers, walkers and visitors heading onto Dartmoor.",
+        products: "Breakfasts, hot food, sandwiches, snacks and refreshments.",
+        openingHours: "Generally daytime opening. Check locally for current hours."
+    }
+
+};
+
+
+function openTakeawayDetails(id) {
+
+    document.getElementById("attraction")?.remove();
+
+    const item = dartmoorTakeawayListings[id];
+    if (!item) return;
+
+    const page = document.createElement("section");
+    page.id = "attraction";
+
+    page.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:100;
+        background:#f6f4ed;
+        overflow-y:auto;
+        padding:25px;
+    `;
+
+    page.innerHTML = `
+        <button onclick="openFoodDrink('takeaways')"
+            style="padding:12px 20px;background:#19382e;
+            color:white;border:0;border-radius:7px;">
+            ← Back to Takeaways & Quick Bites
+        </button>
+
+        <div style="max-width:850px;margin:25px auto;
+            background:white;border-radius:14px;overflow:hidden;">
+
+            <div style="padding:25px;">
+
+                <h2 style="color:#19382e;">
+                    ${item.name}
+                </h2>
+
+                <p style="color:#987344;font-weight:bold;">
+                    ${item.location}, Dartmoor & Devon
+                </p>
+
+                <p>${item.description}</p>
+
+                <h3 style="color:#315a48;">
+                    What they serve
+                </h3>
+
+                <p>${item.products}</p>
+
+                <h3 style="color:#315a48;">
+                    Opening information
+                </h3>
+
+                <p>${item.openingHours}</p>
+
+                <h3 style="color:#315a48;">
+                    Contact
+                </h3>
+
+                ${item.phone ? `
+                    <p>
+                        <strong>Telephone:</strong>
+                        <a href="tel:${item.phone}"
+                            style="color:#315a48;">
+                            ${item.phone}
+                        </a>
+                    </p>
+                ` : ""}
+
+                <h3 style="color:#315a48;">
+                    Location
+                </h3>
+
+                <p>${item.address}</p>
+
+                <p style="margin-top:20px;">
+                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.name + " " + item.address)}"
+                        target="_blank" rel="noopener"
+                        style="color:#315a48;font-weight:bold;">
+                        Get directions →
+                    </a>
+                </p>
+
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(page);
+}
+
+
+function openTakeawayList() {
+
+    document.getElementById("attraction")?.remove();
+
+    const page = document.createElement("section");
+    page.id = "attraction";
+
+    page.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:100;
+        background:#f6f4ed;
+        overflow-y:auto;
+        padding:25px;
+    `;
+
+    const cards = Object.entries(dartmoorTakeawayListings)
+        .map(([id, item]) => `
+            <div onclick="openTakeawayDetails('${id}')"
+                style="background:#fff;padding:18px;
+                border-radius:12px;cursor:pointer;">
+
+                <h3 style="color:#19382e;">
+                    ${item.name}
+                </h3>
+
+                <p style="color:#666;">
+                    ${item.location}
+                </p>
+
+                <span style="color:#987344;font-weight:bold;">
+                    VIEW QUICK BITE →
+                </span>
+            </div>
+        `).join("");
+
+    page.innerHTML = `
+        <button onclick="openCategory('Food and Drink')"
+            style="padding:12px 20px;background:#19382e;
+            color:white;border:0;border-radius:7px;">
+            ← Back to Food & Drink
+        </button>
+
+        <div style="max-width:900px;margin:25px auto;">
+
+            <div style="background:#19382e;
+                color:#f6f4ed;padding:22px;
+                border-radius:14px;margin-bottom:22px;">
+
+                <div style="font-size:12px;letter-spacing:2px;
+                    color:#d5bd91;font-weight:bold;">
+                    DISCOVER DARTMOOR
+                </div>
+
+                <h2 style="margin:8px 0;color:white;">
+                    Takeaways & Quick Bites
+                </h2>
+
+                <p style="margin:0;line-height:1.6;">
+                    Find convenient places to grab something
+                    to eat while exploring Dartmoor, from
+                    traditional fish and chips to bakeries,
+                    pizzas and quick lunches.
+                </p>
+
+                <p style="margin:14px 0 0;color:#d5bd91;">
+                    ${Object.keys(dartmoorTakeawayListings).length}
+                    places to discover
+                </p>
+            </div>
+
+            <div style="display:grid;
+                grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+                gap:15px;">
+                ${cards}
+            </div>
+
+        </div>
+    `;
+
+    document.body.appendChild(page);
+}
+
+
+// Preserve all existing Food & Drink categories.
+const originalOpenFoodDrinkForTakeaways = openFoodDrink;
+
+openFoodDrink = function(id) {
+
+    if (id === "takeaways") {
+        openTakeawayList();
+        return;
+    }
+
+    return originalOpenFoodDrinkForTakeaways(id);
+};
+</script>
+
 </body>
 </html>
