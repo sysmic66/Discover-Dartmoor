@@ -13880,5 +13880,268 @@ openFoodDrink = function(id) {
 };
 </script>
 
+<script>
+const dartmoorExperienceListings = {
+
+    "pennywell-farm": {
+        name: "Pennywell Farm",
+        location: "Buckfastleigh",
+        address: "Lower Dean, Buckfastleigh, Devon, TQ11 0LT",
+        phone: "01364 642023",
+        website: "https://www.pennywellfarm.co.uk/",
+        description: "A popular family farm attraction on the edge of Dartmoor, offering hands-on animal experiences, farm activities, rides and plenty to explore throughout the day.",
+        experience: "Meet miniature pigs, feed goats, enjoy animal encounters, tractor trailer rides, pig racing and play areas. Food outlets offer refreshments and meals.",
+        openingHours: "Seasonal opening. Advance booking may be required. Check the website for current dates."
+    },
+
+    "lakemoor-alpacas": {
+        name: "Lakemoor Alpacas",
+        location: "Buckfastleigh",
+        address: "Lakemoor Farm, Combe, Buckfastleigh, Devon, TQ11 0JF",
+        phone: "07936 400124",
+        website: "https://www.lakemooralpacasdartmoor.co.uk/",
+        description: "A family-run alpaca farm offering visitors the opportunity to get close to these gentle animals in a beautiful countryside setting.",
+        experience: "Alpaca walks, farm visits and opportunities to learn about alpaca keeping. Contact the farm to arrange a visit.",
+        openingHours: "Visits by arrangement. Check the website before travelling."
+    },
+
+    "lydford-gorge-alpacas": {
+        name: "Lydford Gorge Alpacas",
+        location: "Lydford",
+        address: "Lydford, near Tavistock, Devon",
+        phone: "",
+        website: "",
+        description: "An alpaca experience in the countryside around Lydford, offering an opportunity to meet and spend time with these friendly animals.",
+        experience: "Check locally for current alpaca walking and animal encounter experiences.",
+        openingHours: "Contact the operator before visiting."
+    },
+
+    "alder-vineyard": {
+        name: "Alder Vineyard",
+        location: "Lewdown",
+        address: "Lewdown, Devon",
+        phone: "",
+        website: "",
+        description: "A Devon vineyard experience where visitors can discover English wine production and enjoy the surrounding countryside.",
+        experience: "Vineyard visits, wine tasting and food experiences. Check availability and booking arrangements before travelling.",
+        openingHours: "Experiences and visits by arrangement."
+    },
+
+    "dartmoor-estate-tea": {
+        name: "Dartmoor Estate Tea",
+        location: "Ashburton",
+        address: "Ashburton, Devon",
+        phone: "",
+        website: "",
+        description: "An unusual local food attraction showcasing tea grown in the Devon countryside, offering visitors an insight into British tea production.",
+        experience: "Discover locally grown tea and tea-related experiences. Check directly for visitor arrangements and availability.",
+        openingHours: "Check directly before visiting."
+    },
+
+    "swanaford-estate": {
+        name: "Swanaford Estate",
+        location: "Bridford",
+        address: "Bridford, near Exeter, Devon",
+        phone: "",
+        website: "",
+        description: "A Devon vineyard estate offering a countryside setting for discovering English wine and local food.",
+        experience: "Vineyard tours, wine tastings and food experiences, subject to availability and booking.",
+        openingHours: "Visits and events by arrangement. Check the website for details."
+    }
+
+};
+
+
+function openExperienceDetails(id) {
+
+    document.getElementById("attraction")?.remove();
+
+    const item = dartmoorExperienceListings[id];
+    if (!item) return;
+
+    const page = document.createElement("section");
+    page.id = "attraction";
+
+    page.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:100;
+        background:#f6f4ed;
+        overflow-y:auto;
+        padding:25px;
+    `;
+
+    page.innerHTML = `
+        <button onclick="openExperienceList()"
+            style="padding:12px 20px;background:#19382e;
+            color:white;border:0;border-radius:7px;">
+            ← Back to Farm Experiences
+        </button>
+
+        <div style="max-width:850px;margin:25px auto;
+            background:white;border-radius:14px;overflow:hidden;">
+
+            <div style="padding:25px;">
+
+                <h2 style="color:#19382e;">
+                    ${item.name}
+                </h2>
+
+                <p style="color:#987344;font-weight:bold;">
+                    ${item.location}, Dartmoor & Devon
+                </p>
+
+                <p>${item.description}</p>
+
+                <h3 style="color:#315a48;">
+                    Experiences & Things to Do
+                </h3>
+
+                <p>${item.experience}</p>
+
+                <h3 style="color:#315a48;">
+                    Opening Information
+                </h3>
+
+                <p>${item.openingHours}</p>
+
+                ${item.phone ? `
+                    <h3 style="color:#315a48;">Contact</h3>
+                    <p>
+                        <a href="tel:${item.phone}"
+                            style="color:#315a48;">
+                            ${item.phone}
+                        </a>
+                    </p>
+                ` : ""}
+
+                ${item.website ? `
+                    <p>
+                        <a href="${item.website}"
+                            target="_blank" rel="noopener"
+                            style="color:#315a48;font-weight:bold;">
+                            Visit Website →
+                        </a>
+                    </p>
+                ` : ""}
+
+                <h3 style="color:#315a48;">Location</h3>
+
+                <p>${item.address}</p>
+
+                <p style="margin-top:20px;">
+                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.name + " " + item.address)}"
+                        target="_blank" rel="noopener"
+                        style="color:#315a48;font-weight:bold;">
+                        Get Directions →
+                    </a>
+                </p>
+
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(page);
+}
+
+
+function openExperienceList() {
+
+    document.getElementById("attraction")?.remove();
+
+    const page = document.createElement("section");
+    page.id = "attraction";
+
+    page.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:100;
+        background:#f6f4ed;
+        overflow-y:auto;
+        padding:25px;
+    `;
+
+    const cards = Object.entries(dartmoorExperienceListings)
+        .map(([id, item]) => `
+            <div onclick="openExperienceDetails('${id}')"
+                style="background:#fff;padding:18px;
+                border-radius:12px;cursor:pointer;">
+
+                <h3 style="color:#19382e;">
+                    ${item.name}
+                </h3>
+
+                <p style="color:#666;">
+                    ${item.location}
+                </p>
+
+                <span style="color:#987344;font-weight:bold;">
+                    VIEW EXPERIENCE →
+                </span>
+            </div>
+        `).join("");
+
+    page.innerHTML = `
+        <button onclick="openCategory('Food and Drink')"
+            style="padding:12px 20px;background:#19382e;
+            color:white;border:0;border-radius:7px;">
+            ← Back to Food & Drink
+        </button>
+
+        <div style="max-width:900px;margin:25px auto;">
+
+            <div style="background:#19382e;
+                color:#f6f4ed;padding:22px;
+                border-radius:14px;margin-bottom:22px;">
+
+                <div style="font-size:12px;letter-spacing:2px;
+                    color:#d5bd91;font-weight:bold;">
+                    DISCOVER DARTMOOR
+                </div>
+
+                <h2 style="margin:8px 0;color:white;">
+                    Farm Experiences & Food Attractions
+                </h2>
+
+                <p style="margin:0;line-height:1.6;">
+                    Discover farm visits, animal encounters,
+                    vineyards, tastings and unique food
+                    experiences across Dartmoor and Devon.
+                </p>
+
+                <p style="margin:14px 0 0;color:#d5bd91;">
+                    ${Object.keys(dartmoorExperienceListings).length}
+                    experiences to discover
+                </p>
+            </div>
+
+            <div style="display:grid;
+                grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+                gap:15px;">
+                ${cards}
+            </div>
+
+        </div>
+    `;
+
+    document.body.appendChild(page);
+}
+
+
+// Preserve existing Food & Drink navigation.
+const previousOpenFoodDrinkForExperiences = openFoodDrink;
+
+openFoodDrink = function(id) {
+
+    if (id === "experiences") {
+        openExperienceList();
+        return;
+    }
+
+    return previousOpenFoodDrinkForExperiences(id);
+};
+
+</script>
+
 </body>
 </html>
