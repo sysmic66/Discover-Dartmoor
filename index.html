@@ -3983,7 +3983,9 @@ function openFoodDrink(id) {
                     <div style="background:#19382e; color:#f6f4ed; padding:18px; border-radius:12px; margin-top:20px;">
                         <h2 style="margin:0 0 8px;">Cafés & Tearooms</h2>
                         <p style="margin:0;">Discover welcoming cafés, homemade cakes, cream teas and places to stop for a bite to eat across Dartmoor.</p>
-                        <p style="margin:12px 0 0;color:#d5bd91;font-weight:bold;">
+                        <p id="cafeCount" style="margin:12px 0 0;color:#d5bd91;font-weight:bold;">
+    Counting cafés...
+</p>
     Discover our cafés & tearooms
 </p>
                     </div>
@@ -4213,6 +4215,17 @@ function openFoodDrink(id) {
     `;
 
 document.body.appendChild(page);
+    if (id === "cafes") {
+    const cafeGrid = page.querySelector("#cafeGrid");
+    const cafeCount = page.querySelector("#cafeCount");
+
+    if (cafeGrid && cafeCount) {
+        const count = Array.from(cafeGrid.children)
+            .filter(card => card.hasAttribute("onclick")).length;
+
+        cafeCount.textContent = `Discover ${count} cafés & tearooms`;
+    }
+    }
 
 if (id === "pubs") {
     const pubGrid = page.querySelector("#pubGrid");
