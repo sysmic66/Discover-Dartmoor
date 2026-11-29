@@ -12224,6 +12224,307 @@ if ("serviceWorker" in navigator) {
             .catch(error => console.error("Service worker error:", error));
     });
 }
+    
+const dartmoorRestaurantListings = {
+    "gidleigh-park-restaurant": {
+        name: "Gidleigh Park",
+        location: "Chagford",
+        address: "Gidleigh Park Hotel, Chagford, Devon, TQ13 8HH",
+        phone: "01647 432367",
+        website: "https://gidleigh.co.uk/restaurant/",
+        sourceUrl: "https://gidleigh.co.uk/restaurant/",
+        description: "A celebrated country house restaurant on the edge of Dartmoor, offering Michelin-starred dining in beautiful surroundings.",
+        food: "Seasonal modern British cuisine, tasting menus and dishes showcasing the finest Devon produce.",
+        openingHours: "Lunch and dinner. Check the restaurant website for current service times."
+    },
+
+    "emilia-ashburton": {
+        name: "Emilia",
+        location: "Ashburton",
+        address: "2 East Street, Ashburton, Devon, TQ13 7AA",
+        phone: "01364 653998",
+        website: "https://www.emiliaashburton.co.uk/",
+        sourceUrl: "https://www.emiliaashburton.co.uk/",
+        description: "An intimate Italian osteria in the heart of Ashburton, serving carefully prepared seasonal dishes in a relaxed and welcoming setting.",
+        food: "Handmade pasta, Italian-inspired seasonal dishes, sharing plates and changing daily specials.",
+        openingHours: "Tuesday to Sunday. Lunch and dinner availability varies by day. Booking recommended."
+    },
+
+    "mill-end-restaurant": {
+        name: "Mill End Hotel Restaurant",
+        location: "Chagford",
+        address: "Mill End Hotel, Chagford, Devon, TQ13 8JN",
+        phone: "01647 432282",
+        website: "https://millendhotel.com/dining/",
+        sourceUrl: "https://millendhotel.com/dining/",
+        description: "An award-winning country house restaurant beside the River Teign, offering an inviting dining experience surrounded by beautiful Dartmoor countryside.",
+        food: "Modern British cooking, locally sourced seasonal ingredients, fresh seafood and traditional Sunday lunches.",
+        openingHours: "Breakfast, lunch and dinner available to residents and non-residents. Booking recommended."
+    },
+
+    "two-bridges-restaurant": {
+        name: "Two Bridges Hotel Restaurant",
+        location: "Two Bridges",
+        address: "Two Bridges Hotel, Dartmoor, Devon, PL20 6SW",
+        phone: "01822 892300",
+        website: "https://twobridges.co.uk/dine",
+        sourceUrl: "https://twobridges.co.uk/dine",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Two_Bridges_Hotel,_Dartmoor_-_geograph.org.uk_-_4799465.jpg",
+        photoCredit: "Alan Hunt · Geograph",
+        photoLink: "https://www.geograph.org.uk/photo/4799465",
+        licenseName: "CC BY-SA 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        description: "A historic hotel and restaurant in the heart of Dartmoor National Park, set beside the beautiful West Dart River.",
+        food: "Award-winning seasonal dining using local produce, with traditional Dartmoor favourites and carefully prepared dishes.",
+        openingHours: "Lunch and evening meals. Check the website for current service times."
+    },
+
+    "ilsington-restaurant": {
+        name: "Ilsington Country House Restaurant",
+        location: "Ilsington",
+        address: "Ilsington Country House Hotel, Ilsington, Devon, TQ13 9RR",
+        phone: "01364 661452",
+        website: "https://ilsington.co.uk/dine/",
+        sourceUrl: "https://ilsington.co.uk/dine/",
+        description: "An award-winning country house restaurant with beautiful views towards Haytor, offering a relaxed dining experience in the heart of Dartmoor.",
+        food: "Modern English cuisine using Dartmoor lamb, local meats, fresh seafood and seasonal Devon produce.",
+        openingHours: "Lunch and evening dining. Check the website for current restaurant times."
+    },
+
+    "horn-of-plenty-restaurant": {
+        name: "The Horn of Plenty",
+        location: "Gulworthy, near Tavistock",
+        address: "The Horn of Plenty, Gulworthy, Tavistock, Devon, PL19 8JD",
+        phone: "01822 832528",
+        website: "https://www.thehornofplenty.co.uk/",
+        sourceUrl: "https://www.thehornofplenty.co.uk/",
+        description: "An elegant country house restaurant overlooking the beautiful Tamar Valley, renowned for its fine dining and welcoming atmosphere.",
+        food: "Three AA Rosette fine dining, featuring creative seasonal menus and locally sourced West Country ingredients.",
+        openingHours: "Lunch, afternoon tea and dinner. Check the website for current service times."
+    }
+};
+
+
+function openRestaurantDetails(id) {
+    document.getElementById("attraction")?.remove();
+
+    const restaurant = dartmoorRestaurantListings[id];
+    if (!restaurant) return;
+
+    const page = document.createElement("section");
+    page.id = "attraction";
+
+    page.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:100;
+        background:#f6f4ed;
+        overflow-y:auto;
+        padding:25px;
+    `;
+
+    page.innerHTML = `
+        <button onclick="openFoodDrink('restaurants')"
+            style="padding:12px 20px;background:#19382e;
+            color:white;border:0;border-radius:7px;">
+            ← Back to Restaurants
+        </button>
+
+        <div style="max-width:850px;margin:25px auto;
+            background:white;border-radius:14px;overflow:hidden;">
+
+            <div style="padding:25px;">
+
+                ${restaurant.image ? `
+                    <img src="${restaurant.image}"
+                        alt="${restaurant.name}"
+                        style="width:100%;max-height:350px;
+                        object-fit:cover;border-radius:10px;">
+
+                    <p style="font-size:12px;color:#777;margin:10px 0 18px;">
+                        Photo:
+                        <a href="${restaurant.photoLink}"
+                            target="_blank" rel="noopener"
+                            style="color:#777;">
+                            ${restaurant.photoCredit}
+                        </a>
+                        ·
+                        <a href="${restaurant.licenseUrl}"
+                            target="_blank" rel="noopener"
+                            style="color:#777;">
+                            ${restaurant.licenseName}
+                        </a>
+                    </p>
+                ` : ""}
+
+                <h2 style="color:#19382e;">
+                    ${restaurant.name}
+                </h2>
+
+                <p style="color:#987344;font-weight:bold;">
+                    ${restaurant.location}, Dartmoor
+                </p>
+
+                <p>${restaurant.description}</p>
+
+                <h3 style="color:#315a48;">
+                    About this restaurant
+                </h3>
+
+                <p>
+                    <strong>Food:</strong>
+                    ${restaurant.food}
+                </p>
+
+                <p>
+                    <strong>Opening information:</strong>
+                    ${restaurant.openingHours}
+                </p>
+
+                <h3 style="color:#315a48;">
+                    Contact
+                </h3>
+
+                <p>
+                    <strong>Telephone:</strong>
+                    <a href="tel:${restaurant.phone}"
+                        style="color:#315a48;">
+                        ${restaurant.phone}
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Website:</strong>
+                    <a href="${restaurant.website}"
+                        target="_blank" rel="noopener"
+                        style="color:#315a48;">
+                        Visit website →
+                    </a>
+                </p>
+
+                <h3 style="color:#315a48;">
+                    Location
+                </h3>
+
+                <p>${restaurant.address}</p>
+
+                <p style="margin-top:20px;">
+                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(restaurant.name + " " + restaurant.address)}"
+                        target="_blank" rel="noopener"
+                        style="color:#315a48;font-weight:bold;">
+                        Get directions →
+                    </a>
+                </p>
+
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(page);
+}
+
+
+function openRestaurantList() {
+    document.getElementById("attraction")?.remove();
+
+    const page = document.createElement("section");
+    page.id = "attraction";
+
+    page.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:100;
+        background:#f6f4ed;
+        overflow-y:auto;
+        padding:25px;
+    `;
+
+    const cards = Object.entries(dartmoorRestaurantListings)
+        .map(([id, restaurant]) => `
+            <div onclick="openRestaurantDetails('${id}')"
+                style="background:#f6f4ed;
+                padding:18px;border-radius:12px;cursor:pointer;">
+
+                ${restaurant.image ? `
+                    <img src="${restaurant.image}"
+                        alt="${restaurant.name}"
+                        style="width:100%;height:150px;
+                        object-fit:cover;border-radius:8px;
+                        margin-bottom:12px;">
+                ` : ""}
+
+                <h3 style="color:#19382e;">
+                    ${restaurant.name}
+                </h3>
+
+                <p style="color:#666;">
+                    ${restaurant.location}
+                </p>
+
+                <span style="color:#987344;font-weight:bold;">
+                    VIEW RESTAURANT →
+                </span>
+            </div>
+        `).join("");
+
+    page.innerHTML = `
+        <button onclick="openCategory('Food and Drink')"
+            style="padding:12px 20px;background:#19382e;
+            color:white;border:0;border-radius:7px;">
+            ← Back to Food & Drink
+        </button>
+
+        <div style="max-width:900px;margin:25px auto;">
+
+            <div style="background:#19382e;
+                color:#f6f4ed;padding:22px;
+                border-radius:14px;margin-bottom:22px;">
+
+                <div style="font-size:12px;letter-spacing:2px;
+                    color:#d5bd91;font-weight:bold;">
+                    DISCOVER DARTMOOR
+                </div>
+
+                <h2 style="margin:8px 0;color:white;">
+                    Restaurants
+                </h2>
+
+                <p style="margin:0;line-height:1.6;">
+                    Discover independent restaurants, country
+                    house dining and memorable places to eat
+                    across Dartmoor and the surrounding countryside.
+                </p>
+
+                <p style="margin:14px 0 0;color:#d5bd91;">
+                    6 restaurants to explore
+                </p>
+            </div>
+
+            <div style="display:grid;
+                grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+                gap:15px;">
+                ${cards}
+            </div>
+
+        </div>
+    `;
+
+    document.body.appendChild(page);
+}
+
+
+// Keep all existing Food & Drink categories working.
+const originalOpenFoodDrink = openFoodDrink;
+
+openFoodDrink = function(id) {
+    if (id === "restaurants") {
+        openRestaurantList();
+        return;
+    }
+
+    return originalOpenFoodDrink(id);
+};
+
 </script>
 
 </body>
