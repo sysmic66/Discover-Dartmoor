@@ -3983,6 +3983,9 @@ function openFoodDrink(id) {
                     <div style="background:#19382e; color:#f6f4ed; padding:18px; border-radius:12px; margin-top:20px;">
                         <h2 style="margin:0 0 8px;">Cafés & Tearooms</h2>
                         <p style="margin:0;">Discover welcoming cafés, homemade cakes, cream teas and places to stop for a bite to eat across Dartmoor.</p>
+                        <p style="margin:12px 0 0;color:#d5bd91;font-weight:bold;">
+    Discover our cafés & tearooms
+</p>
                     </div>
 
                     <div id="cafeGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; margin-top:18px;">
@@ -12301,7 +12304,80 @@ const dartmoorRestaurantListings = {
         description: "An elegant country house restaurant overlooking the beautiful Tamar Valley, renowned for its fine dining and welcoming atmosphere.",
         food: "Three AA Rosette fine dining, featuring creative seasonal menus and locally sourced West Country ingredients.",
         openingHours: "Lunch, afternoon tea and dinner. Check the website for current service times."
+    },
+    
+    "white-hart-moretonhampstead": {
+        name: "The White Hart Hotel",
+        location: "Moretonhampstead",
+        address: "The Square, Moretonhampstead, Devon, TQ13 8NF",
+        phone: "01647 440500",
+        website: "https://whitehartdartmoor.co.uk/dining",
+        sourceUrl: "https://whitehartdartmoor.co.uk/dining",
+        description: "A historic Dartmoor hotel with a newly refurbished restaurant, combining traditional hospitality with a fresh approach to locally sourced food.",
+        food: "Seasonal Devon produce, modern restaurant dishes, lunch, evening meals and traditional Sunday roasts.",
+        openingHours: "Breakfast, lunch, dinner and Sunday lunch. Check the website for current service times."
+    },
+
+    "chagford-inn-restaurant": {
+        name: "The Chagford Inn",
+        location: "Chagford",
+        address: "7 Mill Street, Chagford, Devon, TQ13 8AW",
+        phone: "01647 433109",
+        website: "https://www.thechagfordinn.co.uk/",
+        sourceUrl: "https://www.thechagfordinn.co.uk/",
+        description: "A characterful gastropub on the edge of Dartmoor, known for its carefully prepared food, warm atmosphere and strong links with local farmers and producers.",
+        food: "Seasonal modern British cooking, locally sourced meat and vegetables, homemade bread and changing menus.",
+        openingHours: "Food generally served for lunch and dinner. Check the website for current service times."
+    },
+
+    "oxenham-arms-restaurant": {
+        name: "The Oxenham Arms",
+        location: "South Zeal",
+        address: "The Oxenham Arms, South Zeal, Okehampton, Devon, EX20 2JT",
+        phone: "01837 840244",
+        website: "https://www.theoxenhamarms.com/",
+        sourceUrl: "https://www.theoxenhamarms.com/",
+        description: "A remarkable historic hotel and restaurant in the medieval village of South Zeal, set within a former Benedictine monastery dating back over 850 years.",
+        food: "AA Rosette-accredited dining, traditional dishes, seasonal food, lunches, evening meals and Sunday roasts.",
+        openingHours: "Lunch and evening meals served on selected days. Check the website or telephone before visiting."
+    },
+
+    "riverford-field-kitchen": {
+        name: "The Riverford Field Kitchen",
+        location: "Buckfastleigh",
+        address: "Wash Farm, Buckfastleigh, Devon, TQ11 0JU",
+        phone: "01803 227391",
+        website: "https://fieldkitchen.riverford.co.uk/",
+        sourceUrl: "https://fieldkitchen.riverford.co.uk/",
+        description: "An award-winning farm restaurant set among the Riverford organic fields, offering a memorable dining experience where seasonal produce takes centre stage.",
+        food: "A changing organic, vegetable-focused set menu using produce grown on the farm, served as a selection of sharing dishes.",
+        openingHours: "Wednesday to Sunday for lunch and supper, with Saturday brunch. Advance booking is essential."
+    },
+
+    "dartmoor-inn-merrivale": {
+        name: "Dartmoor Inn, Merrivale",
+        location: "Merrivale, near Princetown",
+        address: "Dartmoor Inn, Merrivale, Princetown, Yelverton, Devon, PL20 6ST",
+        phone: "07495 218911",
+        website: "https://dartmoorinnmerrivale.co.uk/",
+        sourceUrl: "https://dartmoorinnmerrivale.co.uk/",
+        description: "A historic moorland inn offering a distinctive open-fire restaurant experience in the heart of Dartmoor National Park.",
+        food: "Grass-fed South West beef, fresh fish from Brixham and seasonal dishes cooked over the restaurant's open-fire grill.",
+        openingHours: "Monday to Saturday for lunch and dinner. Sunday lunch is served from 12pm to 4pm. Check the website for current details."
+    },
+
+    "dartmoor-inn-lydford": {
+        name: "The Dartmoor Inn",
+        location: "Lydford",
+        address: "Moorside, Lydford, Okehampton, Devon, EX20 4AY",
+        phone: "01822 820221",
+        website: "https://dartmoorinn.com/",
+        sourceUrl: "https://dartmoorinn.com/",
+        description: "A welcoming country restaurant near Lydford Gorge, offering award-winning dining and a relaxed countryside setting on the western edge of Dartmoor.",
+        food: "Seasonal country cooking, locally sourced ingredients, traditional favourites and carefully prepared restaurant dishes.",
+        openingHours: "Wednesday to Saturday for lunch and dinner, and Sunday lunch. Closed Monday and Tuesday. Check the website for current details."
     }
+
 };
 
 
@@ -12496,7 +12572,7 @@ function openRestaurantList() {
                 </p>
 
                 <p style="margin:14px 0 0;color:#d5bd91;">
-                    6 restaurants to explore
+                    ${Object.keys(dartmoorRestaurantListings).length} restaurants to explore
                 </p>
             </div>
 
