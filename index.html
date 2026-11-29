@@ -12834,5 +12834,272 @@ openFoodDrink = function(id) {
 
 </script>
 
+<script>
+const dartmoorProducerListings = {
+
+    "ullacombe-farm": {
+        name: "Ullacombe Farm Shop",
+        location: "Bovey Tracey",
+        address: "Haytor Road, Bovey Tracey, Devon, TQ13 9LL",
+        phone: "01364 661341",
+        website: "https://www.ullacombefarm.co.uk/farm-shop",
+        sourceUrl: "https://www.ullacombefarm.co.uk/farm-shop",
+        description: "A popular farm shop and butchery near Bovey Tracey, offering a wide selection of locally sourced Devon produce.",
+        products: "Locally sourced meat, homemade pies, pasties, ready meals, cheeses, dairy products, Dartmoor honey, jams, chutneys and artisan food.",
+        openingHours: "Open daily, 9am–5pm. Check the website for current details."
+    },
+
+    "strawberry-fields-buckfastleigh": {
+        name: "Strawberry Fields Farm Shop",
+        location: "Buckfastleigh",
+        address: "Salmons Leap, Buckfastleigh, Devon, TQ11 0JR",
+        phone: "01566 784605",
+        website: "https://strawberryfieldslifton.co.uk/pages/buckfastleigh-farm-shop",
+        sourceUrl: "https://strawberryfieldslifton.co.uk/pages/buckfastleigh-farm-shop",
+        description: "A family-run farm shop and coffee stop just off the A38, selling homemade food and produce from the Strawberry Fields farming business.",
+        products: "Homemade pies, pasties, quiches, fresh bread, cakes, fruit and vegetables, free-range eggs, jams, chutneys and selected butchery products.",
+        openingHours: "Open daily, 8am–8pm."
+    },
+
+    "harvest-farm-shop": {
+        name: "Harvest Farm Shop",
+        location: "Okehampton",
+        address: "5 Red Lion Yard, Okehampton, Devon, EX20 1AW",
+        phone: "01837 318050",
+        website: "https://www.harvestworkerscoop.org.uk/site/about/shop/",
+        sourceUrl: "https://www.harvestworkerscoop.org.uk/site/about/shop/",
+        description: "An independent workers' co-operative farm shop supporting small-scale local growers and sustainable food production in Devon.",
+        products: "Organic fruit and vegetables, free-range eggs, local dairy, sourdough bread, honey, preserves, drinks, seeds and plants.",
+        openingHours: "Monday to Saturday, 9am–5pm. Closed Sunday."
+    },
+
+    "farmer-luxtons": {
+        name: "Farmer Luxtons",
+        location: "Stockley, near Okehampton",
+        address: "Stockley, Okehampton, Devon, EX20 1QH",
+        phone: "01837 54308",
+        website: "https://www.farmerluxtons.co.uk/",
+        sourceUrl: "https://www.farmerluxtons.co.uk/",
+        description: "A working family farm and farm shop on the outskirts of Okehampton, specialising in its own home-reared meat and quality local produce.",
+        products: "Home-produced Aberdeen Angus beef and lamb, fresh vegetables, bread, cheese, local products, homemade pies, pasties and other farm shop favourites.",
+        openingHours: "Farm shop and café opening times vary. Check the website before visiting."
+    },
+
+    "country-cheeses-tavistock": {
+        name: "Country Cheeses",
+        location: "Tavistock",
+        address: "Market Road, Tavistock, Devon, PL19 0BW",
+        phone: "01822 615035",
+        website: "https://countrycheeses.co.uk/",
+        sourceUrl: "https://countrycheeses.co.uk/visit-us/",
+        description: "An independent specialist cheesemonger with a shop in Tavistock, celebrating traditional British cheese and artisan cheesemaking.",
+        products: "A large selection of British cheeses, including regional West Country varieties, alongside specialist cheeses and accompaniments.",
+        openingHours: "Check the website or telephone for current shop opening times."
+    },
+
+    "chagford-csa": {
+        name: "Chagford CSA",
+        location: "Chagford",
+        address: "Rushford Mill Farm, near Chagford, Devon",
+        phone: "07858 381539",
+        website: "https://www.chagfordcsa.org.uk/",
+        sourceUrl: "https://www.chagfordcsa.org.uk/",
+        description: "A community-supported market garden growing seasonal organic vegetables on the edge of Dartmoor and supplying local households.",
+        products: "Seasonal organic vegetable shares, fresh vegetables, herbs and locally grown produce through its community-supported agriculture scheme.",
+        openingHours: "Produce is supplied through membership and seasonal collection arrangements. Contact the growers before visiting."
+    }
+
+};
+
+function openProducerDetails(id) {
+    document.getElementById("attraction")?.remove();
+
+    const producer = dartmoorProducerListings[id];
+    if (!producer) return;
+
+    const page = document.createElement("section");
+    page.id = "attraction";
+
+    page.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:100;
+        background:#f6f4ed;
+        overflow-y:auto;
+        padding:25px;
+    `;
+
+    page.innerHTML = `
+        <button onclick="openFoodDrink('producers')"
+            style="padding:12px 20px;background:#19382e;
+            color:white;border:0;border-radius:7px;">
+            ← Back to Farm Shops & Local Produce
+        </button>
+
+        <div style="max-width:850px;margin:25px auto;
+            background:white;border-radius:14px;overflow:hidden;">
+
+            <div style="padding:25px;">
+
+                <h2 style="color:#19382e;">
+                    ${producer.name}
+                </h2>
+
+                <p style="color:#987344;font-weight:bold;">
+                    ${producer.location}, Dartmoor & Devon
+                </p>
+
+                <p>${producer.description}</p>
+
+                <h3 style="color:#315a48;">
+                    Local produce
+                </h3>
+
+                <p>${producer.products}</p>
+
+                <h3 style="color:#315a48;">
+                    Opening information
+                </h3>
+
+                <p>${producer.openingHours}</p>
+
+                <h3 style="color:#315a48;">
+                    Contact
+                </h3>
+
+                <p>
+                    <strong>Telephone:</strong>
+                    <a href="tel:${producer.phone}"
+                        style="color:#315a48;">
+                        ${producer.phone}
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Website:</strong>
+                    <a href="${producer.website}"
+                        target="_blank" rel="noopener"
+                        style="color:#315a48;">
+                        Visit website →
+                    </a>
+                </p>
+
+                <h3 style="color:#315a48;">
+                    Location
+                </h3>
+
+                <p>${producer.address}</p>
+
+                <p style="margin-top:20px;">
+                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(producer.name + " " + producer.address)}"
+                        target="_blank" rel="noopener"
+                        style="color:#315a48;font-weight:bold;">
+                        Get directions →
+                    </a>
+                </p>
+
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(page);
+}
+
+
+function openProducerList() {
+    document.getElementById("attraction")?.remove();
+
+    const page = document.createElement("section");
+    page.id = "attraction";
+
+    page.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:100;
+        background:#f6f4ed;
+        overflow-y:auto;
+        padding:25px;
+    `;
+
+    const cards = Object.entries(dartmoorProducerListings)
+        .map(([id, producer]) => `
+            <div onclick="openProducerDetails('${id}')"
+                style="background:#fff;
+                padding:18px;border-radius:12px;cursor:pointer;">
+
+                <h3 style="color:#19382e;">
+                    ${producer.name}
+                </h3>
+
+                <p style="color:#666;">
+                    ${producer.location}
+                </p>
+
+                <span style="color:#987344;font-weight:bold;">
+                    VIEW PRODUCER →
+                </span>
+            </div>
+        `).join("");
+
+    page.innerHTML = `
+        <button onclick="openCategory('Food and Drink')"
+            style="padding:12px 20px;background:#19382e;
+            color:white;border:0;border-radius:7px;">
+            ← Back to Food & Drink
+        </button>
+
+        <div style="max-width:900px;margin:25px auto;">
+
+            <div style="background:#19382e;
+                color:#f6f4ed;padding:22px;
+                border-radius:14px;margin-bottom:22px;">
+
+                <div style="font-size:12px;letter-spacing:2px;
+                    color:#d5bd91;font-weight:bold;">
+                    DISCOVER DARTMOOR
+                </div>
+
+                <h2 style="margin:8px 0;color:white;">
+                    Farm Shops & Local Produce
+                </h2>
+
+                <p style="margin:0;line-height:1.6;">
+                    Discover farm shops, independent food
+                    producers and the local flavours of Dartmoor
+                    and the surrounding Devon countryside.
+                </p>
+
+                <p style="margin:14px 0 0;color:#d5bd91;">
+                    ${Object.keys(dartmoorProducerListings).length}
+                    local producers to discover
+                </p>
+            </div>
+
+            <div style="display:grid;
+                grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+                gap:15px;">
+                ${cards}
+            </div>
+
+        </div>
+    `;
+
+    document.body.appendChild(page);
+}
+
+
+// Keep the existing restaurant section working.
+const previousOpenFoodDrink = openFoodDrink;
+
+openFoodDrink = function(id) {
+    if (id === "producers") {
+        openProducerList();
+        return;
+    }
+
+    return previousOpenFoodDrink(id);
+};
+</script>
+
 </body>
 </html>
