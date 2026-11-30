@@ -1725,21 +1725,6 @@ function openEastDartRiverbankDetails() {
         <p style="color:#666;text-align:center;">
             Discover granite tors, open moorland and far-reaching views.
         </p>
-        <div onclick="openHaytorWalks()"
-    style="max-width:850px;margin:20px auto;
-    background:white;padding:18px;border-radius:14px;
-    border:2px solid #c9a66b;cursor:pointer;">
-    <h3 style="color:#19382e;margin:0 0 8px;">
-        Haytor Walking Routes
-    </h3>
-    <p style="color:#666;margin:0 0 10px;">
-        Explore your original Haytor walks, including the Quarry,
-        Emsworthy Mire and Hound Tor routes.
-    </p>
-    <span style="color:#987344;font-weight:bold;">
-        VIEW ORIGINAL HAYTOR WALKS →
-    </span>
-</div>
 
         <div style="max-width:850px;margin:25px auto;display:grid;gap:18px;">
             ${walks.map(walk => `
@@ -1898,6 +1883,102 @@ function openTorMoorlandWalkDetails(id) {
     `;
 
     document.body.appendChild(page);
+}
+    function openTorMoorlandAndHaytorWalks() {
+    openHaytorWalks();
+    openTorMoorlandWalks();
+
+    const page = document.getElementById("attraction");
+    const haytor = (window.haytorWalks || []).filter(w =>
+        ["haytor-audio", "haytor-houndtor"].includes(w.id)
+    );
+
+    haytor.forEach(walk => {
+        page.insertAdjacentHTML("beforeend", `
+            <div style="max-width:850px;margin:18px auto;
+                background:white;padding:20px;border-radius:12px;">
+                <img src="${walk.image}" style="width:100%;
+                    height:190px;object-fit:cover;border-radius:10px;">
+                <h3 style="color:#19382e;">${walk.name}</h3>
+                <p style="color:#987344;font-weight:bold;">
+                    ${walk.distance} · ${walk.difficulty}
+                </p>
+                <p style="color:#555;">${walk.description}</p>
+                <button onclick="openHaytorWalkDetails('${walk.id}')"
+                    style="background:#987344;color:white;padding:12px 18px;
+                    border:0;border-radius:7px;">
+                    View Walk Guide →
+                </button>
+            </div>
+        `);
+    });
+}
+
+function openBelleverAndEmsworthyWalks() {
+    openHaytorWalks();
+    openBelleverWalks();
+
+    const page = document.getElementById("attraction");
+    const walk = (window.haytorWalks || []).find(
+        w => w.id === "haytor-emsworthy"
+    );
+
+    if (!walk) return;
+
+    page.insertAdjacentHTML("beforeend", `
+        <div style="max-width:850px;margin:18px auto;
+            background:white;padding:20px;border-radius:12px;">
+            <img src="${walk.image}" style="width:100%;
+                height:190px;object-fit:cover;border-radius:10px;">
+            <h3 style="color:#19382e;">${walk.name}</h3>
+            <p style="color:#987344;font-weight:bold;">
+                5 miles · ${walk.difficulty}
+            </p>
+            <p style="color:#555;">${walk.description}</p>
+            <button onclick="openHaytorWalkDetails('${walk.id}')"
+                style="background:#987344;color:white;padding:12px 18px;
+                border:0;border-radius:7px;">
+                View Walk Guide →
+            </button>
+        </div>
+    `);
+}
+
+function openHaytorQuarryWalks() {
+    openHaytorWalks();
+
+    const page = document.getElementById("attraction");
+    const walk = (window.haytorWalks || []).find(
+        w => w.id === "haytor-quarry"
+    );
+
+    if (!walk) return;
+
+    page.innerHTML = `
+        <button onclick="openCategory('Walking Routes')"
+            style="background:#19382e;color:white;padding:12px 20px;
+            border:0;border-radius:7px;">
+            ← Back to Walks
+        </button>
+        <h2 style="color:#19382e;text-align:center;">
+            Ancient History & Heritage Walks
+        </h2>
+        <div style="max-width:850px;margin:20px auto;background:white;
+            padding:20px;border-radius:12px;">
+            <img src="${walk.image}" style="width:100%;
+                height:190px;object-fit:cover;border-radius:10px;">
+            <h3 style="color:#19382e;">${walk.name}</h3>
+            <p style="color:#987344;font-weight:bold;">
+                Around 1.2 miles return · Short walk
+            </p>
+            <p style="color:#555;">${walk.description}</p>
+            <button onclick="openHaytorWalkDetails('${walk.id}')"
+                style="background:#987344;color:white;padding:12px 18px;
+                border:0;border-radius:7px;">
+                View Walk Guide →
+            </button>
+        </div>
+    `;
 }
     function openHaytorWalkDetails(id) {
     const walk = (window.haytorWalks || []).find(
@@ -12052,13 +12133,13 @@ if (category === "Walking Routes") {
             name: "Tor & Moorland Walks",
             icon: "⛰️",
             description: "Explore Dartmoor's famous granite tors and open moorland.",
-            action: "openTorMoorlandWalks()"
+            action: "openTorMoorlandAndHaytorWalks()"
         },
         {
             name: "Woodland & Forest Walks",
             icon: "🌲",
             description: "Discover peaceful woodland trails and forest paths.",
-            action: "openBelleverWalks()"
+            action: "openBelleverAndEmsworthyWalks()"
         },
         {
             name: "Rivers, Waterfalls & Valleys",
@@ -12074,7 +12155,8 @@ if (category === "Walking Routes") {
         {
             name: "Ancient History & Heritage Walks",
             icon: "🏛️",
-            description: "Explore ancient monuments, historic sites and heritage trails."
+            description: "Explore ancient monuments, historic sites and heritage trails.",
+            action: "openHaytorQuarryWalks()"
         },
         {
             name: "Village & Town Walks",
