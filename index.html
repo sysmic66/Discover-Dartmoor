@@ -14407,5 +14407,292 @@ openFoodDrink = function(id) {
 
 </script>
 
+<script>
+const dartmoorHistoryPlaces = {
+    stonecircles: {
+        name: "Ancient Stone Rows",
+        location: "Merrivale",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Merrivale%20Stone%20Rows%20-%20geograph.org.uk%20-%201229616.jpg",
+        photoCredit: "Tony Whitman",
+        licenseName: "CC BY-SA 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Merrivale_Stone_Rows_-_geograph.org.uk_-_1229616.jpg",
+        description: "Merrivale is one of Dartmoor's most fascinating prehistoric landscapes. Its stone rows, standing stones and burial monuments date back thousands of years.",
+        details: "Explore the ancient stone rows and imagine the people who created these monuments during the Bronze Age. Please avoid climbing on or moving the stones.",
+        search: "Merrivale stone rows Dartmoor"
+    },
+
+    grimspound: {
+        name: "Grimspound",
+        location: "Widecombe-in-the-Moor",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Grimspound%20Bronze%20age%20settlement%20on%20Dartmoor.jpg",
+        photoCredit: "Vince Hogg",
+        licenseName: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Grimspound_Bronze_age_settlement_on_Dartmoor.jpg",
+        description: "Grimspound is a remarkable Bronze Age settlement high on Dartmoor, surrounded by a large stone wall.",
+        details: "Inside the enclosure are the remains of around two dozen roundhouses, offering a glimpse into life on Dartmoor thousands of years ago. The terrain is rough and uneven, so take care when exploring.",
+        search: "Grimspound Dartmoor"
+    },
+
+    bridges: {
+        name: "Historic Clapper Bridges",
+        location: "Postbridge",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Clapper%20Bridge%20at%20Postbridge.jpg",
+        photoCredit: "Ethan Doyle White",
+        licenseName: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Clapper_Bridge_at_Postbridge.jpg",
+        description: "Dartmoor's historic clapper bridges are built from large granite slabs resting on stone supports. They are a distinctive part of the moor's heritage.",
+        details: "Postbridge Clapper Bridge is one of the best-known examples. It crosses the East Dart River and has been used by travellers for centuries.",
+        search: "Postbridge Clapper Bridge Dartmoor"
+    },
+
+    "buckland-abbey": {
+        name: "Buckland Abbey",
+        location: "Yelverton",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Buckland%20Abbey%20overview.jpg",
+        photoCredit: "Nilfanion",
+        licenseName: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Buckland_Abbey_overview.jpg",
+        description: "A former Cistercian abbey that became a Tudor home, with a fascinating history spanning more than 800 years.",
+        details: "Discover the medieval abbey, historic rooms, Great Barn and stories connected with the families who lived here, including Sir Francis Drake. The National Trust manages the property. Opening times and admission vary by season.",
+        search: "Buckland Abbey Yelverton Devon",
+        website: "https://www.nationaltrust.org.uk/visit/devon/buckland-abbey"
+    },
+
+    "tavistock-abbey": {
+        name: "Tavistock Abbey",
+        location: "Tavistock",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tavistock%20Abbey.jpg",
+        photoCredit: "Tony Atkin",
+        licenseName: "CC BY-SA 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Tavistock_Abbey.jpg",
+        description: "The remains of a once-important Benedictine abbey founded in the tenth century, which helped shape the history and development of Tavistock.",
+        details: "Look for surviving medieval features around the town, including the abbey cloister remains and historic gateway. The abbey was dissolved in 1539. The surviving remains are part of Tavistock's historic town centre.",
+        search: "Tavistock Abbey ruins Devon",
+        website: "https://historicengland.org.uk/listing/the-list/list-entry/1020401"
+    },
+
+    "lydford-castle": {
+        name: "Lydford Castle",
+        location: "Lydford",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lydford%20Castle%20-%20geograph.org.uk%20-%208394173.jpg",
+        photoCredit: "Joseph French",
+        licenseName: "CC BY-SA 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Lydford_Castle_-_geograph.org.uk_-_8394173.jpg",
+        description: "A distinctive medieval castle and former prison on the edge of Dartmoor, with a history connected to the administration of the medieval forest of Dartmoor.",
+        details: "Explore the remains of the thirteenth-century tower prison and learn about Lydford's reputation for harsh medieval justice. The nearby earthwork castle and Saxon town defences add to the area's historic importance. Free access during reasonable daylight hours.",
+        search: "Lydford Castle Devon",
+        website: "https://www.english-heritage.org.uk/visit/places/lydford-castle-and-saxon-town/"
+    },
+
+    "okehampton-castle": {
+        name: "Okehampton Castle",
+        location: "Okehampton",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/OkehamptonCastle.jpg",
+        photoCredit: "A. R. Yeo (MortimerCat)",
+        licenseName: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:OkehamptonCastle.jpg",
+        description: "The atmospheric ruins of a medieval castle overlooking the wooded valley of the West Okement River.",
+        details: "Discover the remains of the keep, gatehouse and former residential buildings. The Courtenay family developed the castle into an impressive medieval residence. English Heritage currently lists the site as closed until 1 April 2027, so check before planning a visit.",
+        search: "Okehampton Castle Devon",
+        website: "https://www.english-heritage.org.uk/visit/places/okehampton-castle/"
+    },
+
+    "finch-foundry": {
+        name: "Finch Foundry",
+        location: "Sticklepath",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Finch%20Foundry%20%281371%29.jpg",
+        photoCredit: "Nilfanion",
+        licenseName: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Finch_Foundry_(1371).jpg",
+        description: "The last working water-powered forge in England, preserving an important part of Devon's industrial and rural history.",
+        details: "Discover the powerful waterwheels, machinery and workshops used to manufacture tools for local industries. Guided tours explain how the foundry worked and the lives of the people who worked there. Seasonal opening; check ahead and book a tour.",
+        search: "Finch Foundry Sticklepath Devon",
+        website: "https://www.nationaltrust.org.uk/visit/devon/finch-foundry"
+    },
+
+    brentor: {
+        name: "Brentor Church – St Michael de Rupe",
+        location: "Brentor",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Brentor%20Church%20%281%29.jpg",
+        photoCredit: "Mark Coleman",
+        licenseName: "CC BY-SA 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Brentor_Church_(1).jpg",
+        description: "A striking historic church standing on top of Brent Tor, high above the surrounding Devon countryside.",
+        details: "Dedicated to St Michael, this small church occupies a dramatic volcanic hilltop location with far-reaching views across Dartmoor and the surrounding countryside. The church dates back to the medieval period. The uphill path is steep and uneven, so take care when visiting.",
+        search: "St Michael de Rupe Brentor Devon"
+    }
+};
+
+function openDartmoorHistoryList() {
+    document.getElementById("attraction")?.remove();
+
+    const page = document.createElement("section");
+    page.id = "attraction";
+    page.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:9999;
+        background:#f6f4ed;
+        overflow-y:auto;
+        padding:25px;
+    `;
+
+    page.innerHTML = `
+        <button onclick="document.getElementById('attraction').remove()"
+            style="padding:12px 20px;background:#19382e;
+            color:white;border:0;border-radius:7px;">
+            ← Back
+        </button>
+
+        <h2 style="color:#19382e;text-align:center;">
+            Dartmoor History & Heritage
+        </h2>
+
+        <p style="text-align:center;color:#666;">
+            Explore ancient monuments, historic settlements and Dartmoor's past.
+        </p>
+
+        <p style="text-align:center;color:#987344;font-weight:bold;">
+            ${Object.keys(dartmoorHistoryPlaces).length} places to discover
+        </p>
+
+        <div style="max-width:900px;margin:25px auto;
+            display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;">
+
+            ${Object.entries(dartmoorHistoryPlaces).map(([id, place]) => `
+                <div onclick="openHistory('${id}')"
+                    style="background:white;border-radius:12px;
+                    overflow:hidden;cursor:pointer;">
+
+                    <img src="${place.image}" alt="${place.name}"
+                        style="width:100%;height:190px;object-fit:cover;">
+
+                    <div style="padding:15px;">
+                        <p style="color:#777;font-size:11px;">
+                            Photo: ${place.photoCredit} · Wikimedia Commons ·
+                            ${place.licenseName}
+                            · <a href="${place.licenseUrl}" target="_blank"
+                            onclick="event.stopPropagation()">Licence</a>
+                        </p>
+
+                        <h3 style="color:#19382e;">${place.name}</h3>
+
+                        <p style="color:#777;font-size:13px;">
+                            ${place.location}
+                        </p>
+
+                        <p style="color:#666;">${place.description}</p>
+
+                        <span style="color:#987344;font-weight:bold;">
+                            DISCOVER MORE →
+                        </span>
+                    </div>
+                </div>
+            `).join("")}
+
+        </div>
+    `;
+
+    document.body.appendChild(page);
+}
+
+function openHistory(id) {
+    const place = dartmoorHistoryPlaces[id];
+    if (!place) return;
+
+    document.getElementById("attraction")?.remove();
+
+    const page = document.createElement("section");
+    page.id = "attraction";
+    page.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:9999;
+        background:#f6f4ed;
+        overflow-y:auto;
+        padding:25px;
+    `;
+
+    page.innerHTML = `
+        <button onclick="openDartmoorHistoryList()"
+            style="padding:12px 20px;background:#19382e;
+            color:white;border:0;border-radius:7px;">
+            ← Back to History & Heritage
+        </button>
+
+        <div style="max-width:850px;margin:25px auto;background:white;
+            border-radius:14px;overflow:hidden;">
+
+            <img src="${place.image}" alt="${place.name}"
+                style="width:100%;max-height:380px;object-fit:cover;">
+
+            <div style="padding:25px;">
+
+                <h2 style="color:#19382e;">${place.name}</h2>
+
+                <p style="color:#777;">${place.location}</p>
+
+                <p style="color:#555;line-height:1.7;">
+                    ${place.description}
+                </p>
+
+                <h3 style="color:#315a48;">What to discover</h3>
+
+                <p style="color:#555;line-height:1.7;">
+                    ${place.details}
+                </p>
+
+                ${place.website ? `
+                    <p style="margin-top:20px;">
+                        <a href="${place.website}" target="_blank"
+                            style="color:#315a48;font-weight:bold;">
+                            Official visitor information →
+                        </a>
+                    </p>
+                ` : ""}
+
+                <p style="font-size:12px;color:#777;margin-top:20px;">
+                    Photo: ${place.photoCredit} · Wikimedia Commons ·
+                    ${place.licenseName}
+                    · <a href="${place.licenseUrl}" target="_blank">Licence</a>
+                    · <a href="${place.sourceUrl}" target="_blank">Photo source</a>
+                </p>
+
+                <p style="margin-top:25px;">
+                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.search)}"
+                        target="_blank" style="color:#315a48;font-weight:bold;">
+                        Find location on Google Maps →
+                    </a>
+                </p>
+
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(page);
+}
+
+const previousOpenCategoryForHistory = openCategory;
+
+openCategory = function(category) {
+    if (category === "History and Heritage") {
+        openDartmoorHistoryList();
+        return;
+    }
+
+    return previousOpenCategoryForHistory(category);
+};
+</script>
+
 </body>
 </html>
