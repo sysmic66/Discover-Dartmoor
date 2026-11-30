@@ -11699,63 +11699,116 @@ L.marker([50.52625, -3.85632])
 }
 
 if (category === "Walking Routes") {
-        page.innerHTML = `
-            <button onclick="document.getElementById('attraction').remove()"
-                style="padding:12px 20px;background:#19382e;
-                color:white;border:0;border-radius:7px;">
-                ← Back
-            </button>
-
-            <h2 style="color:#19382e;text-align:center;">
-                Dartmoor Walking Routes
-            </h2>
-
-            <p style="text-align:center;color:#666;">
-                Discover beautiful walks across Dartmoor.
-            </p>
-
-            <div style="max-width:900px;margin:25px auto;
-                display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-                gap:20px;">
-
-                <div onclick="openHaytorWalks()"
-                    style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Haytor_Rocks_Dartmoor_%2810349503106%29.jpg"
-                        style="width:100%;height:190px;object-fit:cover;">
-                    <div style="padding:15px;">
-                        <h3 style="color:#19382e;">Haytor Circular Walk</h3>
-                        <p style="color:#666;">Explore dramatic granite tors and far-reaching views.</p>
-                        <span style="color:#987344;font-weight:bold;">VIEW WALK →</span>
-                    </div>
-                </div>
-
-                <div onclick="openBelleverWalks()"
-                    style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
-                    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700"
-                        style="width:100%;height:190px;object-fit:cover;">
-                    <div style="padding:15px;">
-                        <h3 style="color:#19382e;">Bellever Forest Walk</h3>
-                        <p style="color:#666;">Enjoy woodland trails and peaceful moorland scenery.</p>
-                        <span style="color:#987344;font-weight:bold;">VIEW WALK →</span>
-                    </div>
-                </div>
-
-                <div onclick="openPostbridgeWalks()"
-                    style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Clapper_bridge_at_Postbridge_Dartmoor.jpg"
-                        style="width:100%;height:190px;object-fit:cover;">
-                    <div style="padding:15px;">
-                        <h3 style="color:#19382e;">Postbridge Riverside Walk</h3>
-                        <p style="color:#666;">Discover riverside scenery and Dartmoor heritage.</p>
-                        <span style="color:#987344;font-weight:bold;">VIEW WALK →</span>
-                    </div>
-                </div>
-
-            </div>
-        `;
-        document.body.appendChild(page);
-        return;
+    const walkCategories = [
+        {
+            name: "Tor & Moorland Walks",
+            icon: "⛰️",
+            description: "Explore Dartmoor's famous granite tors and open moorland.",
+            action: "openHaytorWalks()"
+        },
+        {
+            name: "Woodland & Forest Walks",
+            icon: "🌲",
+            description: "Discover peaceful woodland trails and forest paths.",
+            action: "openBelleverWalks()"
+        },
+        {
+            name: "Rivers, Waterfalls & Valleys",
+            icon: "🌊",
+            description: "Follow rivers, discover waterfalls and explore valleys.",
+            action: "openPostbridgeWalks()"
+        },
+        {
+            name: "Reservoir & Lakeside Walks",
+            icon: "🏞️",
+            description: "Enjoy scenic waterside paths and reservoir views."
+        },
+        {
+            name: "Ancient History & Heritage Walks",
+            icon: "🏛️",
+            description: "Explore ancient monuments, historic sites and heritage trails."
+        },
+        {
+            name: "Village & Town Walks",
+            icon: "🏘️",
+            description: "Discover Dartmoor villages and their surrounding countryside."
+        },
+        {
+            name: "Family-Friendly Walks",
+            icon: "👨‍👩‍👧",
+            description: "Enjoy enjoyable walks suitable for families."
+        },
+        {
+            name: "Long-Distance & Challenging Walks",
+            icon: "🥾",
+            description: "Take on longer trails and more demanding adventures."
+        },
+        {
+            name: "Easy & Accessible Walks",
+            icon: "♿",
+            description: "Find easier routes and accessible walking experiences."
+        },
+        {
+            name: "Circular & Scenic Walks",
+            icon: "🌄",
+            description: "Discover beautiful circular routes and spectacular views."
         }
+    ];
+
+    page.innerHTML = `
+        <button onclick="document.getElementById('attraction').remove()"
+            style="padding:12px 20px;background:#19382e;
+            color:white;border:0;border-radius:7px;">
+            ← Back
+        </button>
+
+        <h2 style="color:#19382e;text-align:center;">
+            Dartmoor Walking Routes
+        </h2>
+
+        <p style="color:#666;text-align:center;">
+            Find your perfect walk and discover more of Dartmoor.
+        </p>
+
+        <div style="max-width:900px;margin:25px auto;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:16px;">
+
+            ${walkCategories.map((cat, index) => `
+                <div
+                    ${cat.action ? `onclick="${cat.action}"` : ""}
+                    style="background:white;border-radius:14px;
+                    padding:22px 18px;
+                    border:1px solid #e8e4d9;
+                    ${cat.action ? "cursor:pointer;" : "opacity:0.75;"}">
+
+                    <div style="font-size:34px;margin-bottom:12px;">
+                        ${cat.icon}
+                    </div>
+
+                    <h3 style="color:#19382e;margin:0 0 10px;">
+                        ${cat.name}
+                    </h3>
+
+                    <p style="color:#666;font-size:14px;line-height:1.5;">
+                        ${cat.description}
+                    </p>
+
+                    <span style="color:#987344;font-weight:bold;
+                        font-size:12px;">
+                        ${cat.action ? "EXPLORE WALKS →" : "WALKS COMING SOON"}
+                    </span>
+                </div>
+            `).join("")}
+
+        </div>
+    `;
+
+    document.body.appendChild(page);
+    return;
+}
+
 
     
 
