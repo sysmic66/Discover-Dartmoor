@@ -1550,7 +1550,340 @@ function openEastDartRiverbankDetails() {
 
     document.body.appendChild(page);
 }
+    function openTorMoorlandWalks() {
+    document.getElementById("attraction")?.remove();
 
+    const page = document.createElement("section");
+    page.id = "attraction";
+    page.style.cssText = `
+        position:fixed;inset:0;z-index:100;
+        background:#f6f4ed;overflow-y:auto;
+        padding:20px;box-sizing:border-box;
+    `;
+
+    const walks = [
+        {
+            id:"south-hessary",
+            name:"Princetown to South Hessary Tor",
+            image:"https://commons.wikimedia.org/wiki/Special:FilePath/South%20Hessary%20Tor.jpg",
+            photoCredit:"Nilfanion · Wikimedia Commons · CC BY-SA 3.0",
+            licenseName:"CC BY-SA 3.0",
+            licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/",
+            sourceUrl:"https://commons.wikimedia.org/wiki/File:South_Hessary_Tor.jpg",
+            distance:"2 miles",
+            time:"Around 1 hour",
+            difficulty:"Easy to Moderate",
+            type:"Out and Back",
+            start:"Princetown",
+            terrain:"Gravel-surfaced track and open moorland",
+            destination:"South Hessary Tor, Dartmoor",
+            summary:"A straightforward moorland walk from Princetown to one of Dartmoor's distinctive high points, with far-reaching views on a clear day.",
+            stops:[
+                ["Princetown","Start in the village and take time to look around before heading out onto the moor."],
+                ["Moorland Track","Follow the established track across open moorland. Keep to the path where possible."],
+                ["South Hessary Tor","Reach the granite tor and enjoy the views across the surrounding high moor."],
+                ["Return to Princetown","Retrace your route to the village."]
+            ],
+            instructions:"From Princetown, follow the established track towards South Hessary Tor. Keep to the same track on the return journey. Check local access notices before setting off.",
+            safety:"This route crosses exposed moorland. Weather can change quickly, even in summer. Wear suitable footwear, carry warm and waterproof clothing, and take a map and compass or a reliable GPS device."
+        },
+        {
+            id:"sharpitor-leather",
+            name:"Sharpitor & Leather Tor Circular",
+            image:"https://commons.wikimedia.org/wiki/Special:FilePath/Sharpitor%20-%20geograph.org.uk%20-%201695819.jpg",
+            photoCredit:"Mick Lobb · Wikimedia Commons · CC BY-SA 2.0",
+            licenseName:"CC BY-SA 2.0",
+            licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0/",
+            sourceUrl:"https://commons.wikimedia.org/wiki/File:Sharpitor_-_geograph.org.uk_-_1695819.jpg",
+            distance:"1.9 miles",
+            time:"Around 1 hour 5 minutes",
+            difficulty:"Moderate",
+            type:"Circular",
+            start:"Sharpitor car park area",
+            terrain:"Rocky moorland paths, uneven ground and short climbs",
+            destination:"Sharpitor, Dartmoor",
+            summary:"A short but rewarding circuit taking in the granite outcrops of Sharpitor and Leather Tor, with lovely views over the surrounding moorland.",
+            stops:[
+                ["Sharpitor","Begin near Sharpitor and make your way towards the granite outcrops."],
+                ["Leather Tor","Continue across the open moor to Leather Tor and enjoy the views."],
+                ["Moorland Return","Complete the circuit across the rough moorland paths back towards the starting area."]
+            ],
+            instructions:"This is an open moorland circuit rather than a surfaced path. Follow a suitable walking map for the full loop and take care when crossing rocky sections.",
+            safety:"The ground is uneven and can become slippery when wet. There are exposed rocks and short steep sections. Check parking arrangements and access before travelling."
+        },
+        {
+            id:"high-willhays",
+            name:"High Willhays & Yes Tor",
+            image:"https://commons.wikimedia.org/wiki/Special:FilePath/High_Willhays.jpg",
+            photoCredit:"Stephen Dawson · Wikimedia Commons · CC BY-SA 2.0",
+            licenseName:"CC BY-SA 2.0",
+            licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0/",
+            sourceUrl:"https://commons.wikimedia.org/wiki/File:High_Willhays.jpg",
+            distance:"8.5 miles",
+            time:"Around 4½–6 hours",
+            difficulty:"Challenging",
+            type:"Circular",
+            start:"Okehampton",
+            terrain:"Steep climbs, rocky tracks and exposed high moorland",
+            destination:"High Willhays, Dartmoor",
+            summary:"A demanding high-moorland adventure to High Willhays, the highest point on Dartmoor, with Yes Tor also on the route.",
+            stops:[
+                ["Okehampton","Start from the Okehampton area and check the route and access information before setting out."],
+                ["Yes Tor","Climb towards Yes Tor, where the views open out across the northern moor."],
+                ["High Willhays","Continue to High Willhays, Dartmoor's highest point."],
+                ["Return","Follow your planned route back towards Okehampton."]
+            ],
+            instructions:"Plan this walk carefully using a current detailed map. The route crosses remote, exposed terrain and should only be attempted by walkers equipped for a long moorland day.",
+            safety:"IMPORTANT: This area includes or borders the Okehampton military training area. Check Ministry of Defence firing notices and obey all range signs and closures. Do not enter a closed range. Poor visibility, strong winds and cold conditions can make this walk hazardous."
+        },
+        {
+            id:"great-mis",
+            name:"Great Mis Tor from Merrivale",
+            image:"https://commons.wikimedia.org/wiki/Special:FilePath/Great%20Mis%20Tor%20and%20Swelltor.jpg",
+            photoCredit:"Nilfanion · Wikimedia Commons · CC BY-SA 3.0",
+            licenseName:"CC BY-SA 3.0",
+            licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/",
+            sourceUrl:"https://commons.wikimedia.org/wiki/File:Great_Mis_Tor_and_Swelltor.jpg",
+            distance:"1.2 miles",
+            time:"Around 45 minutes",
+            difficulty:"Moderate",
+            type:"Out and Back",
+            start:"Merrivale",
+            terrain:"Rough moorland paths and rocky ground",
+            destination:"Great Mis Tor, Dartmoor",
+            summary:"A short moorland outing to an impressive granite tor overlooking the western side of Dartmoor.",
+            stops:[
+                ["Merrivale","Begin near the Merrivale area, known for its prehistoric monuments."],
+                ["Open Moorland","Cross the rough ground towards Great Mis Tor, keeping track of your position."],
+                ["Great Mis Tor","Explore the granite outcrops and take in the views before returning."]
+            ],
+            instructions:"Walk out from Merrivale towards Great Mis Tor and return by the same general route. Use a map to identify the safest line across the moor.",
+            safety:"Although short, this is not a surfaced path. Expect uneven rocks, wet ground and exposed weather. Keep clear of archaeological remains and do not climb on fragile structures."
+        },
+        {
+            id:"great-staple",
+            name:"Great Staple Tor & Roos Tor",
+            image:"https://commons.wikimedia.org/wiki/Special:FilePath/Great%20Staple%20Tor%20-%20geograph.org.uk%20-%201386572.jpg",
+            photoCredit:"Roger Cornfoot · Wikimedia Commons · CC BY-SA 2.0",
+            licenseName:"CC BY-SA 2.0",
+            licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0/",
+            sourceUrl:"https://commons.wikimedia.org/wiki/File:Great_Staple_Tor_-_geograph.org.uk_-_1386572.jpg",
+            distance:"Around 2 miles",
+            time:"Around 1–1½ hours",
+            difficulty:"Moderate",
+            type:"Out and Back",
+            start:"Pork Hill",
+            terrain:"Open moorland, rocky tracks and uneven granite",
+            destination:"Great Staple Tor, Dartmoor",
+            summary:"Visit the dramatic granite stacks of Great Staple Tor, with the option to extend your outing towards Roos Tor if conditions and time allow.",
+            stops:[
+                ["Pork Hill","Start from the Pork Hill area and check parking and access arrangements."],
+                ["Great Staple Tor","Make your way across the moor to the striking granite formations."],
+                ["Roos Tor Extension","Confident walkers can consider extending the outing towards Roos Tor using a detailed map."],
+                ["Return","Retrace your route towards Pork Hill."]
+            ],
+            instructions:"The approximate distance is for the outing to the Staple Tors. Adding Roos Tor will make the walk longer. Use a detailed map to plan the extension rather than relying on the app for navigation.",
+            safety:"The route crosses open, uneven moorland. Granite can be slippery and the weather exposed. Avoid climbing on unstable rock stacks and take care around livestock."
+        },
+        {
+            id:"rippon-tor",
+            name:"Rippon Tor Circular",
+            image:"https://commons.wikimedia.org/wiki/Special:FilePath/Rippon%20Tor%20%283447%29.jpg",
+            photoCredit:"Nilfanion · Wikimedia Commons · CC BY-SA 4.0",
+            licenseName:"CC BY-SA 4.0",
+            licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+            sourceUrl:"https://commons.wikimedia.org/wiki/File:Rippon_Tor_(3447).jpg",
+            distance:"7.3 miles",
+            time:"Around 3 hours",
+            difficulty:"Moderate to Challenging",
+            type:"Circular",
+            start:"Rippon Tor area",
+            terrain:"Moorland tracks, open ground and uneven paths",
+            destination:"Rippon Tor, Dartmoor",
+            summary:"A longer circuit through open countryside around Rippon Tor, with wide views across the southern moor.",
+            stops:[
+                ["Starting Area","Begin from a suitable access point near Rippon Tor. Check parking and access before setting off."],
+                ["Rippon Tor","Visit the summit area and enjoy the views across the surrounding landscape."],
+                ["Open Moorland","Continue around the planned circuit, following established tracks and carefully checking your position."],
+                ["Return","Complete the loop back to your starting point."]
+            ],
+            instructions:"This is a longer route and the exact line should be planned using a current walking map. Follow established paths where possible and allow extra time for navigation and breaks.",
+            safety:"This is a substantial moorland walk. Carry enough water, food, warm layers and waterproofs. Conditions can change quickly and some sections may be boggy or difficult to follow in poor visibility."
+        }
+    ];
+
+    page.innerHTML = `
+        <button onclick="openCategory('Walking Routes')"
+            style="padding:12px 20px;background:#19382e;color:white;
+            border:0;border-radius:7px;">
+            ← Back to Walk Categories
+        </button>
+
+        <h2 style="color:#19382e;text-align:center;">
+            Tor & Moorland Walks
+        </h2>
+        <p style="color:#666;text-align:center;">
+            Discover granite tors, open moorland and far-reaching views.
+        </p>
+
+        <div style="max-width:850px;margin:25px auto;display:grid;gap:18px;">
+            ${walks.map(walk => `
+                <div onclick="openTorMoorlandWalkDetails('${walk.id}')"
+                    style="background:white;padding:16px;border-radius:14px;
+                    border:1px solid #e8e4d9;cursor:pointer;">
+                    <img src="${walk.image}" alt="${walk.name}"
+                        style="width:100%;height:190px;object-fit:cover;
+                        border-radius:10px;">
+                    <p style="font-size:11px;color:#777;margin:7px 0;">
+                        Photo: ${walk.photoCredit}
+                    </p>
+                    <h3 style="color:#19382e;margin:8px 0;">${walk.name}</h3>
+                    <p style="color:#666;font-size:14px;">
+                        ${walk.summary}
+                    </p>
+                    <p style="color:#987344;font-size:13px;font-weight:bold;">
+                        ${walk.distance} · ${walk.time} · ${walk.difficulty}
+                    </p>
+                    <span style="color:#987344;font-weight:bold;font-size:12px;">
+                        VIEW WALK GUIDE →
+                    </span>
+                </div>
+            `).join("")}
+        </div>
+    `;
+
+    document.body.appendChild(page);
+    window.torMoorlandWalks = walks;
+}
+
+function openTorMoorlandWalkDetails(id) {
+    const walk = (window.torMoorlandWalks || []).find(item => item.id === id);
+    if (!walk) return;
+
+    document.getElementById("walkGuide")?.remove();
+
+    const page = document.createElement("section");
+    page.id = "walkGuide";
+    page.style.cssText = `
+        position:fixed;inset:0;z-index:1000;
+        background:#f6f4ed;overflow-y:auto;
+        padding:20px;box-sizing:border-box;
+    `;
+
+    const stops = walk.stops.map((stop, index) => `
+        <h4 style="color:#19382e;">${index + 1}. ${stop[0]}</h4>
+        <p>${stop[1]}</p>
+    `).join("");
+
+    const mapsUrl = "https://www.google.com/maps/search/?api=1&query="
+        + encodeURIComponent(walk.start + " Dartmoor");
+
+    page.innerHTML = `
+        <button onclick="document.getElementById('walkGuide').remove()"
+            style="background:#19382e;color:white;padding:12px 20px;
+            border:0;border-radius:7px;">
+            ← Back to Walks
+        </button>
+
+        <div style="max-width:850px;margin:22px auto;background:white;
+            border-radius:14px;overflow:hidden;">
+            <div style="padding:20px;">
+
+                <h2 style="color:#19382e;">${walk.name}</h2>
+
+                <img src="${walk.image}" alt="${walk.name}"
+                    style="width:100%;max-height:250px;object-fit:cover;
+                    border-radius:12px;">
+
+                <p style="font-size:11px;color:#777;">
+                    Photo: ${walk.photoCredit}
+                    · <a href="${walk.licenseUrl}" target="_blank"
+                    rel="noopener">View licence</a>
+                    · <a href="${walk.sourceUrl}" target="_blank"
+                    rel="noopener">Image source</a>
+                </p>
+
+                <h3 style="color:#315a48;">Route Information</h3>
+                <div style="background:#e5eadf;padding:15px;
+                    border-radius:10px;">
+                    <p><strong>Distance:</strong> ${walk.distance}</p>
+                    <p><strong>Estimated time:</strong> ${walk.time}</p>
+                    <p><strong>Difficulty:</strong> ${walk.difficulty}</p>
+                    <p><strong>Route type:</strong> ${walk.type}</p>
+                    <p><strong>Starting point:</strong> ${walk.start}</p>
+                    <p><strong>Terrain:</strong> ${walk.terrain}</p>
+                </div>
+
+                <h3 style="color:#19382e;margin-top:24px;">Route Map</h3>
+                <div style="background:#f6f4ed;padding:16px;
+                    border:1px solid #e8e4d9;border-radius:10px;">
+                    <p style="margin-top:0;">
+                        Use a current Ordnance Survey map or a trusted
+                        walking map to follow the route.
+                    </p>
+                    <a href="https://explore.osmaps.com/"
+                        target="_blank" rel="noopener"
+                        style="color:#315a48;font-weight:bold;">
+                        Open OS Maps →
+                    </a>
+                    <p style="font-size:12px;color:#777;margin-bottom:0;">
+                        This app guide provides route information but does
+                        not show a verified navigational route. Always take
+                        a suitable map and check access before setting off.
+                    </p>
+                </div>
+
+                <div style="margin-top:18px;">
+                    <a href="#torWalkStops"
+                        onclick="document.getElementById('torWalkStops').scrollIntoView({behavior:'smooth'});return false;"
+                        style="display:inline-block;background:#8a4b20;
+                        color:white;padding:13px 18px;border-radius:7px;
+                        text-decoration:none;font-weight:bold;">
+                        View Walk Guide ↓
+                    </a>
+                </div>
+
+                <div id="torWalkStops"
+                    style="background:#e5eadf;padding:16px;
+                    border-radius:10px;margin-top:20px;">
+                    <h3 style="color:#19382e;margin-top:0;">Guided Stops</h3>
+                    ${stops}
+                </div>
+
+                <div style="background:#f6f4ed;padding:16px;
+                    border-radius:10px;margin-top:18px;">
+                    <h3 style="color:#19382e;margin-top:0;">
+                        Walking Instructions
+                    </h3>
+                    <p>${walk.instructions}</p>
+                </div>
+
+                <div style="background:#f8e3df;color:#7b2922;
+                    padding:16px;border-radius:10px;margin-top:18px;">
+                    <h3 style="margin-top:0;">Walking Safety</h3>
+                    <p>${walk.safety}</p>
+                    <p>Tell someone where you are going, check the weather
+                    and access information, and carry a fully charged phone.
+                    In an emergency call 999 and ask for the police.</p>
+                </div>
+
+                <a href="${mapsUrl}" target="_blank" rel="noopener"
+                    style="display:inline-block;background:#19382e;
+                    color:white;padding:14px 20px;border-radius:7px;
+                    text-decoration:none;margin-top:20px;">
+                    Find Starting Point in Google Maps →
+                </a>
+
+                <p style="font-size:12px;color:#777;margin-top:18px;">
+                    Distances and walking times are approximate. Conditions,
+                    access and route choices can affect the walk.
+                </p>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(page);
+}
     function openHaytorWalkDetails(id) {
     const walk = (window.haytorWalks || []).find(
         item => item.id === id
@@ -11704,7 +12037,7 @@ if (category === "Walking Routes") {
             name: "Tor & Moorland Walks",
             icon: "⛰️",
             description: "Explore Dartmoor's famous granite tors and open moorland.",
-            action: "openHaytorWalks()"
+            action: "openTorMoorlandWalks()"
         },
         {
             name: "Woodland & Forest Walks",
