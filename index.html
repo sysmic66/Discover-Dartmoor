@@ -16223,6 +16223,8 @@ if (category === "Wildlife") {
                 <button onclick="filterDartmoorMapMarkers('visitor')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Visitor information</button>
                 <button onclick="filterDartmoorMapMarkers('heritage')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Heritage</button>
                 <button onclick="filterDartmoorMapMarkers('nature')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Nature & views</button>
+                <button onclick="filterDartmoorMapMarkers('villages')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Villages</button>
+                <button onclick="filterDartmoorMapMarkers('landmarks')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Tors & landmarks</button>
             </div>
             <p id="dartmoorMapFilterStatus" style="font-size:12px;color:#666;margin:10px 0 0;">
                 Showing all mapped places.
@@ -16876,8 +16878,10 @@ L.marker([50.52625, -3.85632])
             if (category === "visitor") matches = /visitor centre|visitor information|tourist information/.test(popupText);
             if (category === "heritage") matches = /clapper|historic|heritage|stone circle|stone row|ancient|mine|medieval|monument|bridge/.test(popupText);
             if (category === "nature") matches = /reservoir|forest|wood|waterfall|gorge|moorland|river|nature|scenic/.test(popupText);
+            if (category === "villages") matches = /widecombe-in-the-moor|widecombe/.test(popupText);
+            if (category === "landmarks") matches = /haytor rocks|hound tor|bowerman|brentor|dartmeet|fingle bridge|belstone tor|yes tor|rippon tor|dewerstone|shaugh bridge|spitchwick/.test(popupText);
             if (category === "attractions") {
-                matches = !/car park|parking|visitor centre|visitor information|tourist information/.test(popupText);
+                matches = /castle drogo|becky falls|buckfast abbey|okehampton castle/.test(popupText);
             }
 
             if (matches) {
@@ -16895,7 +16899,9 @@ L.marker([50.52625, -3.85632])
                 parking:"car parks",
                 visitor:"visitor information points",
                 heritage:"heritage locations",
-                nature:"nature and scenic locations"
+                nature:"nature and scenic locations",
+                villages:"villages",
+                landmarks:"tors and landmarks"
             };
             status.textContent = "Showing " + shown + " " + (labels[category] || "mapped places") + ".";
         }
