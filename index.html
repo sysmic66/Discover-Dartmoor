@@ -13713,6 +13713,81 @@ rippon: {
         }
     },
 
+    arms_tor: {
+        name: "Arms Tor",
+        summary: "Explore a rugged tor on Dartmoor's north-western edge.",
+        description: "Arms Tor is a granite outcrop on the north-western side of Dartmoor. Its exposed position offers broad views across the surrounding moorland; access is over open, uneven ground.",
+        details: "Arms Tor is a granite outcrop on the north-western side of Dartmoor. Its exposed position offers broad views across the surrounding moorland; access is over open, uneven ground.",
+        visitorInfo: {
+            parking: "Use recognised public parking nearby and avoid obstructing narrow moorland lanes or access points.",
+            access: "Open moorland access; check the route and access rights before setting out. Ground is rough and exposed.",
+            facilities: "No dedicated visitor facilities at the tor.",
+            dogs: "Keep dogs under close control around livestock and wildlife.",
+            highlights: "Granite tor on the north-western edge of Dartmoor with far-reaching moorland views.",
+            safety: "Check weather and visibility, carry suitable navigation and footwear, and take care on uneven or boggy ground."
+        }
+    },
+
+    birch_tor: {
+        name: "Birch Tor",
+        summary: "Visit a granite tor in Dartmoor's historic mining landscape.",
+        description: "Birch Tor lies in the eastern part of Dartmoor, in a landscape shaped by historic tin mining. The surrounding terrain is open and uneven, so suitable footwear and navigation are important.",
+        details: "Birch Tor lies in the eastern part of Dartmoor, in a landscape shaped by historic tin mining. The surrounding terrain is open and uneven, so suitable footwear and navigation are important.",
+        visitorInfo: {
+            parking: "Use recognised public parking nearby and avoid obstructing narrow moorland lanes or access points.",
+            access: "Open moorland access; check the route and access rights before setting out. Ground is rough and exposed.",
+            facilities: "No dedicated visitor facilities at the tor.",
+            dogs: "Keep dogs under close control around livestock and wildlife.",
+            highlights: "Granite tor on the eastern moor near the historic Golden Dagger mine area.",
+            safety: "Check weather and visibility, carry suitable navigation and footwear, and take care on uneven or boggy ground."
+        }
+    },
+
+    buckland_beacon: {
+        name: "Buckland Beacon",
+        summary: "Take in wide views from a landmark above the eastern moor.",
+        description: "Buckland Beacon is a prominent hilltop landmark on the eastern side of Dartmoor, with open views across the surrounding countryside. The approach is over exposed ground.",
+        details: "Buckland Beacon is a prominent hilltop landmark on the eastern side of Dartmoor, with open views across the surrounding countryside. The approach is over exposed ground.",
+        visitorInfo: {
+            parking: "Use recognised public parking nearby and avoid obstructing narrow moorland lanes or access points.",
+            access: "Open moorland access; check the route and access rights before setting out. Ground is rough and exposed.",
+            facilities: "No dedicated visitor facilities at the tor.",
+            dogs: "Keep dogs under close control around livestock and wildlife.",
+            highlights: "Prominent hilltop landmark on the eastern side of Dartmoor.",
+            safety: "Check weather and visibility, carry suitable navigation and footwear, and take care on uneven or boggy ground."
+        }
+    },
+
+    crockern_tor: {
+        name: "Crockern Tor",
+        summary: "Discover a tor linked to Dartmoor's stannary history.",
+        description: "Crockern Tor is associated with the historic meeting place of the Stannary Parliament, where tin-mining matters were once discussed. The tor and surrounding moorland are exposed and can be difficult to navigate in poor weather.",
+        details: "Crockern Tor is associated with the historic meeting place of the Stannary Parliament, where tin-mining matters were once discussed. The tor and surrounding moorland are exposed and can be difficult to navigate in poor weather.",
+        visitorInfo: {
+            parking: "Use recognised public parking nearby and avoid obstructing narrow moorland lanes or access points.",
+            access: "Open moorland access; check the route and access rights before setting out. Ground is rough and exposed.",
+            facilities: "No dedicated visitor facilities at the tor.",
+            dogs: "Keep dogs under close control around livestock and wildlife.",
+            highlights: "Granite tor on the high moor near the historic meeting place of the Stannary Parliament.",
+            safety: "Check weather and visibility, carry suitable navigation and footwear, and take care on uneven or boggy ground."
+        }
+    },
+
+    north_hessary_tor: {
+        name: "North Hessary Tor",
+        summary: "Visit a high moorland tor near Princetown.",
+        description: "North Hessary Tor stands above Princetown and is recognisable by the communications mast nearby. The open moorland setting can be exposed, with rough and boggy ground in places.",
+        details: "North Hessary Tor stands above Princetown and is recognisable by the communications mast nearby. The open moorland setting can be exposed, with rough and boggy ground in places.",
+        visitorInfo: {
+            parking: "Use recognised public parking nearby and avoid obstructing narrow moorland lanes or access points.",
+            access: "Open moorland access; check the route and access rights before setting out. Ground is rough and exposed.",
+            facilities: "No dedicated visitor facilities at the tor.",
+            dogs: "Keep dogs under close control around livestock and wildlife.",
+            highlights: "High moorland tor near Princetown, recognisable by its communications mast.",
+            safety: "Check weather and visibility, carry suitable navigation and footwear, and take care on uneven or boggy ground."
+        }
+    },
+
     bonehill_rocks: {
         name: "Bonehill Rocks",
         summary: "Explore the distinctive granite outcrops above Widecombe-in-the-Moor.",
@@ -14517,7 +14592,7 @@ function getPlaceCategory(id) {
             "south_hessary_tor", "dewerstone","cosdon_hill", "great_links_tor",
 "steeperton_tor", "oke_tor",
 "sourton_tors", "pew_tor"
-        , "hare_tor", "doe_tor", "white_tor", "hookney_tor", "beardown_tor", "longaford_tor", "chinkwell_tor", "aish_tor", "bonehill_rocks", "hingston_hill_stone_row", "dr_blackalls_drive", "sharp_tor_dartmeet", "vixen_tor"],
+        , "hare_tor", "doe_tor", "white_tor", "hookney_tor", "beardown_tor", "longaford_tor", "chinkwell_tor", "aish_tor", "bonehill_rocks", "hingston_hill_stone_row", "dr_blackalls_drive", "sharp_tor_dartmeet", "vixen_tor", "arms_tor", "birch_tor", "buckland_beacon", "crockern_tor", "north_hessary_tor"],
 
         "water-reservoirs": [
             "postbridge", "burrator", "fernworthy",
@@ -16704,6 +16779,11 @@ if (category === "Wildlife") {
         {name:"Dr Blackall's Drive",type:"Nature & walking",lat:50.5191,lng:-3.9026,description:"Historic moorland track above the Dart valley near New Bridge."},
         {name:"Sharp Tor (Dartmeet)",type:"Landmark",lat:50.5501,lng:-3.8689,description:"Granite tor above the Dartmeet area and the East Dart valley."},
         {name:"Vixen Tor",type:"Landmark",lat:50.5538,lng:-4.0768,description:"Distinctive granite tor near Merrivale, viewed from surrounding public routes."},
+        {name:"Arms Tor",type:"Landmark",lat:50.6571710807,lng:-4.0640490732,description:"Granite tor on the north-western edge of Dartmoor with far-reaching moorland views."},
+        {name:"Birch Tor",type:"Landmark",lat:50.61816581,lng:-3.8580670486,description:"Granite tor on the eastern moor near the historic Golden Dagger mine area."},
+        {name:"Buckland Beacon",type:"Landmark",lat:50.5440044116,lng:-3.7868026149,description:"Prominent hilltop landmark on the eastern side of Dartmoor."},
+        {name:"Crockern Tor",type:"Landmark",lat:50.5646086846,lng:-3.9555074722,description:"Granite tor on the high moor near the historic meeting place of the Stannary Parliament."},
+        {name:"North Hessary Tor",type:"Landmark",lat:50.5503670468,lng:-4.0075395359,description:"High moorland tor near Princetown, recognisable by its communications mast."},
         {name:"Bellever Tor",type:"Nature & walking",lat:50.5719313092,lng:-3.9153861380,description:"Granite tor above Bellever Forest."},
         {name:"Cox Tor",type:"Nature & walking",lat:50.5668168257,lng:-4.0760228507,description:"Western Dartmoor tor with wide moorland views."},
         {name:"Great Staple Tor",type:"Landmark",lat:50.5655039412,lng:-4.0600397788,description:"Granite outcrop on the Merrivale range."},
@@ -17679,6 +17759,11 @@ L.marker([50.52625, -3.85632])
     addDartmoorDestinationMarker("Dr Blackall's Drive",50.5191,-3.9026,"dr_blackalls_drive","Historic moorland track above the Dart valley near New Bridge.");
     addDartmoorDestinationMarker("Sharp Tor (Dartmeet)",50.5501,-3.8689,"sharp_tor_dartmeet","Granite tor above the Dartmeet area and the East Dart valley.");
     addDartmoorDestinationMarker("Vixen Tor",50.5538,-4.0768,"vixen_tor","Distinctive granite tor near Merrivale, viewed from surrounding public routes.");
+    addDartmoorDestinationMarker("Arms Tor",50.6571710807,-4.0640490732,"arms_tor","Granite tor on the north-western edge of Dartmoor with far-reaching moorland views.");
+    addDartmoorDestinationMarker("Birch Tor",50.61816581,-3.8580670486,"birch_tor","Granite tor on the eastern moor near the historic Golden Dagger mine area.");
+    addDartmoorDestinationMarker("Buckland Beacon",50.5440044116,-3.7868026149,"buckland_beacon","Prominent hilltop landmark on the eastern side of Dartmoor.");
+    addDartmoorDestinationMarker("Crockern Tor",50.5646086846,-3.9555074722,"crockern_tor","Granite tor on the high moor near the historic meeting place of the Stannary Parliament.");
+    addDartmoorDestinationMarker("North Hessary Tor",50.5503670468,-4.0075395359,"north_hessary_tor","High moorland tor near Princetown, recognisable by its communications mast.");
     addDartmoorDestinationMarker("Venford Reservoir",50.523451,-3.856035,"venford","Reservoir on the southern moor, with woodland and waterside walking.");
     addDartmoorDestinationMarker("Okehampton Castle",50.730732,-4.008332,"okehamptoncastle","Medieval castle ruins overlooking the West Okement Valley.");
     addDartmoorDestinationMarker("Grey Wethers Stone Circles",50.63196,-3.9262,"greywethers","Pair of prehistoric stone circles on the high moor.");
