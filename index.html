@@ -16877,6 +16877,24 @@ L.marker([50.52625, -3.85632])
     .addTo(map)
     .bindPopup('<b>Venford Reservoir West Car Park</b><br>Parking beside the reservoir dam, with public toilets nearby.');
 
+    // Dedicated walking-route start markers. Coordinates reuse the existing verified map pins
+    // for the named start locations; these are start points, not drawn route tracks.
+    const dartmoorWalkStarts = [
+        {name:"Dartmeet River Valley Circular",start:"Dartmeet Car Park",lat:50.54254,lng:-3.87556,detail:"3.5 miles · Moderate · circular river-valley walk."},
+        {name:"Two Bridges & Wistman's Wood Circuit",start:"Two Bridges Car Park",lat:50.55816,lng:-3.96512,detail:"4.3 miles · Moderate · moorland circuit to the Wistman's Wood viewpoint."},
+        {name:"Norsworthy Bridge to Deancombe",start:"Norsworthy Bridge Car Park",lat:50.50606,lng:-4.01981,detail:"2 km one way · Miles Without Stiles: For Many · follows an old farm track into Narrator Brook Valley."}
+    ];
+    const dartmoorWalkIcon = L.divIcon({
+        className:"dartmoor-walk-map-icon",
+        html:'<div style="width:30px;height:30px;border-radius:50%;background:#c9a66b;border:3px solid white;box-shadow:0 1px 6px #555;display:flex;align-items:center;justify-content:center;font-size:17px;">🥾</div>',
+        iconSize:[36,36],iconAnchor:[18,18],popupAnchor:[0,-17]
+    });
+    dartmoorWalkStarts.forEach(function(walk) {
+        L.marker([walk.lat,walk.lng],{icon:dartmoorWalkIcon})
+            .addTo(map)
+            .bindPopup('<div style="min-width:190px;"><strong style="color:#19382e;">🥾 '+walk.name+'</strong><br><span style="color:#987344;font-size:12px;">WALKING ROUTE START</span><br><strong>Start:</strong> '+walk.start+'<br>'+walk.detail+'<br><button onclick="openCategory(\'Walking Routes\')" style="margin-top:9px;background:#19382e;color:white;padding:8px 12px;border:0;border-radius:6px;">Browse walking routes</button></div>');
+    });
+
     const dartmoorFilterMarkers = [];
     map.eachLayer(function(layer) {
         if (layer instanceof L.Marker && layer.getPopup()) dartmoorFilterMarkers.push(layer);
@@ -16888,6 +16906,9 @@ L.marker([50.52625, -3.85632])
             ? popupContent
             : (popupContent && popupContent.textContent) || "").toLowerCase();
         const markerName = popupText.replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim();
+
+        // Walking route start pins are a separate category, even when located at a car park.
+        if (/walking route start/.test(markerName)) return "walks";
 
         // Give practical map facilities and parking their own clear categories first.
         if (/car park|parking/.test(markerName)) return "parking";
