@@ -16380,6 +16380,11 @@ if (category === "Wildlife") {
         const nearbyMap = window.dartmoorMapInstance;
         const nearbyLayer = window.dartmoorNearbyLayerGroup;
         if (nearbyMap && nearbyLayer && window.L) {
+            // Nearby mode is deliberately uncluttered: hide the full set of browse-map pins.
+            // The nearby layer below will contain only the user's location and matching results.
+            (window.dartmoorBaseMapMarkers || []).forEach(function(layer) {
+                if (nearbyMap.hasLayer(layer)) nearbyMap.removeLayer(layer);
+            });
             nearbyLayer.clearLayers();
             const nearbyBounds = L.latLngBounds([[userLat,userLng]]);
             L.marker([userLat,userLng])
@@ -16493,11 +16498,6 @@ locationButton.onAdd = function() {
 
                 map.setView([lat, lng], 14);
                 showNearbyDartmoorPlaces(lat,lng);
-
-                L.marker([lat, lng])
-                    .addTo(map)
-                    .bindPopup('You are here')
-                    .openPopup();
             },
             function() {
                 alert('Unable to get your location. Please allow location access.');
@@ -17046,6 +17046,8 @@ L.marker([50.52625, -3.85632])
     map.eachLayer(function(layer) {
         if (layer instanceof L.Marker && layer.getPopup()) dartmoorFilterMarkers.push(layer);
     });
+    // Keep a reference so nearby search can temporarily hide these default browse pins.
+    window.dartmoorBaseMapMarkers = dartmoorFilterMarkers;
 
     function getDartmoorMarkerCategory(layer) {
         const popupContent = layer.getPopup().getContent();
