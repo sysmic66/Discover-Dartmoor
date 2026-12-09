@@ -16307,6 +16307,11 @@ if (category === "Wildlife") {
                 border:0;border-radius:8px;font-weight:bold;">
                 FIND PLACES NEAR ME
             </button>
+            <button onclick="clearNearbyDartmoorSearch()"
+                style="padding:12px 18px;margin:8px 0 0 6px;background:#e8e3d8;color:#19382e;
+                border:1px solid #c9c1b2;border-radius:8px;font-weight:bold;">
+                CLEAR SEARCH &amp; SHOW ALL MAP PLACES
+            </button>
             <p id="nearbyStatus" style="color:#666;font-size:13px;margin:12px 0;"></p>
             <div id="nearbyPlacesList" style="display:grid;gap:10px;"></div>
         </section>
@@ -16350,6 +16355,31 @@ if (category === "Wildlife") {
 
     window.updateNearbyCategory = function() {
         if (lastNearbyLocation) showNearbyDartmoorPlaces(lastNearbyLocation.lat,lastNearbyLocation.lng);
+    };
+
+    window.clearNearbyDartmoorSearch = function() {
+        lastNearbyLocation = null;
+        const nearbyMap = window.dartmoorMapInstance;
+        const nearbyLayer = window.dartmoorNearbyLayerGroup;
+        if (nearbyMap && nearbyLayer) {
+            nearbyLayer.clearLayers();
+            if (nearbyMap.hasLayer(nearbyLayer)) nearbyMap.removeLayer(nearbyLayer);
+        }
+        // Restore the standard map pins and reset the map to the full Dartmoor view.
+        (window.dartmoorBaseMapMarkers || []).forEach(function(layer) {
+            if (nearbyMap && !nearbyMap.hasLayer(layer)) layer.addTo(nearbyMap);
+        });
+        const categorySelect = document.getElementById("nearbyCategoryFilter");
+        if (categorySelect) categorySelect.value = "all";
+        const list = document.getElementById("nearbyPlacesList");
+        const status = document.getElementById("nearbyStatus");
+        if (list) list.innerHTML = "";
+        if (status) status.textContent = "Nearby search cleared. All map places are visible again.";
+        if (window.filterDartmoorMapMarkers) window.filterDartmoorMapMarkers("all");
+        if (nearbyMap) {
+            nearbyMap.setView([50.57,-3.9],10);
+            nearbyMap.invalidateSize();
+        }
     };
 
     function showNearbyDartmoorPlaces(userLat,userLng) {
