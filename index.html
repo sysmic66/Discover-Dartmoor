@@ -16213,6 +16213,22 @@ if (category === "Wildlife") {
             margin:20px auto;max-width:1000px;">
         </div>
 
+        <section style="max-width:1000px;margin:12px auto 20px;padding:15px;
+            background:#f6f4ed;border-radius:12px;">
+            <h3 style="color:#19382e;margin:0 0 10px;">Filter map places</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button onclick="filterDartmoorMapMarkers('all')" style="padding:10px 13px;background:#19382e;color:white;border:0;border-radius:7px;">All places</button>
+                <button onclick="filterDartmoorMapMarkers('attractions')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Attractions</button>
+                <button onclick="filterDartmoorMapMarkers('parking')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Car parks</button>
+                <button onclick="filterDartmoorMapMarkers('visitor')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Visitor information</button>
+                <button onclick="filterDartmoorMapMarkers('heritage')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Heritage</button>
+                <button onclick="filterDartmoorMapMarkers('nature')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Nature & views</button>
+            </div>
+            <p id="dartmoorMapFilterStatus" style="font-size:12px;color:#666;margin:10px 0 0;">
+                Showing all mapped places.
+            </p>
+        </section>
+
         <section style="max-width:1000px;margin:22px auto;padding:18px;
             background:#f6f4ed;border-radius:14px;">
             <h3 style="color:#19382e;margin:0 0 8px;">📍 Nearby places</h3>
@@ -16841,6 +16857,46 @@ L.marker([50.54254, -3.87556])
 L.marker([50.52625, -3.85632])
     .addTo(map)
     .bindPopup('<b>Venford Reservoir West Car Park</b><br>Parking beside the reservoir dam, with public toilets nearby.');
+
+    window.filterDartmoorMapMarkers = function(category) {
+        let shown = 0;
+        map.eachLayer(function(layer) {
+            if (!(layer instanceof L.Marker) || !layer.getPopup()) return;
+            const popupContent = layer.getPopup().getContent();
+            const popupText = (typeof popupContent === "string"
+                ? popupContent
+                : (popupContent && popupContent.textContent) || "").toLowerCase();
+
+            let matches = category === "all";
+            if (category === "parking") matches = /car park|parking/.test(popupText);
+            if (category === "visitor") matches = /visitor centre|visitor information|tourist information/.test(popupText);
+            if (category === "heritage") matches = /clapper|historic|heritage|stone circle|stone row|ancient|mine|medieval|monument|bridge/.test(popupText);
+            if (category === "nature") matches = /reservoir|forest|wood|waterfall|gorge|moorland|river|nature|scenic/.test(popupText);
+            if (category === "attractions") {
+                matches = !/car park|parking|visitor centre|visitor information|tourist information/.test(popupText);
+            }
+
+            if (matches) {
+                if (!map.hasLayer(layer)) layer.addTo(map);
+                shown++;
+            } else if (map.hasLayer(layer)) {
+                map.removeLayer(layer);
+            }
+        });
+        const status = document.getElementById("dartmoorMapFilterStatus");
+        if (status) {
+            const labels = {
+                all:"all mapped places",
+                attractions:"attractions and landmarks",
+                parking:"car parks",
+                visitor:"visitor information points",
+                heritage:"heritage locations",
+                nature:"nature and scenic locations"
+            };
+            status.textContent = "Showing " + shown + " " + (labels[category] || "mapped places") + ".";
+        }
+    };
+
     }, 100);
 
     return;
