@@ -16939,7 +16939,7 @@ L.marker([50.52625, -3.85632])
         const popupText = (typeof popupContent === "string"
             ? popupContent
             : (popupContent && popupContent.textContent) || "").toLowerCase();
-        const markerName = popupText.replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim();
+        const markerName = popupText.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 
         // Walking route start pins are a separate category, even when located at a car park.
         if (/walking route start/.test(markerName)) return "walks";
