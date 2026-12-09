@@ -16360,7 +16360,7 @@ if (category === "Wildlife") {
         if (/walking route start|walk|woodland|nature|reservoir|gorge|forest|waterfall|moorland/.test(nearbyText)) return "walks";
         if (/car park|parking/.test(nearbyText)) return "parking";
         if (/visitor centre|visitor information|tourist information|information centre|toilets|public wc|ev charging|tramper hire/.test(nearbyText)) return "visitor";
-        if (/clapper bridge|grimspound|stone circle|stone row|prehistoric|historic|heritage|ancient|medieval|mine|monument|viaduct|finch foundry|prison museum/.test(nearbyText)) return "heritage";
+        if (/clapper bridge|grimspound|stone circle|stone row|prehistoric|historic|heritage|ancient|medieval|mine|quarry|monument|viaduct|finch foundry|prison museum/.test(nearbyText)) return "heritage";
         return "attractions";
     };
 
@@ -17222,6 +17222,9 @@ L.marker([50.52625, -3.85632])
     addDartmoorDestinationMarker("Fernworthy Stone Circle",50.641110,-3.903805,"fernworthy_stone_circle","Prehistoric stone circle within Fernworthy Forest.");
     addDartmoorDestinationMarker("Nine Stones, Belstone",50.718609,-3.967140,"nine_stones_belstone","Prehistoric ring cairn on Belstone Common.");
     addDartmoorDestinationMarker("Wheal Betsy",50.613054,-4.107209,"wheal_betsy","Historic mining site with a distinctive 19th-century engine house.");
+    addDartmoorDestinationMarker("Foggintor Quarry",50.543457,-4.025204,"foggintor_quarry","Historic granite quarry and industrial heritage site near Princetown.");
+    addDartmoorDestinationMarker("Down Tor Stone Circle",50.506060,-3.994103,"down_tor_stone_circle","Prehistoric stone circle and stone row on southern Dartmoor.");
+
 
 
     const dartmoorFilterMarkers = [];
