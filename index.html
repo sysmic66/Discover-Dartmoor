@@ -16371,7 +16371,10 @@ if (category === "Wildlife") {
         const list = document.getElementById('nearbyPlacesList');
         const status = document.getElementById('nearbyStatus');
         if (!list || !status) return;
-        status.textContent = (selectedCategory === "all" ? "Showing the 8 closest listed places" : "Showing the 8 closest "+document.getElementById('nearbyCategoryFilter').selectedOptions[0].text.toLowerCase())+" on the map, ordered by straight-line distance. Travel distances may differ.";
+        const categoryLabel = selectedCategory === "all" ? "listed places" : document.getElementById('nearbyCategoryFilter').selectedOptions[0].text.toLowerCase();
+        status.textContent = nearest.length
+            ? "Showing "+nearest.length+" closest "+categoryLabel+" on the map, ordered by straight-line distance. Travel distances may differ."
+            : "No listed places found in this category.";
 
         // Plot the same eight nearby results on the main map using its five marker styles.
         const nearbyMap = window.dartmoorMapInstance;
@@ -16383,13 +16386,7 @@ if (category === "Wildlife") {
                 .bindPopup('<strong style="color:#19382e;">📍 You are here</strong>')
                 .addTo(nearbyLayer);
             nearest.forEach(place => {
-                const nearbyText = (place.name+" "+place.type+" "+place.description).toLowerCase();
-                let nearbyCategory = "attractions";
-                if (/walking route start/.test(nearbyText)) nearbyCategory = "walks";
-                else if (/car park|parking/.test(nearbyText)) nearbyCategory = "parking";
-                else if (/visitor centre|visitor information|tourist information|information centre|toilets|public wc|ev charging|tramper hire/.test(nearbyText)) nearbyCategory = "visitor";
-                else if (/clapper bridge|grimspound|stone circle|stone row|prehistoric|historic|heritage|ancient|medieval|mine|monument|viaduct|finch foundry|prison museum/.test(nearbyText)) nearbyCategory = "heritage";
-                else if (/bellever forest|wistman|dewerstone|spitchwick/.test(nearbyText)) nearbyCategory = "walks";
+                const nearbyCategory = getNearbyCategory(place);
                 const markerStyles = {
                     attractions:{emoji:"📍",background:"#19382e",label:"Attraction"},
                     walks:{emoji:"🥾",background:"#c9a66b",label:"Walking area"},
