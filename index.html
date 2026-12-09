@@ -8346,6 +8346,60 @@ ${category === "Birds" ? `
         </div>
     </div>
 
+
+    <div onclick="openPlantDetails('moorland-water-crowfoot')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ranunculus%20omiophyllus.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Moorland Water-crowfoot</h3>
+            <p style="color:#666;">Moorland Water-crowfoot is an aquatic plant listed among the characteristic plants of Dartmoor's valley mires.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openPlantDetails('oblong-leaved-sundew')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Drosera%20intermedia.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Oblong-leaved Sundew</h3>
+            <p style="color:#666;">Oblong-leaved Sundew is a less common carnivorous plant recorded among Dartmoor's valley-mire flora. Like other sundews, it catches tiny insects with sticky droplets on its leaves.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openPlantDetails('bog-orchid')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hammarbya%20paludosa.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Bog Orchid</h3>
+            <p style="color:#666;">Bog Orchid is a tiny and exceptionally scarce native orchid recorded in several of Dartmoor's valley mires. It is threatened across its wider European range, making the protection of its wetland habitat especially important.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openPlantDetails('irish-ladys-tresses')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Spiranthes%20romanzoffiana.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Irish Lady's-tresses</h3>
+            <p style="color:#666;">Irish Lady's-tresses is an extremely rare orchid with a remarkable place in Dartmoor's flora. In England, Dartmoor holds the only known occurrence of this species, making protection of its mire habitat vital.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openPlantDetails('lesser-butterfly-orchid')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Platanthera%20bifolia.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Lesser Butterfly-orchid</h3>
+            <p style="color:#666;">Lesser Butterfly-orchid is a scarce native orchid recorded on the south-western edge of Dartmoor and in the wider Dartmoor area. Its pale flowers are adapted for pollination by night-flying moths.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openPlantDetails('moonwort')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Botrychium%20lunaria.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Moonwort</h3>
+            <p style="color:#666;">Moonwort is a tiny and unusual fern recorded in Dartmoor's best hay meadows. Unlike familiar ferns, it has a small divided leaf and a separate upright stalk bearing clusters of spores.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
 ` : ""}
             ${category === "River and Wetland Wildlife" ? `
     <div onclick="openRiverWildlifeDetails('salmon')"
@@ -10442,7 +10496,79 @@ function openInsectDetails(id) {
             season: "Flowers mainly from June to September.",
             facts: ["Its scientific name is Leucanthemum vulgare.","It is also known as the Dog Daisy or Marguerite.","The flower head is made up of many tiny individual flowers.","It is usually more abundant in open, sunny grassland."],
             advice: "Enjoy the flowers from paths and avoid trampling meadow vegetation. Leave wildflowers growing for pollinating insects and other wildlife."
-        }
+        },
+
+        "moorland-water-crowfoot": {
+            name: "Moorland Water-crowfoot",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ranunculus%20omiophyllus.jpg",
+            description: "Moorland Water-crowfoot is an aquatic plant listed among the characteristic plants of Dartmoor's valley mires.",
+            identify: "A small aquatic buttercup with rounded or kidney-shaped floating leaves and delicate white flowers, often with a yellow centre.",
+            habitat: "Shallow pools, wet runnels and waterlogged parts of acidic valley mires.",
+            where: "Dartmoor National Park lists this species as part of its valley-mire plant community. Look only from firm paths and boardwalks; do not enter the mire.",
+            season: "Flowers mainly during spring and summer, depending on local water levels.",
+            facts: ["Its scientific name is Ranunculus omiophyllus.","It is a member of the buttercup family.","It is adapted to wet, shallow-water habitats.","It is one of the characteristic plants listed for Dartmoor valley mires."],
+            advice: "Keep to established paths and never step into pools or soft peat to get a closer view."
+        },
+
+        "oblong-leaved-sundew": {
+            name: "Oblong-leaved Sundew",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Drosera%20intermedia.jpg",
+            description: "Oblong-leaved Sundew is a less common carnivorous plant recorded among Dartmoor's valley-mire flora. Like other sundews, it catches tiny insects with sticky droplets on its leaves.",
+            identify: "A small rosette-forming plant with narrow, spoon-shaped leaves covered in red tentacles tipped with glistening sticky droplets.",
+            habitat: "Wet acidic bogs, valley mires and damp peat, often among sphagnum moss.",
+            where: "Dartmoor National Park lists it as a less common valley-mire plant. No precise locations are given here; observe wetland habitats from safe paths.",
+            season: "Most noticeable during the growing season, with small white flowers usually appearing in summer.",
+            facts: ["Its scientific name is Drosera intermedia.","It catches tiny insects on sticky leaf tentacles.","It supplements the nutrients it gets from nutrient-poor peat.","It is less common than Round-leaved Sundew on Dartmoor."],
+            advice: "Do not touch or collect sundews. Stay on firm paths or boardwalks because peat bogs are fragile and can be hazardous."
+        },
+
+        "bog-orchid": {
+            name: "Bog Orchid",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hammarbya%20paludosa.jpg",
+            description: "Bog Orchid is a tiny and exceptionally scarce native orchid recorded in several of Dartmoor's valley mires. It is threatened across its wider European range, making the protection of its wetland habitat especially important.",
+            identify: "A very small orchid with a slender flowering spike bearing tiny greenish-yellow flowers. Its small size means it can be easily overlooked among mosses.",
+            habitat: "Waterlogged acidic bogs and valley mires, usually among saturated sphagnum moss.",
+            where: "Recorded in several Dartmoor valley mires. Exact sites are deliberately not disclosed to help protect vulnerable populations.",
+            season: "Flowers in summer, generally from July into August.",
+            facts: ["Its scientific name is Hammarbya paludosa.","It is one of Britain's smallest native orchids.","It grows in saturated sphagnum moss.","Dartmoor is important for this threatened mire species."],
+            advice: "Never search off-path, pick or handle this orchid. Its exact locations are kept private here to reduce disturbance."
+        },
+
+        "irish-ladys-tresses": {
+            name: "Irish Lady's-tresses",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Spiranthes%20romanzoffiana.jpg",
+            description: "Irish Lady's-tresses is an extremely rare orchid with a remarkable place in Dartmoor's flora. In England, Dartmoor holds the only known occurrence of this species, making protection of its mire habitat vital.",
+            identify: "A slender orchid with a spiral arrangement of small white flowers around the upper part of the stem. The flowers have a delicate, braided appearance.",
+            habitat: "Wet, acidic valley mire and bog habitats.",
+            where: "It occurs at a single valley-mire location on Dartmoor. The precise location is intentionally not published to protect the population.",
+            season: "Flowers in summer, usually from June to August.",
+            facts: ["Its scientific name is Spiranthes romanzoffiana.","It is exceptionally rare in England.","Dartmoor holds the only known English occurrence described by the National Park Authority.","The flowers are arranged in a distinctive spiral around the stem."],
+            advice: "Do not attempt to locate, approach or photograph the population away from authorised paths. Never pick or disturb this exceptionally rare orchid."
+        },
+
+        "lesser-butterfly-orchid": {
+            name: "Lesser Butterfly-orchid",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Platanthera%20bifolia.jpg",
+            description: "Lesser Butterfly-orchid is a scarce native orchid recorded on the south-western edge of Dartmoor and in the wider Dartmoor area. Its pale flowers are adapted for pollination by night-flying moths.",
+            identify: "A slender orchid with two prominent opposite leaves near the base and a spike of pale greenish-white flowers. Each flower has a long, narrow nectar spur.",
+            habitat: "Species-rich grassland, damp heath, woodland clearings and open scrub on acidic to neutral soils.",
+            where: "Devon County Council records important populations around Roborough Down and Leigh Tor near Poundsgate. Please avoid publicising or approaching sensitive populations.",
+            season: "Usually flowers from May to July.",
+            facts: ["Its scientific name is Platanthera bifolia.","The flowers are pollinated mainly by night-flying moths.","It is declining in Devon and remains locally scarce.","It is distinct from the Greater Butterfly-orchid already featured in this guide."],
+            advice: "Never pick or dig up wild orchids. Keep to public paths and avoid trampling sensitive grassland or sharing precise locations."
+        },
+
+        "moonwort": {
+            name: "Moonwort",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Botrychium%20lunaria.jpg",
+            description: "Moonwort is a tiny and unusual fern recorded in Dartmoor's best hay meadows. Unlike familiar ferns, it has a small divided leaf and a separate upright stalk bearing clusters of spores.",
+            identify: "A small plant with a distinctive fan-shaped, crescent-like leafy segment and a narrow upright fertile spike. It is easily missed among short meadow vegetation.",
+            habitat: "Short, species-rich grassland and traditional hay meadows, often on well-managed, lightly grazed turf.",
+            where: "Recorded in some of Dartmoor's best hay meadows. It is small and easily overlooked, so enjoy meadow plants from public paths and do not search by trampling the grass.",
+            season: "The plant is most visible during late spring and summer, with spores usually developing in summer.",
+            facts: ["Its scientific name is Botrychium lunaria.","Despite its appearance, Moonwort is a fern rather than a flowering plant.","It is scarce and easily overlooked because of its small size.","Natural England records it among the scarce plants of Dartmoor hay meadows."],
+            advice: "Do not pick or dig up Moonwort. Keep to paths and avoid trampling short, species-rich meadow turf."
+        },
     };
 
     const plant = plants[id];
