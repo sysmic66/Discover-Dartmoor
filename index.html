@@ -16939,8 +16939,9 @@ L.marker([50.52625, -3.85632])
         if (/visitor centre|visitor information|tourist information|information centre|toilets|public wc|ev charging|tramper hire/.test(markerName)) return "visitor";
         if (/clapper bridge|grimspound|stone circle|stone row|prehistoric|historic|heritage|ancient|medieval|mine|monument|viaduct|finch foundry|prison museum/.test(markerName)) return "heritage";
 
-        // Existing mapped woodland, river and reservoir access points used by walkers.
-        if (/bellever forest|wistman|burrator|venford reservoir|meldon reservoir|dartmeet|fingle bridge|shaugh bridge|dewerstone|spitchwick|becky falls|lydford gorge/.test(markerName)) return "walks";
+        // Woodland and riverside trail access points belong in walking areas.
+        // Standalone reservoirs, waterfalls and gorge attractions remain in attractions.
+        if (/bellever forest|wistman|dewerstone|spitchwick/.test(markerName)) return "walks";
 
         return "attractions";
     }
