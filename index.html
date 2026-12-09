@@ -17004,6 +17004,12 @@ if (category === "Wildlife") {
         {name:"Dr Blackall's Drive",type:"Nature & walking",lat:50.5191,lng:-3.9026,description:"Historic moorland track above the Dart valley near New Bridge."},
         {name:"Sharp Tor (Dartmeet)",type:"Landmark",lat:50.5501,lng:-3.8689,description:"Granite tor above the Dartmeet area and the East Dart valley."},
         {name:"Vixen Tor",type:"Landmark",lat:50.5538,lng:-4.0768,description:"Distinctive granite tor near Merrivale, viewed from surrounding public routes."},
+        {name:"The Dewerstone",type:"Nature & walking",lat:50.4554,lng:-4.0591,description:"Dramatic granite cliffs above the River Plym, reached by steep woodland and moorland paths."},
+        {name:"Bovey Valley Woods",type:"Nature & walking",lat:50.58880226,lng:-3.71633936,description:"Ancient woodland, temperate rainforest and riverside paths in the River Bovey valley."},
+        {name:"Dunsford Nature Reserve",type:"Nature & walking",lat:50.68241136,lng:-3.69271598,description:"Devon Wildlife Trust reserve with riverside oak woodland, wild daffodils and walking trails."},
+        {name:"Fingle Woods",type:"Nature & walking",lat:50.6964,lng:-3.7541,description:"Extensive woodland on the steep Teign Gorge slopes, with waymarked trails and riverside access."},
+        {name:"East Okement Valley",type:"Nature & walking",lat:50.69377027,lng:-3.97659232,description:"Remote river valley on northern Dartmoor; parts lie within the Okehampton military training area, so check access and firing times."},
+        {name:"West Okement Valley",type:"Nature & walking",lat:50.69023466,lng:-4.03927876,description:"Wild river valley below High Willhays and Meldon; check military range access before walking on the high moor."},
         {name:"Arms Tor",type:"Landmark",lat:50.6571710807,lng:-4.0640490732,description:"Granite tor on the north-western edge of Dartmoor with far-reaching moorland views."},
         {name:"Birch Tor",type:"Landmark",lat:50.61816581,lng:-3.8580670486,description:"Granite tor on the eastern moor near the historic Golden Dagger mine area."},
         {name:"Buckland Beacon",type:"Landmark",lat:50.5440044116,lng:-3.7868026149,description:"Prominent hilltop landmark on the eastern side of Dartmoor."},
@@ -17037,7 +17043,7 @@ if (category === "Wildlife") {
         {name:"Pennywell Farm",type:"Attraction",lat:50.45917,lng:-3.77694,description:"Family farm attraction near Buckfastleigh."},
         {name:"Canonteign Falls",type:"Nature & walking",lat:50.6296,lng:-3.6515,description:"Waterfalls, lakes and woodland walks in the Teign Valley."},
         {name:"Dartmoor Zoo",type:"Attraction",lat:50.40864,lng:-3.99810,description:"Wildlife park at Sparkwell on Dartmoor's south-western edge."},
-        {name:"Buckfast Butterfly Farm",type:"Attraction",lat:50.4819,lng:-3.7672,description:"Butterfly house and Dartmoor Otter Sanctuary at Buckfastleigh."},
+        {name:"Dartmoor Otters & Buckfast Butterflies",type:"Attraction",lat:50.4819,lng:-3.7672,description:"Family-run otter sanctuary and seasonal butterfly house beside Buckfastleigh railway station."},
         {name:"Fernworthy Stone Circle",type:"Heritage",lat:50.641110,lng:-3.903805,description:"Prehistoric stone circle within Fernworthy Forest."},
         {name:"Nine Stones, Belstone",type:"Heritage",lat:50.718609,lng:-3.967140,description:"Prehistoric ring cairn on Belstone Common."},
         {name:"Wheal Betsy",type:"Heritage",lat:50.613054,lng:-4.107209,description:"Historic mining site with a distinctive 19th-century engine house."},
@@ -17963,7 +17969,7 @@ L.marker([50.52625, -3.85632])
 
     addDartmoorDestinationMarker("Canonteign Falls",50.6296,-3.6515,"canonteign_falls","Waterfalls, lakes and woodland walks in the Teign Valley.");
     addDartmoorDestinationMarker("Dartmoor Zoo",50.40864,-3.99810,"dartmoor_zoo","Wildlife park at Sparkwell on Dartmoor's south-western edge.");
-    addDartmoorDestinationMarker("Buckfast Butterfly Farm",50.4819,-3.7672,"buckfast_butterfly_farm","Butterfly house and Dartmoor Otter Sanctuary at Buckfastleigh.");
+    addDartmoorDestinationMarker("Dartmoor Otters & Buckfast Butterflies",50.4819,-3.7672,"buckfast_butterfly_farm","Family-run otter sanctuary and seasonal butterfly house beside Buckfastleigh railway station.");
     addDartmoorDestinationMarker("Fernworthy Stone Circle",50.641110,-3.903805,"fernworthy_stone_circle","Prehistoric stone circle within Fernworthy Forest.");
     addDartmoorDestinationMarker("Nine Stones, Belstone",50.718609,-3.967140,"nine_stones_belstone","Prehistoric ring cairn on Belstone Common.");
     addDartmoorDestinationMarker("Wheal Betsy",50.613054,-4.107209,"wheal_betsy","Historic mining site with a distinctive 19th-century engine house.");
@@ -18039,6 +18045,20 @@ L.marker([50.52625, -3.85632])
     addDartmoorDestinationMarker("Black-a-Tor Copse",50.68484,-4.03227,"black_a_tor_copse","Remote high-altitude oak woodland beside the West Okement.");
     addDartmoorDestinationMarker("Emsworthy Mire",50.57366,-3.76791,"emsworthy_mire","Wetland nature reserve known for bluebells and moorland wildlife.");
 
+    // Additional woodland and river-valley destinations from the coverage audit.
+    // These use map directions rather than linking to detail pages that do not yet exist.
+    [
+        {name:"Bovey Valley Woods",lat:50.58880226,lng:-3.71633936,description:"Ancient woodland, temperate rainforest and riverside paths."},
+        {name:"Dunsford Nature Reserve",lat:50.68241136,lng:-3.69271598,description:"Devon Wildlife Trust reserve beside the River Teign."},
+        {name:"Fingle Woods",lat:50.6964,lng:-3.7541,description:"Woodland trails through the Teign Gorge."},
+        {name:"East Okement Valley",lat:50.69377027,lng:-3.97659232,description:"Remote northern Dartmoor river valley; check military range access."},
+        {name:"West Okement Valley",lat:50.69023466,lng:-4.03927876,description:"High moorland river valley; check military range access."}
+    ].forEach(function(place) {
+        L.marker([place.lat,place.lng]).addTo(map).bindPopup(
+            '<strong>' + place.name + '</strong><br>' + place.description +
+            '<br><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + " Dartmoor Devon") + '" target="_blank" rel="noopener">Get directions →</a>'
+        );
+    });
 
     const dartmoorFilterMarkers = [];
     map.eachLayer(function(layer) {
@@ -18064,7 +18084,7 @@ L.marker([50.52625, -3.85632])
 
         // Woodland and riverside trail access points belong in walking areas.
         // Standalone reservoirs, waterfalls and gorge attractions remain in attractions.
-        if (/bellever forest|wistman|dewerstone|spitchwick/.test(markerName)) return "walks";
+        if (/bellever forest|wistman|dewerstone|spitchwick|bovey valley woods|dunsford nature reserve|fingle woods|okement valley/.test(markerName)) return "walks";
 
         return "attractions";
     }
