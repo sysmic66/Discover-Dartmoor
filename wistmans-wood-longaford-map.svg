@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+<rect width="900" height="620" rx="24" fill="#f6f4ed"/>
+<path d="M110 490 C185 425 180 360 275 325 S415 250 470 185 S620 135 725 190 S760 345 675 410 S485 485 370 450 S190 510 110 490" fill="none" stroke="#315a48" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#19382e" font-family="Arial,sans-serif" font-size="24" font-weight="bold">
+<text x="55" y="555">Two Bridges</text><text x="270" y="285">Wistman's Wood</text><text x="515" y="115">Longaford Tor</text><text x="700" y="465">Littaford Tor</text><text x="370" y="525">Crockern Tor</text>
+</g>
+<g fill="#987344" stroke="#fff" stroke-width="5"><circle cx="110" cy="490" r="13"/><circle cx="275" cy="325" r="13"/><circle cx="470" cy="185" r="13"/><circle cx="725" cy="190" r="13"/><circle cx="675" cy="410" r="13"/></g>
+<text x="450" y="42" text-anchor="middle" fill="#19382e" font-family="Arial,sans-serif" font-size="28" font-weight="bold">Wistman's Wood & Tors Circular</text>
+<text x="450" y="590" text-anchor="middle" fill="#777" font-family="Arial,sans-serif" font-size="16">Illustrative only · not to scale · use OS Explorer OL28</text>
+</svg>
