@@ -13657,6 +13657,62 @@ rippon: {
         }
     },
 
+
+    ger_tor: {
+        name: "Ger Tor",
+        summary: "Enjoy far-reaching views from a granite tor above Tavy Cleave.",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/GerTor.jpg",
+        credit: "Photo: Nilfanion · Wikimedia Commons · CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:GerTor.jpg",
+        description: "Ger Tor is a granite summit on Dartmoor's north-western moor, overlooking the dramatic valley of Tavy Cleave. The rocky outcrop offers impressive views across the surrounding high moor.",
+        details: "Combine the tor with a longer high-moorland walk around Tavy Cleave and the neighbouring summits. This is remote open country rather than a roadside attraction.",
+        visitorInfo: {
+            parking: "There is no dedicated car park at Ger Tor. Walkers need to plan a route from a suitable public access point and use only signed parking without obstructing lanes or gateways.",
+            access: "Reaching Ger Tor requires a walk over rough, uneven and often boggy open moorland. Paths may be indistinct and the route is not suitable for wheelchairs or pushchairs.",
+            facilities: "There are no toilets, cafés or visitor facilities on the moor.",
+            dogs: "Dogs should be kept under close control and on a lead near livestock and wildlife. Check access restrictions before setting out.",
+            highlights: "Look out over Tavy Cleave and the upper River Tavy from this rugged granite summit.",
+            safety: "The area is remote and exposed, with boggy ground and limited obvious paths. Carry a map and compass or reliable navigation, check the forecast and avoid the area in poor visibility unless suitably experienced."
+        }
+    },
+    green_tor: {
+        name: "Green Tor",
+        summary: "Discover a high granite summit on Dartmoor's north-western moor.",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Green%20Tor.jpg",
+        credit: "Photo: Nilfanion · Wikimedia Commons · CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Green_Tor.jpg",
+        description: "Green Tor is a high, remote granite tor in the north-western part of Dartmoor, surrounded by open moorland and neighbouring high ground.",
+        details: "A destination for walkers exploring the northern high moor, with wide views and a sense of remoteness.",
+        visitorInfo: {
+            parking: "There is no dedicated car park at Green Tor. Plan an approach from an established public access point and park only where permitted, without blocking narrow roads or gateways.",
+            access: "The approach is a long walk across exposed moorland. Expect rough, uneven and potentially boggy ground, with indistinct paths. Not suitable for wheelchairs or pushchairs.",
+            facilities: "There are no toilets, refreshments or visitor facilities at the tor.",
+            dogs: "Keep dogs under close control and on a lead near livestock and wildlife. Check current access restrictions before visiting.",
+            highlights: "Enjoy the rugged granite summit and open views across Dartmoor's northern high moor.",
+            safety: "This is remote open country. Carry suitable navigation equipment, warm waterproof clothing, food and water. Check weather and visibility and do not rely on mobile phone coverage."
+        }
+    },
+    kitty_tor: {
+        name: "Kitty Tor",
+        summary: "Explore a remote tor with historic military observation posts.",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kitty%20Tor%20-%20Dartmoor%20-%20geograph.org.uk%20-%20135767.jpg",
+        credit: "Photo: Richard Knights · Geograph / Wikimedia Commons · CC BY-SA 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Kitty_Tor_-_Dartmoor_-_geograph.org.uk_-_135767.jpg",
+        description: "Kitty Tor lies on Dartmoor's northern high moor, close to High Willhays and Yes Tor. Its summit area includes historic military observation structures associated with the nearby training area.",
+        details: "The tor can be included in a demanding high-moorland walk, but visitors must pay close attention to military access restrictions and warning notices.",
+        visitorInfo: {
+            parking: "There is no car park at Kitty Tor. Okehampton Camp is a commonly used starting area when access is open; check current parking arrangements and military range notices before travelling.",
+            access: "The route crosses exposed, rough moorland and can be boggy, with indistinct paths. Access may be restricted during military training. Do not enter closed ranges or cross red flags.",
+            facilities: "There are no visitor facilities at the tor. Check facilities and opening arrangements at the chosen starting point.",
+            dogs: "Keep dogs under close control and on a lead near livestock and wildlife. Do not enter military range areas when closed to public access.",
+            highlights: "See the granite outcrop, historic observation posts and views towards High Willhays and Yes Tor.",
+            safety: "Always check Dartmoor military range firing times and access restrictions before setting out. Never cross red flags or ignore range notices. The high moor is exposed, remote and difficult to navigate in poor visibility."
+        }
+    },
+
     great_links_tor: {
         name: "Great Links Tor",
         summary: "Discover impressive granite outcrops and far-reaching western moor views.",
@@ -14245,7 +14301,7 @@ function getPlaceCategory(id) {
     const categories = {
 
         "tors-rocks": [
-            "haytor", "houndtor", "bowermansnose", "sheepstor", "fur_tor", "gutter_tor",
+            "haytor", "houndtor", "bowermansnose", "sheepstor", "fur_tor", "gutter_tor", "ger_tor", "green_tor", "kitty_tor",
             "bellevertor", "brentor", "belstonetor",
             "yestor", "rippon",
             "high_willhays", "great_staple_tor",
@@ -17314,6 +17370,9 @@ L.marker([50.52625, -3.85632])
     addDartmoorDestinationMarker("Fur Tor",50.511194,-3.938750,"fur_tor","Remote high-moor tor known as the Queen of the Moor.");
     addDartmoorDestinationMarker("Gutter Tor",50.488417,-4.003833,"gutter_tor","Granite outcrops above the Plym valley near Sheepstor.");
     addDartmoorDestinationMarker("Great Links Tor",50.662430,-4.051830,"great_links_tor","High granite summit on Dartmoor's north-western flank.");
+    addDartmoorDestinationMarker("Ger Tor",50.625194,-4.056417,"ger_tor","Granite summit overlooking Tavy Cleave.");
+    addDartmoorDestinationMarker("Green Tor",50.658861,-4.040611,"green_tor","High granite tor on Dartmoor's north-western moor.");
+    addDartmoorDestinationMarker("Kitty Tor",50.669000,-4.030000,"kitty_tor","Remote high-moor tor with historic military observation posts.");
 
 
 
