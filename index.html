@@ -16364,21 +16364,30 @@ if (category === "Wildlife") {
         return "attractions";
     };
 
-    // Link nearby results to the existing full attraction pages where one exists.
+    // Link nearby results to existing full attraction pages wherever possible.
     const getNearbyDetailId = place => {
         const normalise = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g,"");
         const placeName = normalise(place.name);
 
-        // Haytor's visitor centre and rocks are part of the same visitor
-        // destination. Link both nearby results to the existing Haytor page.
-        if (placeName === "haytorrocks" ||
-            placeName === "haytorvisitorcentre" ||
-            placeName === "haytornationalparkvisitorcentre") {
-            return "haytor";
+        // Some nearby map labels describe a facility or a shorter place name
+        // whose full visitor information is held on the main destination page.
+        const nearbyDetailAliases = {
+            haytorrocks: "haytor",
+            haytorvisitorcentre: "haytor",
+            haytornationalparkvisitorcentre: "haytor",
+            postbridgevisitorcentre: "postbridge",
+            postbridgenationalparkvisitorcentre: "postbridge",
+            brentor: "brentor"
+        };
+        if (nearbyDetailAliases[placeName] &&
+            dartmoorPlaces[nearbyDetailAliases[placeName]]) {
+            return nearbyDetailAliases[placeName];
         }
 
+        // Match the full display name first, then the stable detail-page ID.
         return Object.keys(dartmoorPlaces).find(id =>
-            normalise(dartmoorPlaces[id].name) === placeName
+            normalise(dartmoorPlaces[id].name) === placeName ||
+            normalise(id) === placeName
         ) || null;
     };
 
