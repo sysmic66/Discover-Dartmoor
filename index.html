@@ -15697,5 +15697,50 @@ openCategory = function(category) {
 };
 </script>
 
+
+<script>
+// Remember the scroll position of every in-app page before it is removed.
+// When that page is opened again, restore the previous position.
+(() => {
+    const dartmoorPageScrollPositions = new Map();
+
+    function getDartmoorPageKey(page) {
+        const heading = page.querySelector("h1, h2, h3");
+        return heading
+            ? heading.textContent.trim().replace(/\s+/g, " ")
+            : page.id;
+    }
+
+    const dartmoorPageObserver = new MutationObserver(records => {
+        records.forEach(record => {
+            record.removedNodes.forEach(node => {
+                if (node.nodeType === 1 && node.id === "attraction") {
+                    const key = getDartmoorPageKey(node);
+                    dartmoorPageScrollPositions.set(key, node.scrollTop);
+                }
+            });
+        });
+
+        records.forEach(record => {
+            record.addedNodes.forEach(node => {
+                if (node.nodeType !== 1 || node.id !== "attraction") return;
+
+                const key = getDartmoorPageKey(node);
+                if (!dartmoorPageScrollPositions.has(key)) return;
+
+                const savedPosition = dartmoorPageScrollPositions.get(key);
+                node.scrollTop = savedPosition;
+
+                requestAnimationFrame(() => {
+                    if (node.isConnected) node.scrollTop = savedPosition;
+                });
+            });
+        });
+    });
+
+    dartmoorPageObserver.observe(document.body, { childList: true });
+})();
+</script>
+
 </body>
 </html>
