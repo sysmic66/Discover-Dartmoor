@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+<title id="title">Illustrative Burrator Arboretum Nature Walk map</title>
+<desc id="desc">A schematic woodland loop with ponds, a stream and a boardwalk. Not for navigation.</desc>
+<rect width="900" height="560" rx="24" fill="#eef2e8"/>
+<path d="M70 100 Q180 35 300 90 T540 80 T830 130 L830 450 Q700 510 560 455 T280 470 T70 410Z" fill="#dce8d4"/>
+<g fill="#a8c5a0" opacity=".8"><circle cx="170" cy="170" r="48"/><circle cx="250" cy="330" r="55"/><circle cx="680" cy="180" r="58"/><circle cx="730" cy="360" r="45"/><circle cx="440" cy="130" r="42"/></g>
+<path d="M80 290 C170 210 240 220 310 280 S440 390 520 300 S670 200 810 280" fill="none" stroke="#78a9c2" stroke-width="34" opacity=".65"/>
+<path d="M140 260 C190 130 330 115 430 190 S610 400 740 300 S750 150 620 130 S310 100 220 220 S220 390 390 420 S670 430 760 330" fill="none" stroke="#4f8068" stroke-width="13" stroke-linecap="round" stroke-dasharray="3 3"/>
+<g fill="#19382e"><circle cx="140" cy="260" r="17"/><circle cx="760" cy="330" r="17"/></g>
+<g fill="#c9a66b"><circle cx="430" cy="190" r="13"/><circle cx="620" cy="130" r="13"/></g>
+<g font-family="Arial,sans-serif" fill="#19382e"><text x="95" y="225" font-size="23" font-weight="bold">START</text><text x="680" y="370" font-size="22" font-weight="bold">RETURN</text><text x="390" y="165" font-size="20">Ponds</text><text x="540" y="95" font-size="20">Woodland</text><text x="350" y="465" font-size="20">Narrator Brook</text><text x="450" y="525" text-anchor="middle" font-size="17" fill="#66766a">SCHEMATIC ONLY · NOT TO SCALE · NOT FOR NAVIGATION</text></g>
+</svg>
