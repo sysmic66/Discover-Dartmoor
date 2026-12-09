@@ -16858,10 +16858,14 @@ L.marker([50.52625, -3.85632])
     .addTo(map)
     .bindPopup('<b>Venford Reservoir West Car Park</b><br>Parking beside the reservoir dam, with public toilets nearby.');
 
+    const dartmoorFilterMarkers = [];
+    map.eachLayer(function(layer) {
+        if (layer instanceof L.Marker && layer.getPopup()) dartmoorFilterMarkers.push(layer);
+    });
+
     window.filterDartmoorMapMarkers = function(category) {
         let shown = 0;
-        map.eachLayer(function(layer) {
-            if (!(layer instanceof L.Marker) || !layer.getPopup()) return;
+        dartmoorFilterMarkers.forEach(function(layer) {
             const popupContent = layer.getPopup().getContent();
             const popupText = (typeof popupContent === "string"
                 ? popupContent
