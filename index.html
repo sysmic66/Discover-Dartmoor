@@ -12464,6 +12464,62 @@ brentor: {
 },
 
     
+
+sheepstor: {
+    name: "Sheepstor and St Leonard's Church",
+    summary: "Explore a quiet moorland hamlet beneath a distinctive granite tor.",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sheepstor%20from%20Clearbrook%20in%20snow.jpg",
+    credit: "Photo: Nilfanion · Wikimedia Commons · CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Sheepstor_from_Clearbrook_in_snow.jpg",
+    description: "Sheepstor is a small hamlet beside Burrator Reservoir, overlooked by the granite tor that gives the village its name. St Leonard's Church and the churchyard add to the area's history and character.",
+    details: "Explore the hamlet and church, or take a longer walk onto Sheepstor for wide views across Burrator and the surrounding moorland.",
+    visitorInfo: {
+        parking: "Limited parking is available in and around Sheepstor. Spaces are restricted, so avoid blocking narrow lanes, gateways or access for residents and farm vehicles. Burrator's signed car parks provide alternatives for longer walks.",
+        access: "The hamlet and church are reached by narrow country lanes. The climb onto Sheepstor is steep and rocky, with uneven open-moorland ground; it is not an accessible route.",
+        facilities: "There are no visitor facilities or public toilets in the hamlet. Check Burrator Reservoir for the nearest visitor facilities.",
+        dogs: "Dogs may accompany walkers but must be kept under close control and on a lead near livestock, wildlife and the churchyard.",
+        highlights: "See St Leonard's Church, explore the traditional hamlet and climb the tor for views over Burrator Reservoir and towards Plymouth.",
+        safety: "The tor is steep, rocky and exposed. Wear sturdy footwear, carry a map and check the weather. Respect the church, residents, private property and livestock."
+    }
+},
+tavy_cleave: {
+    name: "Tavy Cleave",
+    summary: "Discover a dramatic granite valley carved by the River Tavy.",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/The%20River%20Tavy%20in%20Tavy%20Cleave%20-%20geograph.org.uk%20-%203438947.jpg",
+    credit: "Photo: Tony Atkin · Geograph / Wikimedia Commons · CC BY-SA 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:The_River_Tavy_in_Tavy_Cleave_-_geograph.org.uk_-_3438947.jpg",
+    description: "Tavy Cleave is a rugged river valley on western Dartmoor, where the River Tavy runs between steep granite slopes, boulder-strewn banks and open moorland.",
+    details: "A remote and beautiful landscape for experienced walkers, with dramatic river scenery and views towards the high moor.",
+    visitorInfo: {
+        parking: "There is no large visitor car park at the cleave. Walkers commonly approach from the lane and limited parking areas around Lane End or higher moorland access points. Check signs and never obstruct the narrow lanes.",
+        access: "Reaching the cleave involves a substantial walk across open moorland. Paths can be indistinct, boggy and rocky, with steep ground beside the river. It is unsuitable for wheelchairs and pushchairs.",
+        facilities: "There are no toilets, cafés or visitor facilities in the cleave. Plan supplies before setting out.",
+        dogs: "Dogs should be kept under close control and on a lead near livestock and wildlife. Avoid disturbing grazing animals.",
+        highlights: "Enjoy the River Tavy, dramatic granite valley sides, waterfalls and remote moorland scenery.",
+        safety: "This is a remote, exposed area with difficult terrain and potentially dangerous river conditions. Do not attempt river crossings in spate, keep well back from slippery banks and waterfalls, and carry a map, compass and suitable navigation equipment. Check weather and river conditions before visiting."
+    }
+},
+fur_tor: {
+    name: "Fur Tor",
+    summary: "Visit one of Dartmoor's most remote and atmospheric tors.",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Fur%20Tor%20-%20geograph.org.uk%20-%201798594.jpg",
+    credit: "Photo: Guy Wareham · Geograph / Wikimedia Commons · CC BY-SA 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Fur_Tor_-_geograph.org.uk_-_1798594.jpg",
+    description: "Fur Tor, often called the Queen of the Moor, stands in the remote north-western part of Dartmoor, surrounded by wide expanses of open moorland.",
+    details: "This is a destination for experienced hillwalkers seeking solitude and a demanding journey into the high moor.",
+    visitorInfo: {
+        parking: "There is no car park at Fur Tor. Walks require a long approach from suitable public access points around the northern or western moor. Park only in signed spaces and do not obstruct roads or gateways.",
+        access: "Fur Tor is remote and requires a long, strenuous walk over rough open moorland. Routes can cross deep bogs, streams and areas with few obvious paths. It is not suitable for casual visitors or accessible walking.",
+        facilities: "There are no facilities, toilets, refreshments or shelter at the tor. Carry everything needed for the full outing.",
+        dogs: "Dogs are not recommended for this demanding remote route. If taking a dog, check access restrictions, keep it under close control and avoid disturbing livestock and ground-nesting birds.",
+        highlights: "Experience the isolation of the high moor and the distinctive granite outcrop known as the Queen of the Moor.",
+        safety: "Fur Tor is a serious remote-moorland walk, not a short roadside visit. Use detailed mapping and navigation skills, check weather and visibility, carry warm waterproof clothing, food and water, and tell someone your route and expected return. Avoid attempting it in poor conditions or without suitable experience."
+    }
+},
+
 burrator: {
     name: "Burrator Reservoir",
     summary: "Discover beautiful water, woodland and moorland scenery.",
@@ -14169,7 +14225,7 @@ function getPlaceCategory(id) {
     const categories = {
 
         "tors-rocks": [
-            "haytor", "houndtor", "bowermansnose",
+            "haytor", "houndtor", "bowermansnose", "sheepstor", "fur_tor",
             "bellevertor", "brentor", "belstonetor",
             "yestor", "rippon",
             "high_willhays", "great_staple_tor",
@@ -14213,7 +14269,7 @@ function getPlaceCategory(id) {
         ],
 
         "nature": [
-            "wistmanswood", "lydfordgorge",
+            "wistmanswood", "lydfordgorge", "tavy_cleave",
             "dewerstone", "hembury_woods",
             "yarner_wood", "stover_country_park",
             "parke", "the_garden_house",
@@ -17233,6 +17289,9 @@ L.marker([50.52625, -3.85632])
     addDartmoorDestinationMarker("Hound Tor",50.597082,-3.778462,"houndtor","Granite tor beside the remains of a deserted medieval village.");
     addDartmoorDestinationMarker("Bowerman’s Nose",50.609078,-3.779306,"bowermansnose","Distinctive granite rock formation on Hayne Down.");
     addDartmoorDestinationMarker("Brentor and St Michael’s Church",50.603255,-4.162368,"brentor","Historic hilltop church on Brent Tor, a landmark on Dartmoor’s western edge.");
+    addDartmoorDestinationMarker("Sheepstor and St Leonard's Church",50.490210,-4.030398,"sheepstor","Moorland hamlet and granite tor beside Burrator Reservoir.");
+    addDartmoorDestinationMarker("Tavy Cleave",50.628020,-4.052400,"tavy_cleave","Remote granite river valley on the upper River Tavy.");
+    addDartmoorDestinationMarker("Fur Tor",50.511194,-3.938750,"fur_tor","Remote high-moor tor known as the Queen of the Moor.");
 
 
 
