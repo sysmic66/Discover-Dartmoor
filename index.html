@@ -14023,7 +14023,14 @@ rippon: {
 
 
 function openAttraction(id) {
-    document.getElementById("attraction")?.remove();
+    const existingPage = document.getElementById("attraction");
+    if (window.dartmoorNearbyReturnActive && existingPage) {
+        // Keep the Maps & Nearby screen alive underneath the detail page.
+        existingPage.id = "nearbyReturnPage";
+        existingPage.style.display = "none";
+    } else {
+        existingPage?.remove();
+    }
 
     const place = dartmoorPlaces[id];
     if (!place) return;
@@ -14044,7 +14051,7 @@ function openAttraction(id) {
     const info = place.visitorInfo;
 
     page.innerHTML = `
-        <button onclick="if(window.dartmoorNearbyReturnActive){document.getElementById('attraction')?.remove();document.getElementById('nearbyStatus')?.scrollIntoView({behavior:'smooth',block:'center'});}else{openCategory('Places to Visit');}"
+        <button onclick="if(window.dartmoorNearbyReturnActive){document.getElementById('attraction')?.remove();const previous=document.getElementById('nearbyReturnPage');if(previous){previous.id='attraction';previous.style.display='block';}}else{openCategory('Places to Visit');}"
             style="padding:12px 20px;background:#19382e;
             color:white;border:0;border-radius:7px;">
             ← Back to Places
