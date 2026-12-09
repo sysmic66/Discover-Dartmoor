@@ -16360,8 +16360,18 @@ if (category === "Wildlife") {
     // Link nearby results to the existing full attraction pages where one exists.
     const getNearbyDetailId = place => {
         const normalise = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g,"");
+        const placeName = normalise(place.name);
+
+        // Haytor's visitor centre and rocks are part of the same visitor
+        // destination. Link both nearby results to the existing Haytor page.
+        if (placeName === "haytorrocks" ||
+            placeName === "haytorvisitorcentre" ||
+            placeName === "haytornationalparkvisitorcentre") {
+            return "haytor";
+        }
+
         return Object.keys(dartmoorPlaces).find(id =>
-            normalise(dartmoorPlaces[id].name) === normalise(place.name)
+            normalise(dartmoorPlaces[id].name) === placeName
         ) || null;
     };
 
