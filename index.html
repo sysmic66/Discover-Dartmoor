@@ -7521,7 +7521,52 @@ function openWildlifeCategory(category) {
         </div>
     </div>
 
-                ` : ""}
+                
+    <div onclick="openMammalDetails('beaver')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Eurasian%20beaver%20%28Castor%20fiber%29.jpg" alt="Eurasian Beaver" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Eurasian Beaver</h3>
+        <p style="color:#666;">A remarkable wetland mammal that shapes rivers and creates habitats for other wildlife.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openMammalDetails('water-vole')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Water%20vole%20%28Arvicola%20amphibius%29.jpg" alt="Water Vole" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Water Vole</h3>
+        <p style="color:#666;">A shy riverbank mammal that lives among lush vegetation beside slow-flowing water.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openMammalDetails('water-shrew')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Neomys%20fodiens.jpg" alt="Water Shrew" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Water Shrew</h3>
+        <p style="color:#666;">A tiny, dark-coated mammal that hunts insects and other prey along streams and ponds.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openMammalDetails('house-mouse')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/House%20mouse.jpg" alt="House Mouse" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">House Mouse</h3>
+        <p style="color:#666;">A small, adaptable mouse that lives close to buildings, farms and sheltered places.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openMammalDetails('brown-rat')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rattus%20norvegicus%20%28wild%20brown%20rat%29.jpg" alt="Brown Rat" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Brown Rat</h3>
+        <p style="color:#666;">A highly adaptable mammal found around water, farms, villages and other places with food and shelter.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+` : ""}
           
 ${category === "Birds" ? `
     <div onclick="openBirdDetails('skylark')"
@@ -7758,6 +7803,60 @@ ${category === "Birds" ? `
       <div style="padding:15px;">
         <h3 style="color:#19382e;">Nuthatch</h3>
         <p style="color:#666;">An agile woodland bird that can climb head-first down tree trunks.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openBirdDetails('tree-pipit')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tree%20Pipit%20%28Anthus%20trivialis%29.jpg" alt="Tree Pipit" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Tree Pipit</h3>
+        <p style="color:#666;">A summer visitor whose song-flight rises above Dartmoor's open woodland and moorland edges.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openBirdDetails('pied-flycatcher')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pied%20Flycatcher%20%28Ficedula%20hypoleuca%29%20male.jpg" alt="Pied Flycatcher" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Pied Flycatcher</h3>
+        <p style="color:#666;">A striking black-and-white summer visitor of mature oak woods and wooded valleys.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openBirdDetails('willow-tit')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Willow%20Tit%20%28Poecile%20montanus%29.jpg" alt="Willow Tit" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Willow Tit</h3>
+        <p style="color:#666;">A scarce, small woodland bird with a distinctive call and a preference for damp scrubby habitats.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openBirdDetails('lesser-spotted-woodpecker')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lesser%20spotted%20woodpecker%20%28Dryobates%20minor%29.jpg" alt="Lesser Spotted Woodpecker" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Lesser Spotted Woodpecker</h3>
+        <p style="color:#666;">Britain's smallest woodpecker, a very scarce bird of mature woodland.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openBirdDetails('wood-warbler')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wood%20Warbler%20%28Phylloscopus%20sibilatrix%29.jpg" alt="Wood Warbler" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Wood Warbler</h3>
+        <p style="color:#666;">A summer woodland migrant known for its distinctive, rapid trilling song.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openBirdDetails('cirl-bunting')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cirl%20Bunting%20%28Emberiza%20cirlus%29%20male.jpg" alt="Cirl Bunting" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Cirl Bunting</h3>
+        <p style="color:#666;">A colourful farmland bird of south Devon, associated with hedgerows, rough grass and winter seed sources.</p>
         <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
       </div>
     </div>
@@ -8458,6 +8557,87 @@ function openMammalDetails(id) {
             advice: "Do not handle wild mice or disturb nests. Keep food waste secure around campsites and picnic areas."
         },
 
+
+        "beaver": {
+            name: "Eurasian Beaver",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Eurasian%20beaver%20%28Castor%20fiber%29.jpg",
+            description: "The Eurasian beaver is a large, semi-aquatic rodent being restored to parts of Devon. Devon's nature recovery strategy identifies beaver as a priority species for Dartmoor and the South West Dartmoor Downs, although sightings should not be assumed at every river.",
+            identify: "A large brown mammal with a broad, flattened, scaly tail, webbed hind feet and strong orange-coloured front teeth.",
+            habitat: "Rivers, streams, wetlands and wooded river corridors where there is plenty of suitable vegetation.",
+            where: "Beavers are associated with suitable waterways and restoration areas in Devon. Check local project updates before looking for them; they are elusive and not widespread across every Dartmoor river.",
+            season: "Active throughout the year, often most noticeable around dusk and during the night.",
+            facts: [
+                "Beavers are the largest rodents native to Europe.",
+                "They fell trees and build dams where conditions allow.",
+                "Their dams and ponds can create wetland habitats for many other species."
+            ],
+            advice: "Observe only from public paths and designated viewpoints. Never approach a lodge, dam or beaver, and do not disturb restoration sites."
+        },
+
+        "water-vole": {
+            name: "Water Vole",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Water%20vole%20%28Arvicola%20amphibius%29.jpg",
+            description: "The water vole is a native mammal associated with well-vegetated banks of rivers, streams and ponds. It is identified as a priority species for Dartmoor and the South West Dartmoor Downs, but is scarce in Devon and should be treated as a special, not guaranteed, sighting.",
+            identify: "A chunky brown vole with a blunt nose, small rounded ears and a furry tail. Unlike a rat, it has a rounder face and a shorter, less obvious tail.",
+            habitat: "Banks of rivers, streams, ditches and ponds with thick grasses and other waterside plants.",
+            where: "Look for neat feeding stations, clipped grass stems and small burrow entrances along suitable riverbanks. Direct sightings are uncommon.",
+            season: "Active throughout the year, with activity often easiest to notice in spring and summer when waterside vegetation is growing.",
+            facts: [
+                "Water voles are sometimes called water rats, but they are not rats.",
+                "They eat grasses, rushes and other waterside plants.",
+                "They make burrows in riverbanks, often with underwater entrances."
+            ],
+            advice: "Keep to paths and never probe riverbanks or disturb burrows. Keep dogs out of sensitive bankside vegetation."
+        },
+
+        "water-shrew": {
+            name: "Water Shrew",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Neomys%20fodiens.jpg",
+            description: "The water shrew is Britain's largest shrew and is associated with freshwater habitats. It is included on Devon's species of conservation concern list, and suitable wet habitats occur around Dartmoor, although it is rarely seen.",
+            identify: "A small, dark grey to black shrew with a pale underside, pointed snout and relatively large hind feet. Its fur often looks glossy when wet.",
+            habitat: "Stream banks, ponds, wetlands, ditches and damp woodland.",
+            where: "Look for movement in thick vegetation beside clean streams and ponds. Water shrews are secretive and sightings are unusual.",
+            season: "Active throughout the year, often at night and around dawn or dusk.",
+            facts: [
+                "Water shrews can swim and dive when hunting.",
+                "They feed on aquatic insects, larvae, small crustaceans and other invertebrates.",
+                "Their saliva contains a mild venom that helps subdue prey."
+            ],
+            advice: "Watch quietly from the bank and avoid disturbing waterside cover or burrows. Never try to catch or handle a shrew."
+        },
+
+        "house-mouse": {
+            name: "House Mouse",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/House%20mouse.jpg",
+            description: "The house mouse is a small mammal closely associated with buildings, farm stores and other sheltered places. It has been recorded alongside other small mammals during surveys at a Dartmoor site.",
+            identify: "A small, slim mouse with grey-brown fur, large ears, a pointed snout and a long, mostly hairless tail.",
+            habitat: "Farm buildings, sheds, barns, houses and other sheltered places, sometimes in nearby fields and hedgerows.",
+            where: "House mice are more likely to be detected around buildings and farm structures than in open moorland. They are mostly active after dark.",
+            season: "Present throughout the year.",
+            facts: [
+                "House mice have excellent hearing and a strong sense of smell.",
+                "They can squeeze through very small gaps.",
+                "They are active climbers and can nest in sheltered spaces above ground."
+            ],
+            advice: "Do not disturb nests or handle wild mice. Avoid leaving food waste accessible and respect private buildings and farm property."
+        },
+
+        "brown-rat": {
+            name: "Brown Rat",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rattus%20norvegicus%20%28wild%20brown%20rat%29.jpg",
+            description: "The brown rat is a widespread mammal that can live in many habitats around Dartmoor, particularly where food, water and shelter are available. It is often associated with farmyards, settlements, riverbanks and drainage systems.",
+            identify: "A medium-sized rodent with brown or grey-brown fur, a pointed muzzle, small ears and a long, mostly hairless tail.",
+            habitat: "Farmyards, villages, buildings, riverbanks, drains, compost areas and other places offering food and shelter.",
+            where: "Look for tracks, burrows and other signs near water, farms and settlements. Rats are mostly active at night and are rarely seen in open daylight.",
+            season: "Active throughout the year.",
+            facts: [
+                "Brown rats are strong swimmers and can live close to water.",
+                "They have continuously growing front incisors.",
+                "They are highly adaptable and can eat a wide range of foods."
+            ],
+            advice: "Observe from a distance and never handle a wild rat. Keep food waste secure and do not disturb burrows."
+        },
+
         "pine-marten": {
             name: "Pine Marten",
             image: "https://commons.wikimedia.org/wiki/Special:FilePath/MartesMartes.jpg",
@@ -8957,6 +9137,103 @@ function openBirdDetails(id) {
                 "They often use natural tree holes for nesting, narrowing the entrance with mud."
             ],
             advice: "Watch quietly from paths and avoid disturbing nest holes or birds feeding in tree crevices."
+        },
+
+
+        "tree-pipit": {
+            name: "Tree Pipit",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tree%20Pipit%20%28Anthus%20trivialis%29.jpg",
+            description: "The tree pipit is a summer visitor to suitable parts of Dartmoor. It is associated with open woodland, heathland edges and rough grassland with scattered trees, and is one of the birds highlighted for Dartmoor's moorland and rough-grassland habitats.",
+            identify: "A small streaky brown bird, similar to a meadow pipit, with a fine bill and pale eye-ring. Its song-flight is a useful clue to identification.",
+            habitat: "Open woodland, heathland edges, scrub and rough grassland with scattered trees.",
+            where: "Listen around woodland edges and open slopes with scattered trees. Watch for a bird rising from a perch, singing as it descends.",
+            season: "A summer visitor, generally present during spring and summer before migrating south for winter.",
+            facts: [
+                "Tree pipits often sing during a parachuting display flight.",
+                "They usually perch in trees before launching into song-flight.",
+                "They feed mainly on insects and other small invertebrates during the breeding season."
+            ],
+            advice: "Keep to paths and avoid disturbing nesting areas in scrub, grass and woodland edges."
+        },
+
+        "pied-flycatcher": {
+            name: "Pied Flycatcher",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pied%20Flycatcher%20%28Ficedula%20hypoleuca%29%20male.jpg",
+            description: "The pied flycatcher is a summer migrant associated with mature woodland, especially old oak woods. It is one of the special woodland birds identified for Dartmoor and can be difficult to find outside suitable breeding habitat.",
+            identify: "The male is black and white with a white forehead patch and white wing markings. The female is browner and more subdued.",
+            habitat: "Mature broadleaved woodland, especially oak woods with nest holes and open spaces between trees.",
+            where: "Look and listen in mature wooded valleys and oak woodland during spring and summer. Nesting birds are best watched from a distance.",
+            season: "A summer visitor, arriving in spring and leaving towards the end of summer.",
+            facts: [
+                "Pied flycatchers catch insects in flight, often returning to the same perch.",
+                "They nest in tree holes and readily use suitable nest boxes.",
+                "They migrate to sub-Saharan Africa for winter."
+            ],
+            advice: "Do not approach nest holes or nest boxes. Keep noise low and remain on paths through sensitive woodland."
+        },
+
+        "willow-tit": {
+            name: "Willow Tit",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Willow%20Tit%20%28Poecile%20montanus%29.jpg",
+            description: "The willow tit is a scarce and declining British woodland bird. It is included among the special species associated with Dartmoor's woody habitats, but it is difficult to locate and should be regarded as an uncommon possibility rather than a regular sighting.",
+            identify: "A small, brown-backed tit with a black cap, pale cheeks and a dark bib. It can be confused with the marsh tit, so its call and habitat are useful clues.",
+            habitat: "Damp woodland, willow scrub, wet edges and areas with decaying trees and soft deadwood.",
+            where: "Listen in suitable damp woodland and scrub. Willow tits are elusive, and reliable identification can require careful observation of the bird's call and features.",
+            season: "Present throughout the year, although easier to detect when birds call and move around in spring.",
+            facts: [
+                "Willow tits excavate their own nest cavities in soft, decaying wood.",
+                "They store food in small hiding places for later use.",
+                "The species has declined significantly in Britain."
+            ],
+            advice: "Avoid disturbing deadwood, nest sites and dense wet scrub. Use binoculars and keep a respectful distance."
+        },
+
+        "lesser-spotted-woodpecker": {
+            name: "Lesser Spotted Woodpecker",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lesser%20spotted%20woodpecker%20%28Dryobates%20minor%29.jpg",
+            description: "The lesser spotted woodpecker is a very scarce and declining woodland bird. It is listed among the special birds associated with Dartmoor's wooded habitats, but sightings are rare and require patience.",
+            identify: "A tiny black-and-white woodpecker, much smaller than the great spotted woodpecker. The male has a red crown; the female has a black crown.",
+            habitat: "Mature broadleaved woodland, especially areas with dead branches, old trees and plenty of insect food.",
+            where: "Listen for its soft calls and faint drumming in mature woodland. It often feeds high in the canopy and can be difficult to see.",
+            season: "Present throughout the year. Late winter and spring can be a useful time to listen for drumming and calls.",
+            facts: [
+                "It is Britain's smallest woodpecker.",
+                "It feeds mainly on insects found on branches and in bark.",
+                "It is much less often seen than the great spotted woodpecker."
+            ],
+            advice: "Watch quietly from paths and avoid approaching likely nesting trees or repeatedly disturbing a calling bird."
+        },
+
+        "wood-warbler": {
+            name: "Wood Warbler",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Wood%20Warbler%20%28Phylloscopus%20sibilatrix%29.jpg",
+            description: "The wood warbler is a summer visitor to mature woodland and is identified as a special woodland bird for Dartmoor. It has declined in parts of Britain, so sightings are best treated as a rewarding but uncommon find.",
+            identify: "A slim green-and-yellow warbler with a bright yellow throat and breast, pale belly and a distinctively long-winged appearance.",
+            habitat: "Mature broadleaved woodland, particularly oak woods with a relatively open understorey.",
+            where: "Listen for its rapid, spinning song in mature oak woodland during spring and early summer.",
+            season: "A summer visitor, usually present from spring into late summer before migrating to Africa.",
+            facts: [
+                "Its song is a distinctive rapid, descending trill.",
+                "Wood warblers feed on insects and spiders among leaves and branches.",
+                "They migrate to tropical Africa for the winter."
+            ],
+            advice: "Keep to woodland paths and avoid approaching potential nest sites, which are usually hidden on or near the ground."
+        },
+
+        "cirl-bunting": {
+            name: "Cirl Bunting",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cirl%20Bunting%20%28Emberiza%20cirlus%29%20male.jpg",
+            description: "The cirl bunting is a scarce and specially protected farmland bird in Devon. It is highlighted in the Devon nature recovery strategy for the Dartmoor and South West Dartmoor Downs area, though it is much more closely associated with suitable lowland farmland than the high open moor.",
+            identify: "The male has a yellow face with dark stripes, a chestnut back and a yellow underside. Females are duller and more heavily streaked.",
+            habitat: "Lowland farmland with thick hedgerows, rough grass margins, winter stubble and seed-rich fields.",
+            where: "Look in suitable farmland and hedgerow country around the southern and western fringes of Dartmoor rather than on the high moorland.",
+            season: "Present throughout the year. In winter, birds may gather in small flocks around seed-rich fields.",
+            facts: [
+                "Cirl buntings are a conservation success story in south Devon following targeted habitat work.",
+                "They need a mixture of nesting cover, insect-rich grassland and winter seed food.",
+                "The male's yellow-and-black face is a useful identification feature."
+            ],
+            advice: "Stay on public paths and avoid disturbing field margins and hedgerows, especially during the breeding season."
         },
 
         nightjar: {
