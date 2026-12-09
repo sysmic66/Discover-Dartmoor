@@ -13782,17 +13782,17 @@ function openFamilyFriendlyWalks() {
     page.id = "attraction";
     page.style.cssText = "position:fixed;inset:0;z-index:100;background:#f6f4ed;overflow-y:auto;padding:25px;box-sizing:border-box;";
     page.innerHTML =
-        '<button onclick="openCategory(\\'Walking Routes\\')" style="padding:12px 20px;background:#19382e;color:white;border:0;border-radius:7px;">← Back to Walking Routes</button>' +
+        '<button onclick="openCategory(\'Walking Routes\')" style="padding:12px 20px;background:#19382e;color:white;border:0;border-radius:7px;">← Back to Walking Routes</button>' +
         '<h2 style="color:#19382e;text-align:center;margin:25px 0 8px;">Family-Friendly Walks</h2>' +
         '<p style="text-align:center;color:#666;max-width:700px;margin:0 auto 24px;line-height:1.6;">Shorter outings and scenic routes with useful stopping points. Check terrain and access notes before setting off.</p>' +
         '<div style="max-width:850px;margin:25px auto;display:grid;gap:18px;">' +
         walks.map(w => '<div style="background:white;padding:20px;border-radius:12px;">' +
-            '<img src="' + w.image + '" alt="' + w.name + '" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px;margin-bottom:8px;" onerror="this.style.display=\\'none\\';">' +
+            '<img src="' + w.image + '" alt="' + w.name + '" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px;margin-bottom:8px;" onerror="this.style.display=\'none\';">' +
             '<p style="color:#777;font-size:11px;margin-top:0;">' + w.credit + (w.licenseUrl ? ' · <a href="' + w.licenseUrl + '" target="_blank" rel="noopener">Licence</a>' : '') + '</p>' +
             '<h3 style="color:#19382e;margin:0 0 8px;">' + w.name + '</h3>' +
             '<p style="color:#987344;font-weight:bold;">' + w.distance + ' · ' + w.time + '</p>' +
             '<p style="color:#555;line-height:1.6;">' + w.description + '</p>' +
-            '<button onclick="openFamilyWalkGuide(\\'' + w.id + '\\')" style="display:inline-block;background:#987344;color:white;padding:12px 18px;border:0;border-radius:7px;margin-top:10px;font-weight:bold;">View Walk Guide →</button></div>').join("") +
+            '<button onclick="openFamilyWalkGuide(\'' + w.id + '\')" style="display:inline-block;background:#987344;color:white;padding:12px 18px;border:0;border-radius:7px;margin-top:10px;font-weight:bold;">View Walk Guide →</button></div>').join("") +
         '</div>';
     document.body.appendChild(page);
 
@@ -13806,10 +13806,10 @@ function openFamilyFriendlyWalks() {
         const stops = w.stops.map((x,i) => '<h4 style="color:#19382e;margin-bottom:5px;">' + (i+1) + '. ' + x[0] + '</h4><p style="margin-top:0;color:#555;line-height:1.6;">' + x[1] + '</p>').join("");
         const directions = w.instructions.map((x,i) => '<h4 style="color:#19382e;margin-bottom:5px;">' + (i+1) + '. ' + x[0] + '</h4><p style="margin-top:0;color:#555;line-height:1.6;">' + x[1] + '</p>').join("");
         guide.innerHTML =
-            '<button onclick="document.getElementById(\\'walkGuide\\').remove()" style="background:#19382e;color:white;padding:12px 20px;border:0;border-radius:7px;">← Back to Family-Friendly Walks</button>' +
+            '<button onclick="document.getElementById(\'walkGuide\').remove()" style="background:#19382e;color:white;padding:12px 20px;border:0;border-radius:7px;">← Back to Family-Friendly Walks</button>' +
             '<div style="max-width:820px;margin:22px auto;background:white;border-radius:14px;padding:22px;">' +
             '<h2 style="color:#19382e;">' + w.name + '</h2>' +
-            '<img src="' + w.image + '" alt="' + w.name + '" loading="eager" style="display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:14px 0 6px;" onerror="this.style.display=\\'none\\';">' +
+            '<img src="' + w.image + '" alt="' + w.name + '" loading="eager" style="display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:14px 0 6px;" onerror="this.style.display=\'none\';">' +
             '<p style="font-size:11px;color:#777;margin:4px 0 14px;">' + w.credit + (w.photoSource ? ' · <a href="' + w.photoSource + '" target="_blank" rel="noopener">Photo source</a> · <a href="' + w.licenseUrl + '" target="_blank" rel="noopener">Licence</a>' : '') + '</p>' +
             '<div style="background:#e5eadf;padding:14px;border-radius:10px;line-height:1.7;">' +
             '<p><strong>Distance:</strong> ' + w.distance + '</p><p><strong>Time:</strong> ' + w.time + '</p><p><strong>Difficulty:</strong> ' + w.difficulty + '</p><p><strong>Route type:</strong> ' + w.type + '</p><p><strong>Starting point:</strong> ' + w.start + '</p><p><strong>Terrain:</strong> ' + w.terrain + '</p></div>' +
