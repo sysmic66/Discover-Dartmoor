@@ -8902,7 +8902,8 @@ ${category === "Birds" ? `
     </div>
 
     <div onclick="openBirdDetails('pied-flycatcher')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pied%20Flycatcher%20%28Ficedula%20hypoleuca%29%20male.jpg" alt="Pied Flycatcher" style="width:100%;height:190px;object-fit:cover;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/European_pied_flycatcher.jpg" alt="Pied Flycatcher" style="width:100%;height:190px;object-fit:cover;">
+      <p style="font-size:10px;color:#777;margin:4px 12px 0;">Photo: Hans Ollonen · <a href="https://commons.wikimedia.org/wiki/File:European_pied_flycatcher.jpg" target="_blank" style="color:#777;">Wikimedia Commons</a></p>
       <div style="padding:15px;">
         <h3 style="color:#19382e;">Pied Flycatcher</h3>
         <p style="color:#666;">A striking black-and-white summer visitor of mature oak woods and wooded valleys.</p>
@@ -8911,7 +8912,8 @@ ${category === "Birds" ? `
     </div>
 
     <div onclick="openBirdDetails('willow-tit')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Willow%20Tit%20%28Poecile%20montanus%29.jpg" alt="Willow Tit" style="width:100%;height:190px;object-fit:cover;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Willow_Tit_%2822782869498%29.jpg" alt="Willow Tit" style="width:100%;height:190px;object-fit:cover;">
+      <p style="font-size:10px;color:#777;margin:4px 12px 0;">Photo: Keith Gallie · <a href="https://commons.wikimedia.org/wiki/File:Willow_Tit_(22782869498).jpg" target="_blank" style="color:#777;">Wikimedia Commons</a></p>
       <div style="padding:15px;">
         <h3 style="color:#19382e;">Willow Tit</h3>
         <p style="color:#666;">A scarce, small woodland bird with a distinctive call and a preference for damp scrubby habitats.</p>
@@ -8920,7 +8922,8 @@ ${category === "Birds" ? `
     </div>
 
     <div onclick="openBirdDetails('lesser-spotted-woodpecker')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lesser%20spotted%20woodpecker%20%28Dryobates%20minor%29.jpg" alt="Lesser Spotted Woodpecker" style="width:100%;height:190px;object-fit:cover;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lesser_spotted_woodpecker_%28Dryobates_minor%29_2021.jpg" alt="Lesser Spotted Woodpecker" style="width:100%;height:190px;object-fit:cover;">
+      <p style="font-size:10px;color:#777;margin:4px 12px 0;">Photo: TRinaud · <a href="https://commons.wikimedia.org/wiki/File:Lesser_spotted_woodpecker_(Dryobates_minor)_2021.jpg" target="_blank" style="color:#777;">Wikimedia Commons</a></p>
       <div style="padding:15px;">
         <h3 style="color:#19382e;">Lesser Spotted Woodpecker</h3>
         <p style="color:#666;">Britain's smallest woodpecker, a very scarce bird of mature woodland.</p>
@@ -8929,7 +8932,8 @@ ${category === "Birds" ? `
     </div>
 
     <div onclick="openBirdDetails('wood-warbler')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wood%20Warbler%20%28Phylloscopus%20sibilatrix%29.jpg" alt="Wood Warbler" style="width:100%;height:190px;object-fit:cover;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Phylloscopus_sibilatrix_Wood_Warbler_WOWA_Waldlaubs%C3%A4nger_Portrait_MD284.jpg" alt="Wood Warbler" style="width:100%;height:190px;object-fit:cover;">
+      <p style="font-size:10px;color:#777;margin:4px 12px 0;">Photo: Mike Duchstein · <a href="https://commons.wikimedia.org/wiki/File:Phylloscopus_sibilatrix_Wood_Warbler_WOWA_Waldlaubs%C3%A4nger_Portrait_MD284.jpg" target="_blank" style="color:#777;">Wikimedia Commons</a></p>
       <div style="padding:15px;">
         <h3 style="color:#19382e;">Wood Warbler</h3>
         <p style="color:#666;">A summer woodland migrant known for its distinctive, rapid trilling song.</p>
@@ -8938,7 +8942,8 @@ ${category === "Birds" ? `
     </div>
 
     <div onclick="openBirdDetails('cirl-bunting')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cirl%20Bunting%20%28Emberiza%20cirlus%29%20male.jpg" alt="Cirl Bunting" style="width:100%;height:190px;object-fit:cover;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cirl_bunting.jpg" alt="Cirl Bunting" style="width:100%;height:190px;object-fit:cover;">
+      <p style="font-size:10px;color:#777;margin:4px 12px 0;">Photo: Paco Gómez · <a href="https://commons.wikimedia.org/wiki/File:Cirl_bunting.jpg" target="_blank" style="color:#777;">Wikimedia Commons</a></p>
       <div style="padding:15px;">
         <h3 style="color:#19382e;">Cirl Bunting</h3>
         <p style="color:#666;">A colourful farmland bird of south Devon, associated with hedgerows, rough grass and winter seed sources.</p>
@@ -10602,7 +10607,11 @@ function openBirdDetails(id) {
 
         "pied-flycatcher": {
             name: "Pied Flycatcher",
-            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pied%20Flycatcher%20%28Ficedula%20hypoleuca%29%20male.jpg",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/European_pied_flycatcher.jpg",
+            photoCredit: "Hans Ollonen",
+            licenseName: "CC BY-SA 4.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:European_pied_flycatcher.jpg",
             description: "The pied flycatcher is a summer migrant associated with mature woodland, especially old oak woods. It is one of the special woodland birds identified for Dartmoor and can be difficult to find outside suitable breeding habitat.",
             identify: "The male is black and white with a white forehead patch and white wing markings. The female is browner and more subdued.",
             habitat: "Mature broadleaved woodland, especially oak woods with nest holes and open spaces between trees.",
@@ -10618,7 +10627,11 @@ function openBirdDetails(id) {
 
         "willow-tit": {
             name: "Willow Tit",
-            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Willow%20Tit%20%28Poecile%20montanus%29.jpg",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Willow_Tit_%2822782869498%29.jpg",
+            photoCredit: "Keith Gallie",
+            licenseName: "CC BY 2.0",
+            licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Willow_Tit_(22782869498).jpg",
             description: "The willow tit is a scarce and declining British woodland bird. It is included among the special species associated with Dartmoor's woody habitats, but it is difficult to locate and should be regarded as an uncommon possibility rather than a regular sighting.",
             identify: "A small, brown-backed tit with a black cap, pale cheeks and a dark bib. It can be confused with the marsh tit, so its call and habitat are useful clues.",
             habitat: "Damp woodland, willow scrub, wet edges and areas with decaying trees and soft deadwood.",
@@ -10634,7 +10647,11 @@ function openBirdDetails(id) {
 
         "lesser-spotted-woodpecker": {
             name: "Lesser Spotted Woodpecker",
-            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lesser%20spotted%20woodpecker%20%28Dryobates%20minor%29.jpg",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lesser_spotted_woodpecker_%28Dryobates_minor%29_2021.jpg",
+            photoCredit: "TRinaud",
+            licenseName: "CC BY 4.0",
+            licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Lesser_spotted_woodpecker_(Dryobates_minor)_2021.jpg",
             description: "The lesser spotted woodpecker is a very scarce and declining woodland bird. It is listed among the special birds associated with Dartmoor's wooded habitats, but sightings are rare and require patience.",
             identify: "A tiny black-and-white woodpecker, much smaller than the great spotted woodpecker. The male has a red crown; the female has a black crown.",
             habitat: "Mature broadleaved woodland, especially areas with dead branches, old trees and plenty of insect food.",
@@ -10650,7 +10667,11 @@ function openBirdDetails(id) {
 
         "wood-warbler": {
             name: "Wood Warbler",
-            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Wood%20Warbler%20%28Phylloscopus%20sibilatrix%29.jpg",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Phylloscopus_sibilatrix_Wood_Warbler_WOWA_Waldlaubs%C3%A4nger_Portrait_MD284.jpg",
+            photoCredit: "Mike Duchstein",
+            licenseName: "CC BY-SA 4.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Phylloscopus_sibilatrix_Wood_Warbler_WOWA_Waldlaubs%C3%A4nger_Portrait_MD284.jpg",
             description: "The wood warbler is a summer visitor to mature woodland and is identified as a special woodland bird for Dartmoor. It has declined in parts of Britain, so sightings are best treated as a rewarding but uncommon find.",
             identify: "A slim green-and-yellow warbler with a bright yellow throat and breast, pale belly and a distinctively long-winged appearance.",
             habitat: "Mature broadleaved woodland, particularly oak woods with a relatively open understorey.",
@@ -10666,7 +10687,11 @@ function openBirdDetails(id) {
 
         "cirl-bunting": {
             name: "Cirl Bunting",
-            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cirl%20Bunting%20%28Emberiza%20cirlus%29%20male.jpg",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cirl_bunting.jpg",
+            photoCredit: "Paco Gómez",
+            licenseName: "CC BY-SA 2.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Cirl_bunting.jpg",
             description: "The cirl bunting is a scarce and specially protected farmland bird in Devon. It is highlighted in the Devon nature recovery strategy for the Dartmoor and South West Dartmoor Downs area, though it is much more closely associated with suitable lowland farmland than the high open moor.",
             identify: "The male has a yellow face with dark stripes, a chestnut back and a yellow underside. Females are duller and more heavily streaked.",
             habitat: "Lowland farmland with thick hedgerows, rough grass margins, winter stubble and seed-rich fields.",
