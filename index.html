@@ -16291,6 +16291,17 @@ if (category === "Wildlife") {
             <p style="color:#666;margin:0 0 14px;">
                 Share your location to find Dartmoor attractions, landmarks and useful places closest to you.
             </p>
+            <label for="nearbyCategoryFilter" style="display:block;color:#19382e;font-weight:bold;font-size:13px;margin:0 0 6px;">Search by category</label>
+            <select id="nearbyCategoryFilter" onchange="updateNearbyCategory()" 
+                style="width:100%;max-width:360px;padding:12px;border:1px solid #d5d0c2;border-radius:8px;background:white;color:#19382e;margin-bottom:12px;">
+                <option value="all">All categories</option>
+                <option value="attractions">Attractions & landmarks</option>
+                <option value="walks">Walks & nature</option>
+                <option value="parking">Car parks</option>
+                <option value="heritage">Heritage sites</option>
+                <option value="visitor">Visitor facilities</option>
+            </select>
+            <br>
             <button onclick="findNearbyDartmoorPlaces()"
                 style="padding:12px 18px;background:#19382e;color:white;
                 border:0;border-radius:8px;font-weight:bold;">
@@ -16327,7 +16338,22 @@ if (category === "Wildlife") {
         {name:"Meldon Reservoir",type:"Nature & walking",lat:50.70208,lng:-4.04136,description:"Reservoir and views over the Okement Valley."}
     ];
 
+    let lastNearbyLocation = null;
+    const getNearbyCategory = place => {
+        const nearbyText = (place.name+" "+place.type+" "+place.description).toLowerCase();
+        if (/walking route start|walk|woodland|nature|reservoir|gorge|forest|waterfall|moorland/.test(nearbyText)) return "walks";
+        if (/car park|parking/.test(nearbyText)) return "parking";
+        if (/visitor centre|visitor information|tourist information|information centre|toilets|public wc|ev charging|tramper hire/.test(nearbyText)) return "visitor";
+        if (/clapper bridge|grimspound|stone circle|stone row|prehistoric|historic|heritage|ancient|medieval|mine|monument|viaduct|finch foundry|prison museum/.test(nearbyText)) return "heritage";
+        return "attractions";
+    };
+
+    window.updateNearbyCategory = function() {
+        if (lastNearbyLocation) showNearbyDartmoorPlaces(lastNearbyLocation.lat,lastNearbyLocation.lng);
+    };
+
     function showNearbyDartmoorPlaces(userLat,userLng) {
+        lastNearbyLocation = {lat:userLat,lng:userLng};
         const distanceMiles = (lat1,lon1,lat2,lon2) => {
             const rad = value => value * Math.PI / 180;
             const dLat = rad(lat2-lat1), dLon = rad(lon2-lon1);
@@ -16335,13 +16361,17 @@ if (category === "Wildlife") {
                 Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
             return 3958.8 * 2 * Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
         };
-        const nearest = dartmoorNearbyPlaces.map(place => ({
+        const selectedCategory = document.getElementById('nearbyCategoryFilter')?.value || "all";
+        const matchingPlaces = dartmoorNearbyPlaces.filter(place =>
+            selectedCategory === "all" || getNearbyCategory(place) === selectedCategory
+        );
+        const nearest = matchingPlaces.map(place => ({
             ...place,distance:distanceMiles(userLat,userLng,place.lat,place.lng)
         })).sort((a,b)=>a.distance-b.distance).slice(0,8);
         const list = document.getElementById('nearbyPlacesList');
         const status = document.getElementById('nearbyStatus');
         if (!list || !status) return;
-        status.textContent = "Showing the 8 closest listed places on the map, ordered by straight-line distance. Travel distances may differ.";
+        status.textContent = (selectedCategory === "all" ? "Showing the 8 closest listed places" : "Showing the 8 closest "+document.getElementById('nearbyCategoryFilter').selectedOptions[0].text.toLowerCase())+" on the map, ordered by straight-line distance. Travel distances may differ.";
 
         // Plot the same eight nearby results on the main map using its five marker styles.
         const nearbyMap = window.dartmoorMapInstance;
@@ -16400,13 +16430,7 @@ if (category === "Wildlife") {
             const directions = 'https://www.google.com/maps/dir/?api=1&destination='+
                 encodeURIComponent(place.lat+','+place.lng);
             // Use the same five categories and icon rules as the main map markers.
-            const nearbyText = (place.name+" "+place.type+" "+place.description).toLowerCase();
-            let nearbyCategory = "attractions";
-            if (/walking route start/.test(nearbyText)) nearbyCategory = "walks";
-            else if (/car park|parking/.test(nearbyText)) nearbyCategory = "parking";
-            else if (/visitor centre|visitor information|tourist information|information centre|toilets|public wc|ev charging|tramper hire/.test(nearbyText)) nearbyCategory = "visitor";
-            else if (/clapper bridge|grimspound|stone circle|stone row|prehistoric|historic|heritage|ancient|medieval|mine|monument|viaduct|finch foundry|prison museum/.test(nearbyText)) nearbyCategory = "heritage";
-            else if (/bellever forest|wistman|dewerstone|spitchwick/.test(nearbyText)) nearbyCategory = "walks";
+            const nearbyCategory = getNearbyCategory(place);
             const nearbyIcons = {attractions:"📍",walks:"🥾",parking:"🅿️",heritage:"🏛️",visitor:"ℹ️"};
             const categoryIcon = nearbyIcons[nearbyCategory];
             return '<article style="background:white;padding:14px;border-radius:11px;border:1px solid #e7e2d7;">'+
