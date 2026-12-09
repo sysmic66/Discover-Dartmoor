@@ -177,6 +177,57 @@ function openMammalDetails(id) {
             advice: "Never disturb a hibernating hedgehog or handle one unnecessarily. Check long grass and bonfires before disturbing them, and leave gaps in fences to help them move between gardens."
         },
 
+        "otter": {
+            name: "Eurasian Otter",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Eurasian%20otter.1.JPG",
+            description: "The Eurasian otter is one of Dartmoor's most important mammals. Otters are found along the National Park's main rivers and are closely associated with clean water and healthy river habitats.",
+            identify: "Otters have long, streamlined bodies, short legs, webbed feet and thick brown fur, often with a paler throat and chin. They are powerful swimmers and are usually shy and difficult to see.",
+            habitat: "Rivers, streams, lakes and other freshwater habitats, with bankside vegetation and secluded places where they can rest or shelter.",
+            where: "Dartmoor National Park Authority reports otters on all the main rivers running off Dartmoor. Look for signs such as footprints in soft river mud or droppings known as spraints, rather than approaching likely resting places.",
+            season: "Otters can be active throughout the year. They are often most difficult to spot, so patience and quiet observation are important.",
+            facts: [
+                "Otters are members of the weasel family.",
+                "Their dense fur helps keep them warm in the water.",
+                "They feed mainly on fish, but also take amphibians and other suitable prey.",
+                "Otters use scent markings, including spraints, to communicate."
+            ],
+            advice: "Watch quietly from a public path or suitable viewing point. Never follow an otter, block its route to the water or disturb a holt. Keep dogs under control near rivers."
+        },
+
+        "hazel-dormouse": {
+            name: "Hazel Dormouse",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Muscardinus%20avellanarius%20269245720.jpg",
+            description: "The hazel dormouse is a small, elusive mammal associated with well-connected hedgerows, scrub and woodland. Dartmoor National Park is particularly important for this species.",
+            identify: "A tiny, golden-brown mammal with large dark eyes, rounded ears and a furry tail. It is an excellent climber and spends much of its life in trees and shrubs.",
+            habitat: "Thick hedgerows, scrub, coppice and broadleaved woodland with plenty of connected branches and a varied supply of flowers, berries and nuts.",
+            where: "Dartmoor National Park Authority highlights the thick hedgebanks, scrub and wooded valleys, particularly along the northern and eastern edges of the moor, as important dormouse habitat. They are protected and very difficult to see.",
+            season: "Most active during the warmer months. Dormice hibernate during the colder part of the year, often in nests close to the ground.",
+            facts: [
+                "Hazel dormice are mostly nocturnal.",
+                "They are skilled climbers and rarely need to come down to the ground during the active season.",
+                "They eat a varied diet including flowers, pollen, berries, insects and hazelnuts.",
+                "They hibernate through the winter in a carefully made nest."
+            ],
+            advice: "Do not handle dormice or disturb nests and nest boxes. Keep to paths and avoid damaging hedgerows, scrub and woodland undergrowth."
+        },
+
+        "stoat": {
+            name: "Stoat",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Stoat%20-%20Mustela%20erminea1.jpg",
+            description: "The stoat is a small, agile predator found in the wider Dartmoor countryside. It is related to the weasel and is well adapted to hunting in grassland, rough vegetation and woodland edges.",
+            identify: "Stoats have a long, slender body, short legs, brown upperparts and a creamy-white underside. The tip of the tail is black, which helps distinguish a stoat from a weasel.",
+            habitat: "Grassland, hedgerows, heathland, woodland edges, rough pasture and areas with plenty of cover and small mammals.",
+            where: "Look for quick movements along stone walls, hedgerows and rough grassy banks across the Dartmoor countryside. Stoats are elusive and sightings are never guaranteed.",
+            season: "Can be active throughout the year. Their coat may become paler in winter, although a completely white coat is not usual in much of southern England.",
+            facts: [
+                "Stoats are members of the weasel family.",
+                "The black tip to the tail is a useful identification feature.",
+                "They are fast and agile hunters, often pursuing rabbits and small rodents.",
+                "A group of young stoats is sometimes called a kit."
+            ],
+            advice: "Observe from a distance and do not try to follow or corner a stoat. Avoid disturbing likely resting places and keep dogs under control around wildlife."
+        },
+
         bats: {
             name: "Bats of Dartmoor",
             image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pipistrellus%20pipistrellus01.jpg",
@@ -7527,6 +7578,54 @@ function openWildlifeCategory(category) {
             </span>
         </div>
     </div>
+        <div onclick="openMammalDetails('otter')"
+    style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Eurasian%20otter.1.JPG"
+            alt="Eurasian otter"
+            style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Otter</h3>
+            <p style="color:#666;">
+                Discover the elusive river mammal found along Dartmoor's main rivers.
+            </p>
+            <span style="color:#987344;font-weight:bold;">
+                DISCOVER MORE →
+            </span>
+        </div>
+    </div>
+
+    <div onclick="openMammalDetails('hazel-dormouse')"
+    style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Muscardinus%20avellanarius%20269245720.jpg"
+            alt="Hazel dormouse"
+            style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Hazel Dormouse</h3>
+            <p style="color:#666;">
+                Meet the tiny, nocturnal climber found in Dartmoor's hedgerows and wooded valleys.
+            </p>
+            <span style="color:#987344;font-weight:bold;">
+                DISCOVER MORE →
+            </span>
+        </div>
+    </div>
+
+    <div onclick="openMammalDetails('stoat')"
+    style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Stoat%20-%20Mustela%20erminea1.jpg"
+            alt="Stoat"
+            style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Stoat</h3>
+            <p style="color:#666;">
+                Learn how to identify this quick and agile hunter of the Dartmoor countryside.
+            </p>
+            <span style="color:#987344;font-weight:bold;">
+                DISCOVER MORE →
+            </span>
+        </div>
+    </div>
+
         <div onclick="openMammalDetails('bats')"
     style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
         <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pipistrellus%20pipistrellus01.jpg"
