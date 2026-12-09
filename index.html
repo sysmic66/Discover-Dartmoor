@@ -8502,6 +8502,42 @@ ${category === "Birds" ? `
             <p style="color:#666;">A large diving duck that uses its long, narrow bill to catch fish in rivers and lakes.</p>
             <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
         </div>
+
+    <div onclick="openRiverWildlifeDetails('bullhead')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bullhead1.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Bullhead</h3>
+            <p style="color:#666;">A small, well-camouflaged fish that shelters among stones in clear, flowing streams.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openRiverWildlifeDetails('european-eel')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Anguilla%20anguilla.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">European Eel</h3>
+            <p style="color:#666;">A long, snake-like fish recorded in the River Dart catchment and its tributaries.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openRiverWildlifeDetails('brook-lamprey')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lampetra%20planeri.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Brook Lamprey</h3>
+            <p style="color:#666;">An ancient, jawless fish recorded in Environment Agency surveys of the Dart catchment.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openRiverWildlifeDetails('minnow')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shoaling%20Minnow.JPG" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Minnow</h3>
+            <p style="color:#666;">A tiny shoaling freshwater fish recorded in the River Dart catchment.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
     </div>
 ` : ""}
 
@@ -10872,6 +10908,74 @@ function openInsectDetails(id) {
                 "Its young develop underwater before emerging as adults."
             ],
             advice: "Watch quietly from the bank and avoid trampling waterside plants or disturbing stream habitats."
+        },
+
+        bullhead: {
+            name: "Bullhead",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Bullhead1.jpg",
+            description: "The Bullhead is a small freshwater fish recorded in Environment Agency surveys of the River Dart catchment. It is well suited to clear, stony streams.",
+            identify: "A small fish with a broad, flattened head, mottled brown colouring and large fan-shaped pectoral fins.",
+            habitat: "Clear, oxygen-rich rivers and streams with stones, gravel and moderate flowing water.",
+            where: "Bullheads have been recorded in the Dart catchment. They usually stay close to the riverbed, sheltering beneath stones, so they are not easy to spot.",
+            season: "Present throughout the year. They remain close to the bottom and are best left undisturbed.",
+            facts: [
+                "Bullheads are also known as miller's thumbs.",
+                "Their broad pectoral fins help them hold position in flowing water.",
+                "They feed on small aquatic invertebrates.",
+                "They are sensitive to pollution and depend on good-quality stream habitats."
+            ],
+            advice: "Do not lift stones or disturb the riverbed to look for them. Watch from the bank and leave their habitat undisturbed."
+        },
+
+        "european-eel": {
+            name: "European Eel",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Anguilla%20anguilla.jpg",
+            description: "The European Eel is a remarkable migratory fish recorded in the River Dart catchment, including tributaries of the West Dart. Its numbers have declined greatly and it is considered Critically Endangered.",
+            identify: "A long, snake-like fish with a smooth-looking body, small fins and a continuous fin edge running around the tail. Adults are often olive-brown or yellowish, with a paler underside.",
+            habitat: "Rivers, streams, lakes and other connected freshwater habitats, where eels shelter among stones, roots and submerged vegetation.",
+            where: "European Eels have been recorded in the Dart river system and West Dart tributaries. They are secretive and rarely seen by casual visitors.",
+            season: "They may be present throughout the year, but sightings are uncommon. Their life cycle includes a long migration between freshwater and the sea.",
+            facts: [
+                "European Eels begin life in the Sargasso Sea in the western Atlantic.",
+                "They can spend many years growing in rivers and other freshwater habitats.",
+                "Mature eels migrate back towards the sea to reproduce.",
+                "The species is listed as Critically Endangered."
+            ],
+            advice: "Never handle or disturb an eel. Keep riverbanks and aquatic habitats clean, and do not release unwanted fish or other animals into waterways."
+        },
+
+        "brook-lamprey": {
+            name: "Brook Lamprey",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lampetra%20planeri.jpg",
+            description: "The Brook Lamprey is an unusual, jawless freshwater fish recorded in Environment Agency surveys of the River Dart catchment. Unlike migratory lampreys, it completes its life cycle in freshwater.",
+            identify: "A slender, eel-like fish with a smooth, scaleless body and a round sucker-like mouth rather than jaws. It has no paired fins.",
+            habitat: "Freshwater streams and rivers with clean gravel for spawning and areas of soft sand or silt where young larvae can burrow.",
+            where: "Brook Lamprey have been recorded in fish surveys of the River Dart catchment. They spend much of their lives hidden in fine river sediments.",
+            season: "They live in freshwater throughout their lives. Adults spawn in spring and early summer, after which they die.",
+            facts: [
+                "Lampreys are an ancient group of jawless fish.",
+                "Young lampreys are called ammocoetes and live buried in soft sediment.",
+                "Brook Lampreys do not feed as adults.",
+                "They are legally protected in the UK."
+            ],
+            advice: "Avoid disturbing gravel beds and silty river margins. Do not dig into river sediments or attempt to handle lampreys."
+        },
+
+        minnow: {
+            name: "Minnow",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Shoaling%20Minnow.JPG",
+            description: "The Minnow is a small freshwater fish recorded in the River Dart catchment. It often gathers in shoals in streams and rivers.",
+            identify: "A small, slender fish with a greenish or brown back, silvery sides and darker markings. Colours can become brighter during the breeding season.",
+            habitat: "Freshwater streams and rivers, often in clear water with gravel, stones and areas of gentle current.",
+            where: "Minnows have been recorded in the River Dart catchment. Look for small groups moving together in shallow, clear water, although sightings are not guaranteed.",
+            season: "Present throughout the year and often easiest to notice when shoals move through shallow water in brighter conditions.",
+            facts: [
+                "Minnows are one of Britain's smallest freshwater fish.",
+                "They often swim together in shoals for protection.",
+                "They feed on tiny invertebrates, insect larvae and other small food items.",
+                "They are an important food source for larger fish and birds."
+            ],
+            advice: "Watch quietly from the bank and avoid trampling shallow margins or disturbing the riverbed."
         },
 
         goosander: {
