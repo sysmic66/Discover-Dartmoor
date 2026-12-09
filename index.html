@@ -8045,6 +8045,72 @@ ${category === "Birds" ? `
             </div>
         </div>
 
+        <div onclick="openInsectDetails('high-brown-fritillary')"
+            style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/High%20Brown%20Fritillary.jpg"
+                style="width:100%;height:190px;object-fit:cover;">
+            <div style="padding:15px;">
+                <h3 style="color:#19382e;">High Brown Fritillary</h3>
+                <p style="color:#666;">One of Britain's rarest butterflies, with an important stronghold on Dartmoor.</p>
+                <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+            </div>
+        </div>
+
+        <div onclick="openInsectDetails('pearl-bordered-fritillary')"
+            style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pearl-bordered%20Fritillary.jpg"
+                style="width:100%;height:190px;object-fit:cover;">
+            <div style="padding:15px;">
+                <h3 style="color:#19382e;">Pearl-bordered Fritillary</h3>
+                <p style="color:#666;">A declining orange butterfly found around Dartmoor's woodland edges and moorland fringes.</p>
+                <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+            </div>
+        </div>
+
+        <div onclick="openInsectDetails('green-hairstreak')"
+            style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Green%20Hairstreak%20%28Callophrys%20rubi%29.jpg"
+                style="width:100%;height:190px;object-fit:cover;">
+            <div style="padding:15px;">
+                <h3 style="color:#19382e;">Green Hairstreak</h3>
+                <p style="color:#666;">A small butterfly with a vivid green underside, found on suitable Dartmoor heathland.</p>
+                <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+            </div>
+        </div>
+
+        <div onclick="openInsectDetails('narrow-bordered-bee-hawk-moth')"
+            style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Narrow-bordered%20Bee%20Hawk-moth.jpg"
+                style="width:100%;height:190px;object-fit:cover;">
+            <div style="padding:15px;">
+                <h3 style="color:#19382e;">Narrow-bordered Bee Hawk-moth</h3>
+                <p style="color:#666;">A day-flying moth that mimics a bee and visits Dartmoor's damp flower-rich meadows.</p>
+                <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+            </div>
+        </div>
+
+        <div onclick="openInsectDetails('southern-damselfly')"
+            style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Southern%20Damselfly.jpg"
+                style="width:100%;height:190px;object-fit:cover;">
+            <div style="padding:15px;">
+                <h3 style="color:#19382e;">Southern Damselfly</h3>
+                <p style="color:#666;">A rare damselfly for which Dartmoor supports several important colonies.</p>
+                <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+            </div>
+        </div>
+
+        <div onclick="openInsectDetails('blue-ground-beetle')"
+            style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Blue%20ground%20beetle.jpg"
+                style="width:100%;height:190px;object-fit:cover;">
+            <div style="padding:15px;">
+                <h3 style="color:#19382e;">Blue Ground Beetle</h3>
+                <p style="color:#666;">A scarce metallic beetle for which Dartmoor is a British stronghold.</p>
+                <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+            </div>
+        </div>
+
     </div>
 ` : ""}
             ${category === "Plants and Wildflowers" ? `
@@ -9702,9 +9768,97 @@ function openInsectDetails(id) {
                 "They feed on flying insects, including mosquitoes and midges."
             ],
             advice: "Watch from the water's edge without disturbing vegetation or entering ponds. Avoid catching dragonflies or damaging their breeding habitat."
+        },
+        "high-brown-fritillary": {
+            name: "High Brown Fritillary",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/High%20Brown%20Fritillary.jpg",
+            description: "The high brown fritillary is one of Britain's rarest butterflies, and Dartmoor is one of its most important remaining strongholds.",
+            identify: "A large orange butterfly with dark brown markings and a distinctive chequered pattern. It can be difficult to identify while flying.",
+            habitat: "Bracken-covered slopes, woodland edges and open areas where violets grow among bracken.",
+            where: "Known Dartmoor populations are found in parts of the Dart Valley and Walkham Valley. Keep to paths and observe from a distance.",
+            season: "Adults are generally on the wing in June and July.",
+            facts: [
+                "Dartmoor is one of the few remaining strongholds for this threatened butterfly.",
+                "Its caterpillars feed on violets, especially common dog-violet.",
+                "Conservation grazing and bracken management help maintain its habitat."
+            ],
+            advice: "Do not trample bracken or violets, and avoid disturbing the butterfly or its habitat. Follow local access guidance."
+        },
+        "pearl-bordered-fritillary": {
+            name: "Pearl-bordered Fritillary",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pearl-bordered%20Fritillary.jpg",
+            description: "The pearl-bordered fritillary is a threatened orange butterfly found on suitable woodland edges and bracken-covered slopes around Dartmoor.",
+            identify: "An orange butterfly with black markings above. The underside of the hindwings has a row of pale, pearl-like markings.",
+            habitat: "Sunny woodland rides, bracken slopes and open woodland edges where violets grow.",
+            where: "Look in suitable habitats around the moorland fringes, particularly in eastern Dartmoor. Colonies can be small and localised.",
+            season: "Adults usually fly from late April through May.",
+            facts: [
+                "Dartmoor supports important populations of this declining butterfly.",
+                "The caterpillars feed on violets.",
+                "It is a different species from the small pearl-bordered fritillary."
+            ],
+            advice: "Watch from paths and avoid trampling violets, bracken edges or other low vegetation."
+        },
+        "green-hairstreak": {
+            name: "Green Hairstreak",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Green%20Hairstreak%20%28Callophrys%20rubi%29.jpg",
+            description: "The green hairstreak is a small butterfly found on Dartmoor's heathland and other suitable open habitats.",
+            identify: "The underside of the wings is bright, metallic green, often with a fine pale line. The upper wings are usually brown and are rarely seen open.",
+            habitat: "Heathland, moorland edges, scrub and sheltered areas with suitable foodplants.",
+            where: "Look among low heather and gorse in suitable heathland, including places where the butterfly has been recorded on Dartmoor.",
+            season: "Adults are usually seen from April to June.",
+            facts: [
+                "Despite its name, the upper surface of its wings is brown.",
+                "It often rests with its wings closed, showing the green underside.",
+                "Its caterpillars use a range of shrubs and heathland plants as food."
+            ],
+            advice: "Observe without disturbing low heathland vegetation and avoid leaving paths in sensitive habitats."
+        },
+        "narrow-bordered-bee-hawk-moth": {
+            name: "Narrow-bordered Bee Hawk-moth",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Narrow-bordered%20Bee%20Hawk-moth.jpg",
+            description: "This day-flying moth is an important part of Dartmoor's wildlife, found in flower-rich damp grassland and valley mire habitats.",
+            identify: "It resembles a bumblebee, with a dark body and narrow pale bands. It hovers at flowers and has clear sections in its wings.",
+            habitat: "Flower-rich damp meadows, marshy grassland and valley mire habitats.",
+            where: "Look around suitable wet meadows on the moorland fringe, especially where nectar-rich flowers are abundant.",
+            season: "Adults are usually seen in late spring and early summer.",
+            facts: [
+                "It is a moth, despite its bee-like appearance.",
+                "It can hover while feeding on nectar.",
+                "Dartmoor is an important area for this nationally scarce species."
+            ],
+            advice: "Watch quietly from paths and avoid walking through wet grassland or disturbing flowering plants."
+        },
+        "southern-damselfly": {
+            name: "Southern Damselfly",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Southern%20Damselfly.jpg",
+            description: "The southern damselfly is a rare and threatened damselfly for which Dartmoor supports important colonies.",
+            identify: "A small, slender damselfly. Males are blue and black, while females are generally green and black. Identification can require a close look at markings.",
+            habitat: "Shallow, clean, slow-flowing streams and flushes with abundant aquatic and marginal vegetation.",
+            where: "Found at a small number of suitable wetland sites on Dartmoor. Exact locations are best treated sensitively to protect colonies.",
+            season: "Adults are generally seen from late May through August.",
+            facts: [
+                "Dartmoor supports three of Devon's five known colonies.",
+                "It is a protected species and is sensitive to changes in water quality and habitat.",
+                "Its larvae develop in shallow water before emerging as adults."
+            ],
+            advice: "Do not enter streams or flushes, disturb vegetation or attempt to catch damselflies. Keep dogs under control near sensitive wetland sites."
+        },
+        "blue-ground-beetle": {
+            name: "Blue Ground Beetle",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Blue%20ground%20beetle.jpg",
+            description: "The blue ground beetle is a large, striking beetle and Dartmoor is a national stronghold for this scarce woodland species.",
+            identify: "A large ground beetle with a dark body and a noticeable metallic blue or blue-violet sheen on its wing cases.",
+            habitat: "Old broadleaved woodland, especially damp woodland with veteran trees, dead wood and undisturbed ground.",
+            where: "Associated with suitable ancient and old oak woodlands on Dartmoor. It is secretive and usually hides under logs or in tree-root spaces.",
+            season: "Most likely to be encountered during the warmer months, although it spends much of its time concealed.",
+            facts: [
+                "Dartmoor holds most of the British population.",
+                "It is a predatory beetle that feeds on other small invertebrates.",
+                "Old woodland structure and dead wood are important to its survival."
+            ],
+            advice: "Do not turn over logs, strip bark or disturb dead wood to look for it. Leave woodland habitats exactly as you find them."
         }
-    };
-
     const insect = insects[id];
     if (!insect) return;
 
