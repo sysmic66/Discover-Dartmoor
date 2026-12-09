@@ -13713,6 +13713,81 @@ rippon: {
         }
     },
 
+    chat_tor: {
+        name: "Chat Tor",
+        summary: "Explore a quiet granite tor on the north-western moor.",
+        description: "Chat Tor is a granite outcrop on the north-western side of Dartmoor. The surrounding moorland is open and exposed, with rough ground and wide views.",
+        details: "Chat Tor is a granite outcrop on the north-western side of Dartmoor. The surrounding moorland is open and exposed, with rough ground and wide views.",
+        visitorInfo: {
+            parking: "Use a recognised public car park or lawful roadside parking nearby; do not block lanes or access.",
+            access: "Open moorland access; check public routes and access rights before setting out. Paths and ground may be uneven.",
+            facilities: "No dedicated visitor facilities at the tor.",
+            dogs: "Keep dogs under close control around livestock and wildlife.",
+            highlights: "Granite tor on the north-western moor near the Lydford side of Dartmoor.",
+            safety: "Check weather and visibility, carry suitable navigation and footwear, and take care on steep or boggy ground."
+        }
+    },
+
+    dinger_tor: {
+        name: "Dinger Tor",
+        summary: "Visit a rugged tor on Dartmoor's northern edge.",
+        description: "Dinger Tor is a granite outcrop on the northern side of Dartmoor, in open moorland above the Okehampton area. Conditions can be exposed and navigation is important in poor visibility.",
+        details: "Dinger Tor is a granite outcrop on the northern side of Dartmoor, in open moorland above the Okehampton area. Conditions can be exposed and navigation is important in poor visibility.",
+        visitorInfo: {
+            parking: "Use a recognised public car park or lawful roadside parking nearby; do not block lanes or access.",
+            access: "Open moorland access; check public routes and access rights before setting out. Paths and ground may be uneven.",
+            facilities: "No dedicated visitor facilities at the tor.",
+            dogs: "Keep dogs under close control around livestock and wildlife.",
+            highlights: "Granite tor on the northern high moor near Okehampton.",
+            safety: "Check weather and visibility, carry suitable navigation and footwear, and take care on steep or boggy ground."
+        }
+    },
+
+    holwell_tor: {
+        name: "Holwell Tor",
+        summary: "Discover a granite tor among the eastern Dartmoor hills.",
+        description: "Holwell Tor is a granite outcrop on the eastern side of Dartmoor, within the landscape of tors and open hills near Haytor. The approach is over uneven moorland ground.",
+        details: "Holwell Tor is a granite outcrop on the eastern side of Dartmoor, within the landscape of tors and open hills near Haytor. The approach is over uneven moorland ground.",
+        visitorInfo: {
+            parking: "Use a recognised public car park or lawful roadside parking nearby; do not block lanes or access.",
+            access: "Open moorland access; check public routes and access rights before setting out. Paths and ground may be uneven.",
+            facilities: "No dedicated visitor facilities at the tor.",
+            dogs: "Keep dogs under close control around livestock and wildlife.",
+            highlights: "Granite outcrop on the eastern moor near Haytor and Widecombe.",
+            safety: "Check weather and visibility, carry suitable navigation and footwear, and take care on steep or boggy ground."
+        }
+    },
+
+    hunters_tor_castle_drogo: {
+        name: "Hunter's Tor",
+        summary: "Take in the Teign valley landscape from Hunter's Tor.",
+        description: "Hunter's Tor is a granite outcrop above the Teign valley near Castle Drogo. It sits in a wooded and rocky landscape with steep slopes and uneven paths in places.",
+        details: "Hunter's Tor is a granite outcrop above the Teign valley near Castle Drogo. It sits in a wooded and rocky landscape with steep slopes and uneven paths in places.",
+        visitorInfo: {
+            parking: "Use a recognised public car park or lawful roadside parking nearby; do not block lanes or access.",
+            access: "Open moorland access; check public routes and access rights before setting out. Paths and ground may be uneven.",
+            facilities: "No dedicated visitor facilities at the tor.",
+            dogs: "Keep dogs under close control around livestock and wildlife.",
+            highlights: "Granite tor above the Teign valley near Castle Drogo.",
+            safety: "Check weather and visibility, carry suitable navigation and footwear, and take care on steep or boggy ground."
+        }
+    },
+
+    hen_tor: {
+        name: "Hen Tor",
+        summary: "Explore a remote granite tor on southern Dartmoor.",
+        description: "Hen Tor is a granite outcrop on the southern part of Dartmoor, in a remote area of open moorland. The ground can be rough and boggy, and careful navigation is needed.",
+        details: "Hen Tor is a granite outcrop on the southern part of Dartmoor, in a remote area of open moorland. The ground can be rough and boggy, and careful navigation is needed.",
+        visitorInfo: {
+            parking: "Use a recognised public car park or lawful roadside parking nearby; do not block lanes or access.",
+            access: "Open moorland access; check public routes and access rights before setting out. Paths and ground may be uneven.",
+            facilities: "No dedicated visitor facilities at the tor.",
+            dogs: "Keep dogs under close control around livestock and wildlife.",
+            highlights: "Granite tor on the southern moor near the Avon valley.",
+            safety: "Check weather and visibility, carry suitable navigation and footwear, and take care on steep or boggy ground."
+        }
+    },
+
     arms_tor: {
         name: "Arms Tor",
         summary: "Explore a rugged tor on Dartmoor's north-western edge.",
@@ -14592,7 +14667,7 @@ function getPlaceCategory(id) {
             "south_hessary_tor", "dewerstone","cosdon_hill", "great_links_tor",
 "steeperton_tor", "oke_tor",
 "sourton_tors", "pew_tor"
-        , "hare_tor", "doe_tor", "white_tor", "hookney_tor", "beardown_tor", "longaford_tor", "chinkwell_tor", "aish_tor", "bonehill_rocks", "hingston_hill_stone_row", "dr_blackalls_drive", "sharp_tor_dartmeet", "vixen_tor", "arms_tor", "birch_tor", "buckland_beacon", "crockern_tor", "north_hessary_tor"],
+        , "hare_tor", "doe_tor", "white_tor", "hookney_tor", "beardown_tor", "longaford_tor", "chinkwell_tor", "aish_tor", "bonehill_rocks", "hingston_hill_stone_row", "dr_blackalls_drive", "sharp_tor_dartmeet", "vixen_tor", "arms_tor", "birch_tor", "buckland_beacon", "crockern_tor", "north_hessary_tor", "chat_tor", "dinger_tor", "holwell_tor", "hunters_tor_castle_drogo", "hen_tor"],
 
         "water-reservoirs": [
             "postbridge", "burrator", "fernworthy",
@@ -16784,6 +16859,11 @@ if (category === "Wildlife") {
         {name:"Buckland Beacon",type:"Landmark",lat:50.5440044116,lng:-3.7868026149,description:"Prominent hilltop landmark on the eastern side of Dartmoor."},
         {name:"Crockern Tor",type:"Landmark",lat:50.5646086846,lng:-3.9555074722,description:"Granite tor on the high moor near the historic meeting place of the Stannary Parliament."},
         {name:"North Hessary Tor",type:"Landmark",lat:50.5503670468,lng:-4.0075395359,description:"High moorland tor near Princetown, recognisable by its communications mast."},
+        {name:"Chat Tor",type:"Landmark",lat:50.649215051,lng:-4.0448169419,description:"Granite tor on the north-western moor near the Lydford side of Dartmoor."},
+        {name:"Dinger Tor",type:"Landmark",lat:50.675407326,lng:-4.0022180574,description:"Granite tor on the northern high moor near Okehampton."},
+        {name:"Holwell Tor",type:"Landmark",lat:50.583832418,lng:-3.765599823,description:"Granite outcrop on the eastern moor near Haytor and Widecombe."},
+        {name:"Hunter's Tor",type:"Landmark",lat:50.6935261353,lng:-3.8112731939,description:"Granite tor above the Teign valley near Castle Drogo."},
+        {name:"Hen Tor",type:"Landmark",lat:50.4707316257,lng:-3.9835162752,description:"Granite tor on the southern moor near the Avon valley."},
         {name:"Bellever Tor",type:"Nature & walking",lat:50.5719313092,lng:-3.9153861380,description:"Granite tor above Bellever Forest."},
         {name:"Cox Tor",type:"Nature & walking",lat:50.5668168257,lng:-4.0760228507,description:"Western Dartmoor tor with wide moorland views."},
         {name:"Great Staple Tor",type:"Landmark",lat:50.5655039412,lng:-4.0600397788,description:"Granite outcrop on the Merrivale range."},
@@ -17764,6 +17844,11 @@ L.marker([50.52625, -3.85632])
     addDartmoorDestinationMarker("Buckland Beacon",50.5440044116,-3.7868026149,"buckland_beacon","Prominent hilltop landmark on the eastern side of Dartmoor.");
     addDartmoorDestinationMarker("Crockern Tor",50.5646086846,-3.9555074722,"crockern_tor","Granite tor on the high moor near the historic meeting place of the Stannary Parliament.");
     addDartmoorDestinationMarker("North Hessary Tor",50.5503670468,-4.0075395359,"north_hessary_tor","High moorland tor near Princetown, recognisable by its communications mast.");
+    addDartmoorDestinationMarker("Chat Tor",50.649215051,-4.0448169419,"chat_tor","Granite tor on the north-western moor near the Lydford side of Dartmoor.");
+    addDartmoorDestinationMarker("Dinger Tor",50.675407326,-4.0022180574,"dinger_tor","Granite tor on the northern high moor near Okehampton.");
+    addDartmoorDestinationMarker("Holwell Tor",50.583832418,-3.765599823,"holwell_tor","Granite outcrop on the eastern moor near Haytor and Widecombe.");
+    addDartmoorDestinationMarker("Hunter's Tor",50.6935261353,-3.8112731939,"hunters_tor_castle_drogo","Granite tor above the Teign valley near Castle Drogo.");
+    addDartmoorDestinationMarker("Hen Tor",50.4707316257,-3.9835162752,"hen_tor","Granite tor on the southern moor near the Avon valley.");
     addDartmoorDestinationMarker("Venford Reservoir",50.523451,-3.856035,"venford","Reservoir on the southern moor, with woodland and waterside walking.");
     addDartmoorDestinationMarker("Okehampton Castle",50.730732,-4.008332,"okehamptoncastle","Medieval castle ruins overlooking the West Okement Valley.");
     addDartmoorDestinationMarker("Grey Wethers Stone Circles",50.63196,-3.9262,"greywethers","Pair of prehistoric stone circles on the high moor.");
