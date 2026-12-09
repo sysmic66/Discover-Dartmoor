@@ -14044,7 +14044,7 @@ function openAttraction(id) {
     const info = place.visitorInfo;
 
     page.innerHTML = `
-        <button onclick="openCategory('Places to Visit')"
+        <button onclick="if(window.dartmoorNearbyReturnActive){document.getElementById('attraction')?.remove();document.getElementById('nearbyStatus')?.scrollIntoView({behavior:'smooth',block:'center'});}else{openCategory('Places to Visit');}"
             style="padding:12px 20px;background:#19382e;
             color:white;border:0;border-radius:7px;">
             ← Back to Places
@@ -16385,6 +16385,7 @@ if (category === "Wildlife") {
     window.clearNearbyDartmoorSearch = function() {
         // Leave nearby mode first so the normal category filters become available again.
         lastNearbyLocation = null;
+        window.dartmoorNearbyReturnActive = false;
 
         const nearbyMap = window.dartmoorMapInstance;
         const nearbyLayer = window.dartmoorNearbyLayerGroup;
@@ -16430,6 +16431,7 @@ if (category === "Wildlife") {
 
     function showNearbyDartmoorPlaces(userLat,userLng,referenceName) {
         lastNearbyLocation = {lat:userLat,lng:userLng};
+        window.dartmoorNearbyReturnActive = true;
         const distanceMiles = (lat1,lon1,lat2,lon2) => {
             const rad = value => value * Math.PI / 180;
             const dLat = rad(lat2-lat1), dLon = rad(lon2-lon1);
