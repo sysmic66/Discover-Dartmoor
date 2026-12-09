@@ -22144,13 +22144,27 @@ openCategory = function(category) {
     const {data, error} = await client.from("gallery_photos").select("id,title,location,photographer,category,storage_path,created_at").eq("status","approved").order("created_at",{ascending:false}).limit(100);
     if (error) { panel.innerHTML = '<p style="color:#a33;">Could not load the gallery: '+esc(error.message)+'</p>'; return; }
     if (!data.length) { panel.innerHTML = '<div style="background:white;padding:20px;border-radius:12px;"><strong>No approved photos yet.</strong><p>Be the first to share a Dartmoor photo.</p></div>'; return; }
+    window.galleryPhotoItems = [];
     const cards = await Promise.all(data.map(async photo => {
       try {
         const url = await signedImage(photo.storage_path);
-        return '<article style="background:white;border-radius:13px;overflow:hidden;margin:16px 0;box-shadow:0 2px 9px #00000012;"><img src="'+esc(url)+'" alt="'+esc(photo.title)+'" loading="lazy" style="width:100%;max-height:420px;object-fit:cover;display:block;"><div style="padding:16px;"><strong style="color:#19382e;font-size:18px;">'+esc(photo.title)+'</strong><p style="margin:7px 0;color:#555;">'+esc(photo.location||"Dartmoor")+' · '+esc(pretty(photo.category))+'</p><small style="color:#777;">Photo by '+esc(photo.photographer||"Dartmoor visitor")+'</small></div></article>';
+        const photoIndex = window.galleryPhotoItems.length;
+        window.galleryPhotoItems.push({url, title:photo.title, location:photo.location, category:photo.category, photographer:photo.photographer});
+        return '<article style="background:white;border-radius:13px;overflow:hidden;margin:16px 0;box-shadow:0 2px 9px #00000012;"><button type="button" onclick="galleryOpenPhoto('+photoIndex+')" aria-label="Open '+esc(photo.title)+' full screen" style="display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;"><img src="'+esc(url)+'" alt="'+esc(photo.title)+'" loading="lazy" style="width:100%;max-height:420px;object-fit:cover;display:block;"></button><div style="padding:16px;"><strong style="color:#19382e;font-size:18px;">'+esc(photo.title)+'</strong><p style="margin:7px 0;color:#555;">'+esc(photo.location||"Dartmoor")+' · '+esc(pretty(photo.category))+'</p><small style="color:#777;">Photo by '+esc(photo.photographer||"Dartmoor visitor")+'</small></div></article>';
       } catch(e) { return ""; }
     }));
     panel.innerHTML = cards.join("") || "<p>Approved photos are temporarily unavailable.</p>";
+  };
+  window.galleryOpenPhoto = function(index) {
+    const photo = window.galleryPhotoItems && window.galleryPhotoItems[index];
+    if (!photo) return;
+    document.getElementById("gallery-lightbox")?.remove();
+    const overlay = document.createElement("div");
+    overlay.id = "gallery-lightbox";
+    overlay.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;";
+    overlay.innerHTML = '<button type="button" aria-label="Close photo" onclick="document.getElementById(\'gallery-lightbox\').remove()" style="position:absolute;top:16px;right:16px;z-index:2;background:#f6f4ed;color:#19382e;border:0;border-radius:50%;width:44px;height:44px;font-size:25px;">×</button><div style="width:100%;max-width:1100px;text-align:center;"><img src="'+esc(photo.url)+'" alt="'+esc(photo.title)+'" style="max-width:100%;max-height:72vh;object-fit:contain;border-radius:8px;"><div style="color:#fff;padding:14px 8px;"><strong style="font-size:20px;">'+esc(photo.title)+'</strong><p style="margin:8px 0;color:#eee;">'+esc(photo.location||"Dartmoor")+' · '+esc(pretty(photo.category))+'</p><small style="color:#ddd;">Photo by '+esc(photo.photographer||"Dartmoor visitor")+'</small></div></div>';
+    overlay.addEventListener("click", event => { if (event.target === overlay) overlay.remove(); });
+    document.body.appendChild(overlay);
   };
   window.galleryShowUpload = function() {
     const panel = document.getElementById("gallery-panel");
