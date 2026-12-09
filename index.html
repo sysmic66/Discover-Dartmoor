@@ -2606,6 +2606,33 @@ licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
                 "Broad Down, Dartmoor"
             ]
         }
+
+        {
+            name: "Dartmeet River Valley Circular",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/East_Dart_River_at_Dartmeet_-_geograph.org.uk_-_1498702.jpg",
+            credit: "Photo: Steve Daniels · Wikimedia Commons · CC BY-SA 2.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:East_Dart_River_at_Dartmeet_-_geograph.org.uk_-_1498702.jpg",
+            distance: "3.5 miles · 5.5 km",
+            difficulty: "Moderate",
+            description: "A varied circular walk from Dartmeet, exploring the East Dart valley, historic river crossings, old farmsteads and open views towards Yar Tor.",
+            origin: "Dartmeet Car Park, Dartmoor",
+            destination: "Dartmeet Car Park, Dartmoor",
+            waypoints: ["East Dart River, Dartmeet", "Dolly's Cott, Dartmoor", "Brimpts Farm, Dartmoor", "St Raphael's Church, Dartmoor", "Yar Tor, Dartmoor"]
+        },
+        {
+            name: "Lydford Gorge Whitelady Waterfall Trail",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Whitelady_waterfall_at_Lydford_Gorge_-_geograph.org.uk_-_903598.jpg",
+            credit: "Photo: Rob Wilcox · Wikimedia Commons · CC BY-SA 2.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Whitelady_waterfall_at_Lydford_Gorge_-_geograph.org.uk_-_903598.jpg",
+            distance: "1.75 miles · 2.8 km circular",
+            difficulty: "Moderate",
+            description: "Descend through the wooded River Lyd gorge to the 30-metre Whitelady Waterfall, then climb back through ancient woodland and along the old railway path.",
+            origin: "Lydford Gorge Waterfall Entrance, Devon EX20 4BL",
+            destination: "Lydford Gorge Waterfall Entrance, Devon EX20 4BL",
+            waypoints: ["Forda Mill, Lydford Gorge", "Whitelady Waterfall, Lydford Gorge"]
+        }
     ];
 
     page.innerHTML = `
@@ -2665,6 +2692,21 @@ ${walk.name === "Postbridge Trail" ? `
     </button>
 ` : ""}
 
+
+${walk.name === "Dartmeet River Valley Circular" ? `
+    <button onclick="openNewRiverWalkDetails('dartmeet')"
+        style="display:inline-block;background:#987344;color:white;
+        padding:12px 18px;border:0;border-radius:7px;margin-top:10px;">
+        View Walk Guide →
+    </button>
+` : ""}
+${walk.name === "Lydford Gorge Whitelady Waterfall Trail" ? `
+    <button onclick="openNewRiverWalkDetails('lydford')"
+        style="display:inline-block;background:#987344;color:white;
+        padding:12px 18px;border:0;border-radius:7px;margin-top:10px;">
+        View Walk Guide →
+    </button>
+` : ""}
 ${walk.name === "East Dart Waterfall Walk" ? `
     <button onclick="openEastDartWaterfallDetails()"
         style="display:inline-block;
@@ -2689,6 +2731,106 @@ ${walk.name === "East Dart Waterfall Walk" ? `
 
     document.body.appendChild(page);
     }
+
+
+function openNewRiverWalkDetails(id) {
+    const walks = {
+        dartmeet: {
+            name: "Dartmeet River Valley Circular",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/East_Dart_River_at_Dartmeet_-_geograph.org.uk_-_1498702.jpg",
+            credit: "Steve Daniels",
+            source: "https://commons.wikimedia.org/wiki/File:East_Dart_River_at_Dartmeet_-_geograph.org.uk_-_1498702.jpg",
+            distance: "3.5 miles (5.5 km)", time: "Around 3 hours", difficulty: "Moderate",
+            terrain: "Well-defined tracks, rocky riverside sections, gentle climbs and open fields",
+            start: "Dartmeet Car Park", type: "Circular",
+            summary: "A varied circuit through the East Dart valley, taking in the meeting of the rivers, old river crossings, historic farmsteads and views towards Yar Tor.",
+            map: '<svg viewBox="0 0 700 300" role="img" aria-label="Illustrative Dartmeet river valley route map" style="width:100%;height:auto;background:#f3f0e5;border-radius:10px;"><path d="M25 115 C130 85 190 165 290 125 S470 70 675 135" fill="none" stroke="#75a9b5" stroke-width="20" stroke-linecap="round"/><path d="M25 115 C130 85 190 165 290 125 S470 70 675 135" fill="none" stroke="#d7eef0" stroke-width="3"/><path d="M90 235 Q145 185 205 205 T330 175 Q420 145 510 190 L590 235" fill="none" stroke="#987344" stroke-width="5" stroke-dasharray="10 8"/><g fill="#19382e" stroke="#fff" stroke-width="3"><circle cx="90" cy="235" r="12"/><circle cx="205" cy="205" r="12"/><circle cx="330" cy="175" r="12"/><circle cx="510" cy="190" r="12"/><circle cx="590" cy="235" r="12"/></g><g fill="#25372e" font-size="15" font-family="Arial"><text x="45" y="270">Dartmeet</text><text x="145" y="178">River paths</text><text x="285" y="145">Old crossings</text><text x="455" y="160">Yar Tor views</text><text x="555" y="270">Return</text><text x="270" y="45" font-weight="bold">EAST &amp; WEST DART VALLEY</text></g></svg>',
+            stops: [
+                ["Dartmeet and the river meeting point","Start where the East and West Dart meet. The historic crossing and surviving clapper-bridge remains help explain why this was an important route across the moor."],
+                ["East Dart riverside path","Follow the established riverside section and look out for woodland birds, dragonflies and signs of wildlife along the water."],
+                ["Old river crossings","The route passes traditional crossing points, including a small clapper bridge and stepping stones. Only use the stones when conditions are safe."],
+                ["Dolly's Cott and the old farm landscape","Continue through the fields and tracks around this old settlement, where the landscape tells a story of Dartmoor's farming communities."],
+                ["Brimpts and St Raphael's Church","The route passes historic farm buildings and the small church associated with the scattered moorland community."],
+                ["Yar Tor views and return","Enjoy the open views towards Yar Tor before following the mapped public footpaths back to Dartmeet."]
+            ],
+            instructions: [
+                ["Start at Dartmeet","Use the public car park and identify the signed footpath leaving the area. Check the route on a current OS map before setting off."],
+                ["Follow the valley","Keep to the established riverside path and follow the marked route towards the old crossing points. Some sections are rocky and uneven."],
+                ["Continue through the farm landscape","Use the public footpaths and gates through the fields and around the historic farm buildings. Leave gates as you find them."],
+                ["Make the return loop","Follow the mapped route via the Yar Tor side of the valley and back towards Dartmeet. Do not rely on this illustrative diagram for navigation."]
+            ],
+            safety: [
+                ["Stepping stones","The Dartmeet stepping stones can become impassable when the river is high. Never attempt a crossing in fast, deep or rising water. Use an official alternative route or turn back."],
+                ["River edges","Keep away from slippery banks and do not attempt to jump between rocks or cross unmarked fords."],
+                ["Ground and weather","Expect uneven rocky paths, mud and exposed sections. Wear footwear with good grip and carry waterproofs and a detailed map."]
+            ],
+            maps: "https://www.google.com/maps/search/?api=1&query=Dartmeet+Car+Park+Dartmoor"
+        },
+        lydford: {
+            name: "Lydford Gorge Whitelady Waterfall Trail",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Whitelady_waterfall_at_Lydford_Gorge_-_geograph.org.uk_-_903598.jpg",
+            credit: "Rob Wilcox",
+            source: "https://commons.wikimedia.org/wiki/File:Whitelady_waterfall_at_Lydford_Gorge_-_geograph.org.uk_-_903598.jpg",
+            distance: "1.75 miles (2.8 km)", time: "Around 1 hour", difficulty: "Moderate",
+            terrain: "Steep slopes, rocky paths, uneven woodland tracks and potentially slippery surfaces",
+            start: "Lydford Gorge Waterfall Entrance, EX20 4BL", type: "Circular",
+            summary: "A dramatic woodland circuit into the River Lyd gorge, visiting the 30-metre Whitelady Waterfall before returning by the old railway path.",
+            map: '<svg viewBox="0 0 700 300" role="img" aria-label="Illustrative Lydford Gorge waterfall route map" style="width:100%;height:auto;background:#f3f0e5;border-radius:10px;"><path d="M350 20 C300 80 410 105 350 155 S300 225 350 280" fill="none" stroke="#75a9b5" stroke-width="22" stroke-linecap="round"/><path d="M350 20 C300 80 410 105 350 155 S300 225 350 280" fill="none" stroke="#d7eef0" stroke-width="3"/><path d="M105 235 Q160 185 235 210 Q285 220 350 155 Q430 95 520 125 Q585 150 600 220" fill="none" stroke="#987344" stroke-width="5" stroke-dasharray="10 8"/><g fill="#19382e" stroke="#fff" stroke-width="3"><circle cx="105" cy="235" r="12"/><circle cx="235" cy="210" r="12"/><circle cx="350" cy="155" r="12"/><circle cx="520" cy="125" r="12"/><circle cx="600" cy="220" r="12"/></g><g fill="#25372e" font-size="15" font-family="Arial"><text x="55" y="270">Waterfall entrance</text><text x="175" y="180">Woodland path</text><text x="365" y="175">Whitelady Falls</text><text x="465" y="95">Railway path</text><text x="555" y="255">Return</text><text x="230" y="35" font-weight="bold">RIVER LYD GORGE</text></g></svg>',
+            stops: [
+                ["Waterfall entrance","Begin at the National Trust's Waterfall entrance and follow the signed trail into the gorge."],
+                ["Old railway bridge and Forda Mill remains","Pass beneath the old railway structure. Look across the stream for the remains of Forda Mill, a reminder of the area's industrial past."],
+                ["Woodland and limestone","Continue through the wooded gorge. Exposed rock in the path reveals ancient limestone and fossil-bearing geology."],
+                ["Whitelady Waterfall","Reach the foot of the 30-metre waterfall. Enjoy the view from a safe position and keep off slippery rocks at the water's edge."],
+                ["Woodland climb and railway path","Retrace the riverside section to the junction, then follow the signed uphill woodland path to the old railway route."],
+                ["Return to the entrance","Follow the railway path and signed route back to the Waterfall entrance."]
+            ],
+            instructions: [
+                ["Leave the visitor area","From the Waterfall entrance, follow the signed path through the picnic area and down into the gorge."],
+                ["Descend through the woodland","Follow the maintained path beneath the old railway bridge and continue towards the river. Stay on the marked trail."],
+                ["Visit the waterfall","Follow the path beside the River Lyd to the waterfall viewpoint. Take care on exposed rocks and do not enter the water."],
+                ["Climb back through the trees","Return to the path junction and take the signed uphill route through the woodland to the railway path."],
+                ["Complete the circuit","Follow the railway path and signs back to the Waterfall entrance. Check local notices for any temporary diversions or closures."]
+            ],
+            safety: [
+                ["Steep and slippery ground","The route has steep gradients and uneven surfaces that can be slippery even when dry. Sturdy footwear with good grip is essential."],
+                ["Fast-flowing water","Keep to the path and well back from the river edge. Do not climb onto wet rocks or enter the gorge water."],
+                ["Seasonal access","The Waterfall trail is the route described here. Other Lydford Gorge trails can close seasonally or for maintenance; obey all barriers and current National Trust notices."]
+            ],
+            maps: "https://www.google.com/maps/search/?api=1&query=Lydford+Gorge+Waterfall+Entrance+EX20+4BL"
+        }
+    };
+    const walk = walks[id];
+    if (!walk) return;
+    document.getElementById("attraction")?.remove();
+    const page = document.createElement("section");
+    page.id = "attraction";
+    page.style.cssText = "position:fixed;inset:0;z-index:9999;background:#f6f4ed;overflow-y:auto;padding:25px;box-sizing:border-box;";
+    const renderItems = function(items) {
+        return items.map(function(item,index) {
+            return '<h4 style="color:#19382e;margin-bottom:6px;">' + (index+1) + '. ' + item[0] + '</h4><p style="margin-top:0;color:#444;line-height:1.6;">' + item[1] + '</p>';
+        }).join("");
+    };
+    page.innerHTML =
+        '<button onclick="openPostbridgeWalks()" style="padding:12px 20px;background:#19382e;color:white;border:0;border-radius:7px;">← Back to Rivers, Waterfalls &amp; Valleys</button>' +
+        '<div style="max-width:850px;margin:25px auto;background:white;border-radius:14px;overflow:hidden;">' +
+        '<img src="' + walk.image + '" alt="' + walk.name + '" style="width:100%;height:290px;object-fit:cover;">' +
+        '<div style="padding:20px 25px 30px;">' +
+        '<p style="color:#987344;font-size:12px;font-weight:bold;letter-spacing:1px;">DARTMOOR WALKING ROUTE</p>' +
+        '<h2 style="color:#19382e;">' + walk.name + '</h2><p style="color:#555;line-height:1.7;">' + walk.summary + '</p>' +
+        '<p style="font-size:11px;color:#777;">Photo: ' + walk.credit + ' · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0 licence</a> · <a href="' + walk.source + '" target="_blank" rel="noopener">Image source</a></p>' +
+        '<h3 style="color:#315a48;margin-top:25px;">Route Information</h3><div style="background:#e5eadf;padding:15px;border-radius:10px;">' +
+        '<p><strong>Distance:</strong> ' + walk.distance + '</p><p><strong>Estimated time:</strong> ' + walk.time + '</p><p><strong>Difficulty:</strong> ' + walk.difficulty + '</p><p><strong>Terrain:</strong> ' + walk.terrain + '</p><p><strong>Starting point:</strong> ' + walk.start + '</p><p><strong>Route type:</strong> ' + walk.type + '</p></div>' +
+        '<h3 style="color:#19382e;margin-top:25px;">Route Map</h3>' + walk.map +
+        '<p style="font-size:12px;color:#777;">Illustrative diagram only, not to scale and not suitable for navigation. Use a current walking map and follow on-site waymarkers.</p>' +
+        '<h3 style="color:#19382e;margin-top:25px;">Guided Stops</h3><div style="background:#e5eadf;padding:16px;border-radius:10px;margin-bottom:12px;">' + renderItems(walk.stops) + '</div>' +
+        '<h3 style="color:#19382e;margin-top:25px;">Walking Instructions</h3><div style="background:#f4f1e8;padding:16px;border-radius:10px;margin-bottom:12px;">' + renderItems(walk.instructions) + '</div>' +
+        '<h3 style="color:#19382e;margin-top:25px;">Walking Safety</h3><div style="background:#fce9df;padding:16px;border-radius:10px;margin-bottom:16px;">' + renderItems(walk.safety) + '</div>' +
+        '<a href="' + walk.maps + '" target="_blank" rel="noopener" style="display:inline-block;background:#19382e;color:white;padding:13px 20px;border-radius:7px;text-decoration:none;font-weight:bold;">Open starting point in Google Maps →</a>' +
+        '<p style="font-size:12px;color:#777;margin-top:14px;">Route information is provided as an independent guide. Check current access, parking and weather before setting out.</p>' +
+        '</div></div>';
+    document.body.appendChild(page);
+}
+
 
 function openPostbridgeAudioWalkDetails() {
     document.getElementById("attraction")?.remove();
