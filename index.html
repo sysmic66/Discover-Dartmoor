@@ -535,6 +535,15 @@ footer strong {
 
 </main>
 
+
+<section style="max-width:1100px;margin:28px auto;padding:0 6%;">
+  <button onclick="openCommunityGallery()" style="width:100%;display:flex;align-items:center;gap:18px;text-align:left;background:#19382e;color:#f6f4ed;border:0;border-radius:16px;padding:22px;cursor:pointer;">
+    <span style="font-size:38px;">📷</span>
+    <span style="flex:1;"><strong style="display:block;font-size:20px;color:#c9a66b;">Dartmoor Community Gallery</strong><span style="display:block;margin-top:6px;line-height:1.5;">Share your photos of Dartmoor and explore pictures submitted by the community.</span></span>
+    <span style="font-size:22px;">→</span>
+  </button>
+</section>
+
 <footer>
     <strong>🌿 Discover Dartmoor</strong>
     <p>Explore · Discover · Experience</p>
@@ -22090,6 +22099,137 @@ openCategory = function(category) {
     };
 
     document.querySelectorAll("#attraction").forEach(trackPage);
+})();
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const SUPABASE_URL = "https://ndnqvsymagjqhefjlxdb.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_R2E7fOvwQSwq63ttJHbZig_ynvNZ3F4";
+  const ADMIN_UID = "fd033b7e-7ee0-453a-9d46-d61afcb72204";
+  const BUCKET = "dartmoor-gallery";
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const categories = ["wildlife","landscapes","walks","heritage","sunsets"];
+  const pretty = value => value.charAt(0).toUpperCase() + value.slice(1);
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const pageStyle = "position:fixed;inset:0;z-index:100;background:#f6f4ed;overflow-y:auto;padding:22px;box-sizing:border-box;";
+  function shell(title, intro) {
+    document.getElementById("attraction")?.remove();
+    const page = document.createElement("section");
+    page.id = "attraction";
+    page.style.cssText = pageStyle;
+    page.innerHTML = '<div style="max-width:900px;margin:0 auto 45px;">' +
+      '<button onclick="document.getElementById(\'attraction\').remove()" style="padding:11px 17px;background:#19382e;color:white;border:0;border-radius:8px;">← Back</button>' +
+      '<h1 style="color:#19382e;margin:24px 0 8px;">' + title + '</h1>' +
+      '<p style="color:#59645d;line-height:1.6;">' + intro + '</p><div id="gallery-content"></div></div>';
+    document.body.appendChild(page);
+    return page.querySelector("#gallery-content");
+  }
+  async function signedImage(path) {
+    const result = await client.storage.from(BUCKET).createSignedUrl(path, 3600);
+    if (result.error) throw result.error;
+    return result.data.signedUrl;
+  }
+  window.openCommunityGallery = async function() {
+    const content = shell("Dartmoor Community Gallery", "Photos shared by visitors. New submissions are checked by the Discover Dartmoor team before they appear here.");
+    content.innerHTML = '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;"><button onclick="galleryShowPublic()" style="background:#19382e;color:white;border:0;border-radius:8px;padding:12px 16px;">View gallery</button><button onclick="galleryShowUpload()" style="background:#c9a66b;color:#19382e;border:0;border-radius:8px;padding:12px 16px;">Share a photo</button><button onclick="galleryShowAdmin()" style="background:#e5e1d6;color:#19382e;border:0;border-radius:8px;padding:12px 16px;">Admin</button></div><div id="gallery-panel"><p>Choose View gallery or Share a photo.</p></div>';
+    await window.galleryShowPublic();
+  };
+  window.galleryShowPublic = async function() {
+    const panel = document.getElementById("gallery-panel");
+    if (!panel) return;
+    panel.innerHTML = "<p>Loading approved photos…</p>";
+    const {data, error} = await client.from("gallery_photos").select("id,title,location,photographer,category,storage_path,created_at").eq("status","approved").order("created_at",{ascending:false}).limit(100);
+    if (error) { panel.innerHTML = '<p style="color:#a33;">Could not load the gallery: '+esc(error.message)+'</p>'; return; }
+    if (!data.length) { panel.innerHTML = '<div style="background:white;padding:20px;border-radius:12px;"><strong>No approved photos yet.</strong><p>Be the first to share a Dartmoor photo.</p></div>'; return; }
+    const cards = await Promise.all(data.map(async photo => {
+      try {
+        const url = await signedImage(photo.storage_path);
+        return '<article style="background:white;border-radius:13px;overflow:hidden;margin:16px 0;box-shadow:0 2px 9px #00000012;"><img src="'+esc(url)+'" alt="'+esc(photo.title)+'" loading="lazy" style="width:100%;max-height:420px;object-fit:cover;display:block;"><div style="padding:16px;"><strong style="color:#19382e;font-size:18px;">'+esc(photo.title)+'</strong><p style="margin:7px 0;color:#555;">'+esc(photo.location||"Dartmoor")+' · '+esc(pretty(photo.category))+'</p><small style="color:#777;">Photo by '+esc(photo.photographer||"Dartmoor visitor")+'</small></div></article>';
+      } catch(e) { return ""; }
+    }));
+    panel.innerHTML = cards.join("") || "<p>Approved photos are temporarily unavailable.</p>";
+  };
+  window.galleryShowUpload = function() {
+    const panel = document.getElementById("gallery-panel");
+    if (!panel) return;
+    panel.innerHTML = '<form id="gallery-upload-form" style="background:white;padding:18px;border-radius:13px;display:grid;gap:12px;">' +
+      '<h2 style="margin:0;color:#19382e;">Share your Dartmoor photo</h2>' +
+      '<p style="margin:0;color:#666;">Your photo will remain private until it has been approved.</p>' +
+      '<label>Photo title<input name="title" required maxlength="100" style="display:block;width:100%;padding:12px;margin-top:5px;"></label>' +
+      '<label>Location on Dartmoor<input name="location" maxlength="120" placeholder="e.g. Haytor" style="display:block;width:100%;padding:12px;margin-top:5px;"></label>' +
+      '<label>Your name or display name<input name="photographer" maxlength="60" placeholder="Name to show with your photo" style="display:block;width:100%;padding:12px;margin-top:5px;"></label>' +
+      '<label>Category<select name="category" required style="display:block;width:100%;padding:12px;margin-top:5px;">'+categories.map(c=>'<option value="'+c+'">'+pretty(c)+'</option>').join("")+'</select></label>' +
+      '<label>Select a photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required style="display:block;width:100%;padding:12px;margin-top:5px;"></label>' +
+      '<small style="color:#666;">JPEG, PNG or WebP · maximum 10 MB. Please only upload photos you own or have permission to share.</small>' +
+      '<button type="submit" style="background:#19382e;color:white;padding:14px;border:0;border-radius:8px;font-weight:bold;">Submit photo for approval</button><p id="gallery-upload-status" role="status"></p></form>';
+    document.getElementById("gallery-upload-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget, status = document.getElementById("gallery-upload-status");
+      const file = form.photo.files[0];
+      if (!file) return;
+      if (!["image/jpeg","image/png","image/webp"].includes(file.type)) { status.textContent = "Please choose a JPEG, PNG or WebP image."; return; }
+      if (file.size > 10 * 1024 * 1024) { status.textContent = "That photo is larger than 10 MB. Please choose a smaller image."; return; }
+      const submit = form.querySelector('button[type="submit"]'); submit.disabled = true; status.textContent = "Uploading your photo…";
+      try {
+        const ext = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
+        const path = "submissions/" + crypto.randomUUID() + "." + ext;
+        const upload = await client.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
+        if (upload.error) throw upload.error;
+        const insert = await client.from("gallery_photos").insert({title:form.title.value.trim(),location:form.location.value.trim(),photographer:form.photographer.value.trim(),category:form.category.value,storage_path:path,status:"pending"});
+        if (insert.error) {
+          await client.storage.from(BUCKET).remove([path]);
+          throw insert.error;
+        }
+        form.reset(); status.textContent = "Thank you! Your photo has been submitted and is waiting for approval.";
+      } catch(error) { status.textContent = "Upload failed: " + error.message; }
+      finally { submit.disabled = false; }
+    });
+  };
+  window.galleryShowAdmin = async function() {
+    const panel = document.getElementById("gallery-panel");
+    if (!panel) return;
+    const {data:{session}} = await client.auth.getSession();
+    if (!session || session.user.id !== ADMIN_UID) {
+      panel.innerHTML = '<form id="gallery-admin-login" style="background:white;padding:18px;border-radius:12px;display:grid;gap:12px;max-width:460px;"><h2 style="margin:0;color:#19382e;">Gallery administrator</h2><label>Email<input name="email" type="email" autocomplete="username" required style="display:block;width:100%;padding:12px;margin-top:5px;"></label><label>Password<input name="password" type="password" autocomplete="current-password" required style="display:block;width:100%;padding:12px;margin-top:5px;"></label><button style="background:#19382e;color:white;padding:13px;border:0;border-radius:8px;">Sign in</button><p id="gallery-admin-status" role="status"></p></form>';
+      document.getElementById("gallery-admin-login").addEventListener("submit", async e => {
+        e.preventDefault(); const f=e.currentTarget, out=document.getElementById("gallery-admin-status");
+        const {data,error}=await client.auth.signInWithPassword({email:f.email.value,password:f.password.value});
+        if(error) { out.textContent=error.message; return; }
+        if(data.user.id!==ADMIN_UID) { await client.auth.signOut(); out.textContent="This account is not authorised to manage the gallery."; return; }
+        await window.galleryShowAdmin();
+      });
+      return;
+    }
+    panel.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h2 style="color:#19382e;">Photo approval queue</h2><button id="gallery-admin-logout" style="padding:10px;background:#e5e1d6;border:0;border-radius:8px;">Sign out</button></div><p>Loading submissions…</p>';
+    document.getElementById("gallery-admin-logout").onclick = async () => { await client.auth.signOut(); window.galleryShowAdmin(); };
+    const {data,error}=await client.from("gallery_photos").select("*").in("status",["pending","approved","rejected"]).order("created_at",{ascending:false}).limit(200);
+    if(error) { panel.insertAdjacentHTML("beforeend",'<p style="color:#a33;">'+esc(error.message)+'</p>'); return; }
+    if(!data.length) { panel.insertAdjacentHTML("beforeend","<p>No submissions yet.</p>"); return; }
+    const html = await Promise.all(data.map(async photo => {
+      let img=""; try { img=await signedImage(photo.storage_path); } catch(e) {}
+      return '<article style="background:white;padding:14px;border-radius:12px;margin:14px 0;">'+(img?'<img src="'+esc(img)+'" alt="" style="width:100%;max-height:300px;object-fit:cover;border-radius:8px;">':"")+'<h3 style="color:#19382e;">'+esc(photo.title)+'</h3><p>'+esc(photo.location||"")+' · '+esc(photo.photographer||"")+' · '+esc(photo.category)+' · <strong>'+esc(photo.status)+'</strong></p><div style="display:flex;gap:8px;flex-wrap:wrap;">'+(photo.status!=="approved"?'<button onclick="gallerySetStatus(\''+photo.id+'\',\'approved\')" style="background:#19382e;color:white;border:0;padding:10px;border-radius:7px;">Approve</button>':"")+(photo.status!=="rejected"?'<button onclick="gallerySetStatus(\''+photo.id+'\',\'rejected\')" style="background:#e5e1d6;color:#19382e;border:0;padding:10px;border-radius:7px;">Reject</button>':"")+'<button onclick="galleryDeletePhoto(\''+photo.id+'\',\''+esc(photo.storage_path)+'\')" style="background:#f4dddd;color:#842222;border:0;padding:10px;border-radius:7px;">Delete</button></div></article>';
+    }));
+    panel.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h2 style="color:#19382e;">Photo approval queue</h2><button id="gallery-admin-logout" style="padding:10px;background:#e5e1d6;border:0;border-radius:8px;">Sign out</button></div>'+html.join("");
+    document.getElementById("gallery-admin-logout").onclick = async () => { await client.auth.signOut(); window.galleryShowAdmin(); };
+  };
+  window.gallerySetStatus = async function(id,status) {
+    const update = {status};
+    if(status==="approved") update.approved_at = new Date().toISOString();
+    else update.approved_at = null;
+    const {error}=await client.from("gallery_photos").update(update).eq("id",id);
+    if(error) alert("Could not update photo: "+error.message); else window.galleryShowAdmin();
+  };
+  window.galleryDeletePhoto = async function(id,path) {
+    if(!confirm("Permanently delete this photo and its submission?")) return;
+    const file = await client.storage.from(BUCKET).remove([path]);
+    if(file.error) { alert("Could not delete photo file: "+file.error.message); return; }
+    const row = await client.from("gallery_photos").delete().eq("id",id);
+    if(row.error) { alert("Photo file deleted, but the database record could not be removed: "+row.error.message); return; }
+    window.galleryShowAdmin();
+  };
 })();
 </script>
 
