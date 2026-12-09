@@ -16358,6 +16358,19 @@ if (category === "Wildlife") {
     };
 
     window.updateNearbyCategory = function() {
+        const placeQuery = (document.getElementById('nearbyPlaceSearch')?.value || "").trim().toLowerCase();
+        if (placeQuery) {
+            const anchor = dartmoorNearbyPlaces.find(place =>
+                place.name.toLowerCase().includes(placeQuery)
+            );
+            if (anchor) {
+                showNearbyDartmoorPlaces(anchor.lat,anchor.lng,anchor.name);
+                return;
+            }
+            const status = document.getElementById('nearbyStatus');
+            if (status) status.textContent = "No matching Dartmoor place found. Try a place such as Haytor, Castle Drogo or Fingle Bridge.";
+            return;
+        }
         if (lastNearbyLocation) showNearbyDartmoorPlaces(lastNearbyLocation.lat,lastNearbyLocation.lng);
     };
 
@@ -16407,7 +16420,7 @@ if (category === "Wildlife") {
         if (nearbyMap) nearbyMap.invalidateSize();
     };
 
-    function showNearbyDartmoorPlaces(userLat,userLng) {
+    function showNearbyDartmoorPlaces(userLat,userLng,referenceName) {
         lastNearbyLocation = {lat:userLat,lng:userLng};
         const distanceMiles = (lat1,lon1,lat2,lon2) => {
             const rad = value => value * Math.PI / 180;
@@ -16418,23 +16431,22 @@ if (category === "Wildlife") {
         };
         const selectedCategory = document.getElementById('nearbyCategoryFilter')?.value || "all";
         const placeQuery = (document.getElementById('nearbyPlaceSearch')?.value || "").trim().toLowerCase();
-        const matchingPlaces = dartmoorNearbyPlaces.filter(place => {
-            const matchesCategory = selectedCategory === "all" || getNearbyCategory(place) === selectedCategory;
-            const searchableText = (place.name+" "+place.type+" "+place.description).toLowerCase();
-            const matchesName = !placeQuery || searchableText.includes(placeQuery);
-            return matchesCategory && matchesName;
-        });
+        // A named-place search uses that place as the centre and shows its surroundings.
+        // A normal "near me" search continues to use the visitor's current coordinates.
+        const matchingPlaces = dartmoorNearbyPlaces.filter(place =>
+            selectedCategory === "all" || getNearbyCategory(place) === selectedCategory
+        );
         const nearest = matchingPlaces.map(place => ({
             ...place,distance:distanceMiles(userLat,userLng,place.lat,place.lng)
         })).sort((a,b)=>a.distance-b.distance).slice(0,8);
         const list = document.getElementById('nearbyPlacesList');
         const status = document.getElementById('nearbyStatus');
         if (!list || !status) return;
-        const categoryLabel = selectedCategory === "all" ? "listed places" : document.getElementById('nearbyCategoryFilter').selectedOptions[0].text.toLowerCase();
-        const searchLabel = placeQuery ? ' matching "'+placeQuery+'"' : "";
+        const categoryLabel = selectedCategory === "all" ? "places" : document.getElementById('nearbyCategoryFilter').selectedOptions[0].text.toLowerCase();
+        const searchLabel = referenceName ? " around "+referenceName : " near your location";
         status.textContent = nearest.length
             ? "Showing "+nearest.length+" closest "+categoryLabel+searchLabel+" on the map, ordered by straight-line distance. Travel distances may differ."
-            : "No listed places match this name and category. Try a shorter search or choose All categories.";
+            : "No listed places found"+searchLabel+". Try another category.";
 
         // Plot the same eight nearby results on the main map using its five marker styles.
         const nearbyMap = window.dartmoorMapInstance;
