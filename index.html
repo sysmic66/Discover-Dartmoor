@@ -8424,17 +8424,6 @@ ${category === "Birds" ? `
         </div>
     </div>
 
-    <div onclick="openRiverWildlifeDetails('water-vole')"
-    style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
-    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Water%20vole%20-%20Arvicola%20amphibius.jpg"
-        style="width:100%;height:190px;object-fit:cover;">
-    <div style="padding:15px;">
-        <h3 style="color:#19382e;">Water Vole</h3>
-        <p style="color:#666;">A secretive waterside mammal that feeds on grasses and plants along riverbanks and wetland edges.</p>
-        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
-    </div>
-</div>
-
     <div onclick="openRiverWildlifeDetails('grey-wagtail')"
         style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
         <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grey%20wagtail%20%28Motacilla%20cinerea%29.jpg"
@@ -8464,6 +8453,42 @@ ${category === "Birds" ? `
         <div style="padding:15px;">
             <h3 style="color:#19382e;">Grey Heron</h3>
             <p style="color:#666;">A tall, patient fishing bird often seen standing motionless beside rivers and pools.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openRiverWildlifeDetails('fairy-shrimp')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://jeremybiggs.wordpress.com/wp-content/uploads/2010/05/chirocephalus-diaphanus-jean-francois-cart-2007-1.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Fairy Shrimp</h3>
+            <p style="color:#666;">A rare, delicate freshwater crustacean found in temporary pools on Dartmoor's commons.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openRiverWildlifeDetails('cave-shrimp')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://www.devonwildlifetrust.org/sites/default/files/styles/scaled_default/public/2018-02/N.%20aquilex%20River%20Till.jpg?itok=2TLqCBom" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">British Cave Shrimp</h3>
+            <p style="color:#666;">A tiny, eyeless freshwater shrimp living in Dartmoor's hidden underground waters.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openRiverWildlifeDetails('golden-ringed-dragonfly')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://sarkanagramata.lu.lv/media/uploads/Frank-Vassen-scaled.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Golden-ringed Dragonfly</h3>
+            <p style="color:#666;">A striking black-and-yellow dragonfly whose larvae develop in Dartmoor's streams.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openRiverWildlifeDetails('beautiful-demoiselle')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://static.rwd.manifo.com/91f8432df36f30dfbb3a44c06902994c/calopteryx/virgo/dsc-4493k.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Beautiful Demoiselle</h3>
+            <p style="color:#666;">A metallic blue or green damselfly often seen fluttering beside fast-flowing Dartmoor streams.</p>
             <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
         </div>
     </div>
@@ -10779,6 +10804,74 @@ function openInsectDetails(id) {
                 "They nest in groups called heronries, often in tall trees."
             ],
             advice: "Use binoculars to watch from a distance. Herons can be easily disturbed while feeding, so avoid approaching too closely."
+        },
+
+        "fairy-shrimp": {
+            name: "Fairy Shrimp",
+            image: "https://jeremybiggs.wordpress.com/wp-content/uploads/2010/05/chirocephalus-diaphanus-jean-francois-cart-2007-1.jpg",
+            description: "Fairy Shrimp are rare freshwater crustaceans recorded on the commons of south-west Dartmoor. They live in small temporary pools that fill with rain and may dry out during summer.",
+            identify: "A delicate, translucent animal up to about 3 cm long, with a long segmented body, a forked tail and many pairs of swimming legs. It swims upside down through the water.",
+            habitat: "Shallow temporary pools and rain-filled hollows on open heath, moorland and grassland. These pools can be easily overlooked.",
+            where: "Dartmoor National Park records colonies in temporary pools on the commons. Exact pool locations are not given here because the species is scarce and protected.",
+            season: "Most likely to be active when temporary pools contain water, particularly after autumn and winter rain. The pools may dry out later in the year.",
+            facts: [
+                "Fairy Shrimp swim upside down.",
+                "They feed mainly on algae and other tiny organic material.",
+                "Their eggs can remain dormant in dry mud until the pool fills again.",
+                "They are a scarce and protected species in Britain."
+            ],
+            advice: "Do not collect, handle or disturb Fairy Shrimp or their pools. Observe from the edge and avoid trampling the shallow pool margins."
+        },
+
+        "cave-shrimp": {
+            name: "British Cave Shrimp",
+            image: "https://www.devonwildlifetrust.org/sites/default/files/styles/scaled_default/public/2018-02/N.%20aquilex%20River%20Till.jpg?itok=2TLqCBom",
+            description: "The British Cave Shrimp, Niphargellus glenniei, is a tiny, eyeless freshwater crustacean found only in subterranean habitats in Devon and Cornwall. Dartmoor's underground waters form part of its remarkable habitat.",
+            identify: "A very small, pale, almost transparent shrimp with no eyes and long antennae and legs that help it sense its surroundings in darkness. The photograph is of a related cave-shrimp type, not a confirmed image of this exact species.",
+            habitat: "Underground groundwater, including caves, mines, springs, wells and boreholes. It is adapted to life in complete darkness.",
+            where: "Dartmoor National Park identifies cave shrimp in underground streams. These habitats are fragile and many are not suitable or open for public access.",
+            season: "Lives underground throughout the year and is not normally visible to visitors.",
+            facts: [
+                "The British Cave Shrimp is endemic to Britain.",
+                "It is known from Devon and Cornwall.",
+                "It has no eyes because it lives in permanent darkness.",
+                "It is only a few millimetres long."
+            ],
+            advice: "Do not enter caves, mines, wells or other underground water systems to look for this species. Protect groundwater from pollution and leave all subterranean habitats undisturbed."
+        },
+
+        "golden-ringed-dragonfly": {
+            name: "Golden-ringed Dragonfly",
+            image: "https://sarkanagramata.lu.lv/media/uploads/Frank-Vassen-scaled.jpg",
+            description: "The Golden-ringed Dragonfly is a large, powerful hunter found around Dartmoor's acidic streams and upland rivers. Its larvae develop in the water before emerging as adults.",
+            identify: "A long, slender dragonfly with striking black and bright yellow rings along its abdomen. It has green eyes and clear, finely veined wings.",
+            habitat: "Acidic streams, small rivers and wet heathland and moorland areas, especially where clean running water is available.",
+            where: "Look along suitable moorland streams and river edges on Dartmoor. It is recorded from the moor, including Prewley Moor.",
+            season: "Adults are generally seen in summer, especially from June to August.",
+            facts: [
+                "It is one of Britain's longest dragonflies.",
+                "Its aquatic larvae can spend several years developing underwater.",
+                "Adults are fast-flying predators that catch other insects.",
+                "Females can hover over shallow water while laying eggs."
+            ],
+            advice: "Watch from the bank and avoid disturbing stream beds or shallow areas where larvae develop."
+        },
+
+        "beautiful-demoiselle": {
+            name: "Beautiful Demoiselle",
+            image: "https://static.rwd.manifo.com/91f8432df36f30dfbb3a44c06902994c/calopteryx/virgo/dsc-4493k.jpg",
+            description: "The Beautiful Demoiselle is a large, colourful damselfly seen beside fast-flowing streams in western Britain, including Dartmoor. It flutters gracefully above the water and rests on bankside plants.",
+            identify: "Males have a metallic blue body and dark blue wings. Females are metallic green with brownish, translucent wings.",
+            habitat: "Fast-flowing streams and rivers, often with clean water and gravelly or sandy beds, plus plants along the banks.",
+            where: "Look along suitable fast-flowing Dartmoor streams, watching vegetation close to the water's edge.",
+            season: "Adults are usually on the wing from May to August.",
+            facts: [
+                "Despite its appearance, it is a damselfly rather than a dragonfly.",
+                "Its wings beat with a distinctive fluttering flight.",
+                "Males often perch on waterside plants to display.",
+                "Its young develop underwater before emerging as adults."
+            ],
+            advice: "Watch quietly from the bank and avoid trampling waterside plants or disturbing stream habitats."
         },
 
         goosander: {
