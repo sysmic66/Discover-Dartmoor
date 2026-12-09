@@ -16358,28 +16358,47 @@ if (category === "Wildlife") {
     };
 
     window.clearNearbyDartmoorSearch = function() {
+        // Leave nearby mode first so the normal category filters become available again.
         lastNearbyLocation = null;
+
         const nearbyMap = window.dartmoorMapInstance;
         const nearbyLayer = window.dartmoorNearbyLayerGroup;
-        if (nearbyMap && nearbyLayer) {
+
+        // Remove only the temporary nearby results and the user's location pin.
+        if (nearbyLayer) {
             nearbyLayer.clearLayers();
-            if (nearbyMap.hasLayer(nearbyLayer)) nearbyMap.removeLayer(nearbyLayer);
+            if (nearbyMap && nearbyMap.hasLayer(nearbyLayer)) {
+                nearbyMap.removeLayer(nearbyLayer);
+            }
         }
-        // Restore the standard map pins and reset the map to the full Dartmoor view.
-        (window.dartmoorBaseMapMarkers || []).forEach(function(layer) {
+
+        // Restore the normal browse markers without changing the visitor's map view or zoom.
+        const baseMarkers = window.dartmoorBaseMapMarkers || [];
+        baseMarkers.forEach(function(layer) {
             if (nearbyMap && !nearbyMap.hasLayer(layer)) layer.addTo(nearbyMap);
         });
+
+        // Reset the nearby category selector and remove the nearby results list.
         const categorySelect = document.getElementById("nearbyCategoryFilter");
         if (categorySelect) categorySelect.value = "all";
+
         const list = document.getElementById("nearbyPlacesList");
         const status = document.getElementById("nearbyStatus");
         if (list) list.innerHTML = "";
-        if (status) status.textContent = "Nearby search cleared. All map places are visible again.";
-        if (window.filterDartmoorMapMarkers) window.filterDartmoorMapMarkers("all");
-        if (nearbyMap) {
-            nearbyMap.setView([50.57,-3.9],10);
-            nearbyMap.invalidateSize();
+        if (status) status.textContent = "Nearby search cleared. Choose any map category above.";
+
+        // Re-enable the five normal map filters and show every standard marker.
+        document.querySelectorAll(".dartmoor-map-filter").forEach(function(button) {
+            const active = button.dataset.filter === "all";
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        const filterStatus = document.getElementById("dartmoorMapFilterStatus");
+        if (filterStatus) {
+            filterStatus.textContent = "Showing " + baseMarkers.length + " mapped places. Choose a category to filter the map.";
         }
+
+        if (nearbyMap) nearbyMap.invalidateSize();
     };
 
     function showNearbyDartmoorPlaces(userLat,userLng) {
