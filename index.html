@@ -7611,6 +7611,77 @@ ${category === "Birds" ? `
             <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
         </div>
     </div>
+    <div onclick="openBirdDetails('stonechat')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/European%20Stonechat.jpg" alt="Stonechat" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Stonechat</h3>
+        <p style="color:#666;">A familiar Dartmoor moorland bird, often perched on the top of a gorse bush.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openBirdDetails('meadow-pipit')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Meadow%20pipit%20%28Anthus%20pratensis%29.jpg" alt="Meadow Pipit" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Meadow Pipit</h3>
+        <p style="color:#666;">One of the most familiar birds of Dartmoor's open grassland and moorland.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openBirdDetails('wheatear')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Northern%20wheatear%20%28Oenanthe%20oenanthe%29%202025.jpg" alt="Wheatear" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Wheatear</h3>
+        <p style="color:#666;">A striking summer visitor that often appears on Dartmoor's rocky slopes and stone walls.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openBirdDetails('whinchat')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Whinchat%20by%20Irvin%20Calicut%20IRV08445.jpg" alt="Whinchat" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Whinchat</h3>
+        <p style="color:#666;">A summer visitor to Dartmoor, often seen singing from a bracken stem or low bush.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openBirdDetails('raven')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Heinola%20-%20Common%20Raven.jpg" alt="Raven" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Raven</h3>
+        <p style="color:#666;">A large, intelligent black bird often seen soaring above Dartmoor's tors and valleys.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openBirdDetails('kestrel')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Common%20kestrel%20falco%20tinnunculus.jpg" alt="Kestrel" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Kestrel</h3>
+        <p style="color:#666;">A small falcon often spotted hovering above open grassland while hunting.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openBirdDetails('curlew')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Eurasian%20curlew%20%28Numenius%20arquata%29.jpg" alt="Curlew" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Curlew</h3>
+        <p style="color:#666;">A scarce and declining moorland wader, recognised by its long, down-curved bill and haunting call.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+    <div onclick="openBirdDetails('dartford-warbler')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sylvia%20undata.jpg" alt="Dartford Warbler" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Dartford Warbler</h3>
+        <p style="color:#666;">A small, dark heathland bird that moves quickly through gorse and low scrub.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
 ` : ""}
             ${category === "Reptiles and Amphibians" ? `
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;">
@@ -8502,7 +8573,166 @@ function openBirdDetails(id) {
             description: "The snipe is a secretive wetland bird found in Dartmoor's bogs, mires and damp grasslands. Its unusual display flight makes it particularly fascinating to watch.",
             identify: "A medium-sized wading bird with mottled brown and buff plumage, short legs and a very long, straight bill.",
             habitat: "Wet grassland, bogs, valley mires, marshes and damp moorland.",
-            where: "Look around Dartmoor's wetland areas and valley mires. Listen for its distinctive calls and watch for birds rising suddenly from wet grass.",
+            where: "Loo
+        "stonechat": {
+            name: "Stonechat",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/European%20Stonechat.jpg",
+            photoCredit: "Amurfalcon",
+            photoLink: "https://commons.wikimedia.org/wiki/File:European_Stonechat.jpg",
+            licenseName: "CC BY-SA 3.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+            description: "The stonechat is one of Dartmoor's characteristic moorland birds. Its sharp call can sound like two small stones being tapped together.",
+            identify: "A small, upright bird. The male has a black head, white neck patches and an orange-red breast; females are browner and more streaked.",
+            habitat: "Open heathland, rough grassland, gorse, bracken edges and scrubby moorland.",
+            where: "Look for stonechats perched prominently on gorse stems, fence posts and low bushes across the open moors and moorland edges.",
+            season: "Present throughout the year on Dartmoor. They are especially noticeable in spring and summer when pairs are breeding.",
+            facts: [
+                "Stonechats often sit in exposed positions before dropping down to catch insects.",
+                "Their call has been likened to two stones being knocked together.",
+                "Dartmoor supports internationally important numbers of this characteristic moorland bird."
+            ],
+            advice: "Watch from paths and keep dogs close during the nesting season. Stonechats nest low down in vegetation and can be disturbed easily."
+        },
+
+        "meadow-pipit": {
+            name: "Meadow Pipit",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Meadow%20pipit%20%28Anthus%20pratensis%29.jpg",
+            photoCredit: "Charles J. Sharp",
+            photoLink: "https://commons.wikimedia.org/wiki/File:Meadow_pipit_(Anthus_pratensis).jpg",
+            licenseName: "CC BY-SA 4.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+            description: "The meadow pipit is one of the most numerous birds of Dartmoor's open moorland. Its delicate song and parachuting display flight are familiar sights and sounds in spring.",
+            identify: "A small, slim brown bird with heavily streaked upperparts and breast, a fine bill and relatively long legs.",
+            habitat: "Open moorland, rough grassland, heathland, bog edges and other areas of tussocky vegetation.",
+            where: "Scan open grassy slopes and moorland. In spring, watch for birds rising into the air before floating back down with their wings held open.",
+            season: "Present all year, although numbers can change as birds move around. Breeding activity is most obvious in spring and summer.",
+            facts: [
+                "Meadow pipits are among the most numerous birds on Dartmoor's open moors.",
+                "Their display flight includes a fluttering ascent followed by a parachute-like descent.",
+                "Meadow pipits are a regular host species for cuckoos, which lay eggs in their nests."
+            ],
+            advice: "Stay on paths through suitable breeding areas from spring into summer. Their nests are hidden on the ground among grass and tussocks."
+        },
+
+        "wheatear": {
+            name: "Wheatear",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Northern%20wheatear%20%28Oenanthe%20oenanthe%29%202025.jpg",
+            photoCredit: "TRinaud",
+            photoLink: "https://commons.wikimedia.org/wiki/File:Northern_wheatear_(Oenanthe_oenanthe)_2025.jpg",
+            licenseName: "CC BY 4.0",
+            licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+            description: "The wheatear is a migratory bird that returns to Dartmoor in spring. It favours open, rocky places where it can search for insects and find gaps among stones for shelter and nesting.",
+            identify: "A slim bird with a bold white rump and black-and-white tail pattern. Males in breeding plumage have a grey back, black face mask and pale underside; females are browner.",
+            habitat: "Open moorland, short grassland, rocky slopes, clitter and stone walls.",
+            where: "Look around tors, stone walls and open grassy slopes. They often perch on rocks and move quickly over the ground.",
+            season: "A summer visitor, usually seen from spring through early autumn before migrating south for winter.",
+            facts: [
+                "The name wheatear is thought to come from an old expression meaning white rump.",
+                "Its bright white rump is particularly noticeable when it flies away.",
+                "Dartmoor is an important southern English upland breeding area for wheatears."
+            ],
+            advice: "Give rocky nesting areas plenty of space and avoid climbing or scrambling close to birds during the breeding season."
+        },
+
+        "whinchat": {
+            name: "Whinchat",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Whinchat%20by%20Irvin%20Calicut%20IRV08445.jpg",
+            photoCredit: "Irvin Calicut",
+            photoLink: "https://commons.wikimedia.org/wiki/File:Whinchat_by_Irvin_Calicut_IRV08445.jpg",
+            licenseName: "CC BY-SA 4.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+            description: "The whinchat is a migratory moorland bird that returns to Dartmoor in spring to breed. It favours rough grassland and moorland edges with scattered perches.",
+            identify: "A small brown chat with a pale eyebrow stripe, dark eye stripe and warm orange breast. The male is more strongly marked than the female.",
+            habitat: "Rough grassland, bracken, heathland edges and open moorland with scattered bushes or tall stems.",
+            where: "Look for whinchats perched on bracken, gorse and fence posts in suitable rough grassland and moorland-edge habitat.",
+            season: "A summer visitor, generally arriving in spring and leaving in autumn to winter in Africa.",
+            facts: [
+                "Whinchats often use exposed stems as lookout posts while hunting insects.",
+                "They build their nests low down on the ground, hidden in vegetation.",
+                "Dartmoor remains an important breeding area for this declining bird."
+            ],
+            advice: "Keep to paths and avoid walking through tall grass or bracken during the breeding season. Keep dogs under close control."
+        },
+
+        "raven": {
+            name: "Raven",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Heinola%20-%20Common%20Raven.jpg",
+            photoCredit: "Tiia Monto",
+            photoLink: "https://commons.wikimedia.org/wiki/File:Heinola_-_Common_Raven.jpg",
+            licenseName: "CC BY-SA 3.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+            description: "The raven is Britain's largest crow and a striking presence in Dartmoor's upland landscape. Pairs may be seen flying over tors, wooded valleys and open moorland.",
+            identify: "A very large black bird with a heavy bill, shaggy throat feathers and a distinctive wedge-shaped tail. Its flight is powerful, with occasional rolls and acrobatic movements.",
+            habitat: "Rocky tors, cliffs, wooded valleys, open moorland and farmland.",
+            where: "Look and listen around rocky outcrops and high open ground. Ravens often soar in pairs and give a deep, ringing croak.",
+            season: "Present throughout the year. Pairs may be seen displaying and nesting in late winter and spring.",
+            facts: [
+                "Ravens are highly intelligent and can solve complex problems.",
+                "Their wedge-shaped tail helps distinguish them from smaller crows.",
+                "They are opportunistic feeders, eating carrion, invertebrates and a range of other food."
+            ],
+            advice: "Observe from a distance, especially around cliffs and nesting sites. Do not approach nests or leave food that could attract birds to roads."
+        },
+
+        "kestrel": {
+            name: "Kestrel",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Common%20kestrel%20falco%20tinnunculus.jpg",
+            photoCredit: "Andreas Trepte",
+            photoLink: "https://commons.wikimedia.org/wiki/File:Common_kestrel_falco_tinnunculus.jpg",
+            licenseName: "CC BY-SA 2.5",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5/",
+            description: "The kestrel is a familiar bird of prey on Dartmoor. It hunts over open ground, often holding itself almost motionless in the air while searching for small mammals and insects.",
+            identify: "A small, slim falcon with pointed wings and a long tail. The male has a grey head and tail with a chestnut back; females are more uniformly brown and barred.",
+            habitat: "Open moorland, rough grassland, farmland, woodland edges and roadside verges.",
+            where: "Watch over open fields and moorland edges. Kestrels often hover into the wind before dropping towards prey.",
+            season: "Present throughout the year, although some birds move locally during colder months.",
+            facts: [
+                "Kestrels can hover while searching for prey below.",
+                "They mainly feed on small mammals such as voles, but also take insects and other small animals.",
+                "Their eyesight helps them detect movement in grass from above."
+            ],
+            advice: "Watch from a distance and never approach a nest or hunting bird. Take care when stopping near roads to observe wildlife."
+        },
+
+        "curlew": {
+            name: "Curlew",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Eurasian%20curlew%20%28Numenius%20arquata%29.jpg",
+            photoCredit: "Shino jacob koottanad",
+            photoLink: "https://commons.wikimedia.org/wiki/File:Eurasian_curlew_(Numenius_arquata).jpg",
+            licenseName: "CC BY-SA 4.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+            description: "The curlew is a large wading bird whose bubbling call is strongly associated with open upland landscapes. Only a very small number of pairs now attempt to breed on Dartmoor, making sightings especially significant.",
+            identify: "A large, mottled brown wader with long legs, a long bill that curves downwards and a distinctive rippling call.",
+            habitat: "Wet grassland, moorland, rough pasture, bog edges and open farmland.",
+            where: "Look across quiet open moorland and damp grassland, particularly in areas with suitable breeding habitat. Listen for its far-carrying call.",
+            season: "Some birds are present outside the breeding season, while the small breeding population is most relevant in spring and summer.",
+            facts: [
+                "The curlew has one of the longest bills of any European wading bird.",
+                "Its down-curved bill is used to probe soft ground for worms and other invertebrates.",
+                "Only a few pairs are known to attempt breeding on Dartmoor, so the species is a conservation priority."
+            ],
+            advice: "Keep well away from calling birds and potential nesting areas. Ground nests are difficult to see, so stay on established paths and keep dogs close."
+        },
+
+        "dartford-warbler": {
+            name: "Dartford Warbler",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sylvia%20undata.jpg",
+            photoCredit: "Pixtrek",
+            photoLink: "https://commons.wikimedia.org/wiki/File:Sylvia_undata.jpg",
+            licenseName: "CC BY-SA 2.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+            description: "The Dartford warbler is a small, distinctive bird associated with areas of thick gorse and heathland. Dartmoor lies near the northern edge of its range, so cold winters can affect local populations.",
+            identify: "A tiny, long-tailed warbler with dark grey-brown upperparts, a reddish breast, a red eye-ring and a slender bill. It often flicks its tail as it moves through bushes.",
+            habitat: "Gorse-rich heathland, scrub and sheltered areas of low, dense vegetation.",
+            where: "Search patiently around thick gorse on suitable heathland. The bird often stays low and can be difficult to see as it moves through cover.",
+            season: "Present throughout the year where it occurs. Singing and territorial behaviour are most noticeable in spring and summer.",
+            facts: [
+                "Dartford warblers are closely associated with dense gorse.",
+                "They feed mainly on insects and other small invertebrates.",
+                "Harsh winter weather can have a strong effect on populations near the northern edge of their range."
+            ],
+            advice: "Avoid pushing through gorse or scrub where birds may be nesting. Watch quietly from paths and use binoculars to avoid disturbance."
+        },k around Dartmoor's wetland areas and valley mires. Listen for its distinctive calls and watch for birds rising suddenly from wet grass.",
             season: "Present throughout the year, with breeding activity in spring and summer. Some birds also move into the area during winter.",
             facts: [
                 "Its long bill helps it find worms and other small invertebrates in soft ground.",
@@ -8592,6 +8822,8 @@ function openBirdDetails(id) {
     alt="${bird.name}"
     style="width:100%;height:300px;object-fit:contain;
     background:#f4f1e8;border-radius:12px;margin-top:18px;">
+
+            ${bird.photoCredit ? `<p style="font-size:12px;color:#777;margin:8px 0 18px;">Photo: <a href="${bird.photoLink}" target="_blank" rel="noopener" style="color:#987344;">${bird.photoCredit}</a> · <a href="${bird.licenseUrl}" target="_blank" rel="noopener" style="color:#987344;">${bird.licenseName}</a></p>` : ""}
 
             <p style="color:#987344;font-weight:bold;
                 letter-spacing:1px;margin-top:20px;">
