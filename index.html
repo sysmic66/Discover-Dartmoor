@@ -17096,6 +17096,13 @@ L.marker([50.52625, -3.85632])
     });
 
     window.filterDartmoorMapMarkers = function(category) {
+        // While nearby mode is active, keep the map limited to nearby results.
+        // Visitors can change the nearby category in the Nearby places selector.
+        if (lastNearbyLocation) {
+            const nearbyModeStatus = document.getElementById("dartmoorMapFilterStatus");
+            if (nearbyModeStatus) nearbyModeStatus.textContent = "Nearby search is active. Change the category in the Nearby places section to update the map pins.";
+            return;
+        }
         let shown = 0;
         dartmoorFilterMarkers.forEach(function(layer) {
             const markerCategory = getDartmoorMarkerCategory(layer);
