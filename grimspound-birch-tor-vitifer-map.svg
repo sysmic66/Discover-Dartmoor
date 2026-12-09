@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+<rect width="900" height="620" rx="24" fill="#f6f4ed"/>
+<path d="M135 475 C210 390 275 300 365 255 S490 170 585 205 S675 315 620 385 S475 470 360 440 S210 500 135 475" fill="none" stroke="#315a48" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#19382e" font-family="Arial,sans-serif" font-size="24" font-weight="bold">
+<text x="65" y="530">Bennett's Cross</text>
+<text x="285" y="215">Birch Tor</text>
+<text x="585" y="155">Hookney Tor</text>
+<text x="655" y="355">Grimspound</text>
+<text x="325" y="485">Vitifer Mine</text>
+</g>
+<g fill="#987344" stroke="#fff" stroke-width="5">
+<circle cx="135" cy="475" r="14"/><circle cx="365" cy="255" r="14"/><circle cx="585" cy="205" r="14"/><circle cx="620" cy="385" r="14"/><circle cx="360" cy="440" r="14"/>
+</g>
+<text x="450" y="48" text-anchor="middle" fill="#19382e" font-family="Arial,sans-serif" font-size="29" font-weight="bold">Grimspound & Tin Mining Circular</text>
+<text x="450" y="585" text-anchor="middle" fill="#777" font-family="Arial,sans-serif" font-size="16">Illustrative only · not to scale · use OS Explorer OL28</text>
+</svg>
