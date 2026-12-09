@@ -8201,6 +8201,51 @@ ${category === "Birds" ? `
             <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
         </div>
     </div>
+    <div onclick="openPlantDetails('cross-leaved-heath')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/EricaTetralix.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Cross-leaved Heath</h3>
+            <p style="color:#666;">A wet-heath plant with soft pink bell-shaped flowers, found in Dartmoor's bogs and mires.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openPlantDetails('devils-bit-scabious')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Succisa%20pratensis%20220775926.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Devil's-bit Scabious</h3>
+            <p style="color:#666;">A purple-flowered plant of Dartmoor's damp grasslands and rhôs pastures, important to Marsh Fritillary caterpillars.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openPlantDetails('heath-spotted-orchid')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dactylorhiza%20maculata%20%2851296543973%29.jpg" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Heath Spotted-orchid</h3>
+            <p style="color:#666;">A native orchid recorded in Dartmoor's species-rich grasslands and wet heath habitats.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openPlantDetails('pale-butterwort')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pinguicula%20lusitanica.JPG" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Pale Butterwort</h3>
+            <p style="color:#666;">A tiny carnivorous plant of Dartmoor's wet, acidic mires, with sticky leaves that trap small insects.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
+    <div onclick="openPlantDetails('great-sundew')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Drosera%20anglica.JPG" style="width:100%;height:190px;object-fit:cover;">
+        <div style="padding:15px;">
+            <h3 style="color:#19382e;">Great Sundew</h3>
+            <p style="color:#666;">An exceptionally rare carnivorous plant recorded at one Dartmoor mire site.</p>
+            <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+        </div>
+    </div>
+
 ` : ""}
             ${category === "River and Wetland Wildlife" ? `
     <div onclick="openRiverWildlifeDetails('salmon')"
@@ -10091,6 +10136,91 @@ function openInsectDetails(id) {
                 "Orchids depend on relationships with fungi in the soil during their early growth."
             ],
             advice: "Wild orchids are easily damaged. Never pick, dig up or trample them, and avoid sharing the locations of particularly sensitive populations."
+        }
+
+        "cross-leaved-heath": {
+            name: "Cross-leaved Heath",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/EricaTetralix.jpg",
+            description: "Cross-leaved Heath is a characteristic plant of Dartmoor's wet heathland and valley mires. Its soft pink flowers bring colour to damp, acidic ground.",
+            identify: "A low-growing shrub with narrow leaves arranged in distinctive whorls of four. Its pink, bell-shaped flowers form rounded clusters near the ends of the stems.",
+            habitat: "Wet heathland, peat bogs, valley mires and other acidic, waterlogged habitats.",
+            where: "Look in suitable wet heath and mire habitats across Dartmoor, from firm paths and boardwalks.",
+            season: "Flowers mainly from July to September.",
+            facts: [
+                "Its leaves grow in whorls of four, giving the plant its name.",
+                "It is also known as bog heather.",
+                "The flowers provide nectar for visiting insects.",
+                "It is a characteristic plant of Dartmoor's wet heath and mire communities."
+            ],
+            advice: "Stay on firm ground and established paths. Wet heath and peatland habitats are easily damaged by trampling."
+        },
+
+        "devils-bit-scabious": {
+            name: "Devil's-bit Scabious",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Succisa%20pratensis%20220775926.jpg",
+            description: "Devil's-bit Scabious is a distinctive purple-flowered plant of Dartmoor's damp grasslands and rhôs pastures. It is especially important because its leaves provide food for Marsh Fritillary caterpillars.",
+            identify: "An upright perennial with rounded heads of small violet-blue flowers and dark green leaves. The lower leaves are usually oval, while the upper leaves are narrower.",
+            habitat: "Damp species-rich grassland, rhôs pasture, wet heath and woodland edges.",
+            where: "Look in suitable damp grasslands and rhôs pastures around Dartmoor. It is particularly associated with species-rich valley pastures.",
+            season: "Flowers mainly from July to October, often remaining in bloom into autumn.",
+            facts: [
+                "It is the main foodplant of Marsh Fritillary caterpillars.",
+                "Its rounded flower heads attract bees, butterflies and other pollinating insects.",
+                "The name refers to its short, dark rootstock.",
+                "It is one of the characteristic plants of Dartmoor's rhôs pastures."
+            ],
+            advice: "Enjoy the flowers from paths and avoid trampling damp grassland. Do not pick plants, especially where they support rare butterflies."
+        },
+
+        "heath-spotted-orchid": {
+            name: "Heath Spotted-orchid",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dactylorhiza%20maculata%20%2851296543973%29.jpg",
+            description: "The Heath Spotted-orchid is a native wild orchid recorded in Dartmoor's species-rich grasslands and wet heath habitats. Its patterned flowers make it one of the moor's attractive summer plants.",
+            identify: "A slender orchid with a spike of pink or purple flowers, each marked with darker spots and lines. Its leaves are usually narrow and often show dark markings.",
+            habitat: "Acidic grassland, wet heath, open moorland edges and damp species-rich pasture.",
+            where: "Look in suitable species-rich grasslands and wet heath around Dartmoor. It is localised, so it should not be expected at every site.",
+            season: "Usually flowers from June to July.",
+            facts: [
+                "The flowers are arranged in a dense spike.",
+                "Its leaves often have dark spots or blotches.",
+                "It is one of the distinctive orchids associated with Dartmoor's species-rich grasslands.",
+                "Like other orchids, it relies on relationships with soil fungi during early growth."
+            ],
+            advice: "Never pick or dig up wild orchids. Keep to paths and avoid trampling grassland where orchids are growing."
+        },
+
+        "pale-butterwort": {
+            name: "Pale Butterwort",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pinguicula%20lusitanica.JPG",
+            description: "Pale Butterwort is a tiny carnivorous plant found in some of Dartmoor's wet, acidic mires. It catches small insects on sticky leaves to supplement the nutrients it obtains from the poor bog soil.",
+            identify: "A very small plant forming a flat rosette of pale green, sticky leaves. Delicate pale flowers are held on fine upright stalks.",
+            habitat: "Wet acidic bogs, valley mires and damp peat where sphagnum moss and other mire plants grow.",
+            where: "It occurs in suitable valley mire habitats on Dartmoor but is easy to overlook. Observe only from safe, established paths.",
+            season: "Flowers mainly during summer, with the small rosettes present in suitable conditions through much of the growing season.",
+            facts: [
+                "Pale Butterwort is carnivorous and traps tiny insects on its leaves.",
+                "It grows in nutrient-poor acidic habitats.",
+                "It is much smaller and less conspicuous than many other wildflowers.",
+                "Dartmoor's valley mires are important habitats for this and other specialised plants."
+            ],
+            advice: "Do not touch or collect this delicate plant. Keep out of the bog and use established paths or boardwalks."
+        },
+
+        "great-sundew": {
+            name: "Great Sundew",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Drosera%20anglica.JPG",
+            description: "Great Sundew is an exceptionally rare carnivorous plant recorded at a single Dartmoor mire site. Its presence highlights the importance of protecting the moor's specialised wetland habitats.",
+            identify: "A small carnivorous plant with elongated leaves covered in red tentacles tipped with sticky droplets. The glistening droplets trap tiny insects.",
+            habitat: "Very wet acidic peat bogs and valley mires, often among sphagnum moss.",
+            where: "Great Sundew has been recorded at one Dartmoor site. Its precise location is not given here to help protect this rare plant.",
+            season: "The plant is most noticeable during the growing season, with flowering generally taking place in summer.",
+            facts: [
+                "Great Sundew is also known as English Sundew.",
+                "It catches small insects using sticky droplets on its leaves.",
+                "It is extremely rare in Devon.",
+                "Its Dartmoor occurrence was recorded at Corndon Ford Bog."
+            ],
+            advice: "Do not search off-path for this plant or reveal sensitive locations. Bog surfaces are fragile and potentially dangerous; observe wetland habitats from safe paths."
         }
     };
 
