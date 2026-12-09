@@ -2157,7 +2157,39 @@ function openEastDartRiverbankDetails() {
             source:"https://visitdartmoor.co.uk/wp-content/uploads/2025/06/Venford-Brook-Bench-Tor-Dartmoor-Parnter-1.pdf",
             sourceLabel:"Dartmoor Partner – Venford Brook & Bench Tor route guide"
         }
-    ];
+    
+        {
+            id:"wistmans-wood-longaford-littaford",
+            name:"Wistman's Wood, Longaford & Littaford Tors Circular",
+            image:"https://commons.wikimedia.org/wiki/Special:FilePath/Wistman%27s%20Wood%2C%20Dartmoor%20-%20geograph.org.uk%20-%204801741.jpg",
+            photoCredit:"Alan Hunt · Geograph / Wikimedia Commons · CC BY-SA 2.0",
+            licenseName:"CC BY-SA 2.0",
+            licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0/",
+            sourceUrl:"https://commons.wikimedia.org/wiki/File:Wistman's_Wood,_Dartmoor_-_geograph.org.uk_-_4801741.jpg",
+            routeSourceUrl:"https://www.gps-routes.co.uk/routes/home.nsf/RoutesLinksWalks/wistmans-wood-walking-route",
+            routeSourceLabel:"GPS Routes – Wistman's Wood Two Bridges Circular",
+            mapFile:"./wistmans-wood-longaford-map.svg",
+            distance:"4.3 miles · 7 km",
+            time:"Around 2½–3 hours",
+            difficulty:"Moderate",
+            type:"Circular",
+            start:"Two Bridges car park, opposite the Two Bridges Hotel",
+            terrain:"Uneven moorland paths, rocky ground, rough grass and muddy sections",
+            destination:"Wistman's Wood viewpoint, Longaford Tor, Littaford Tor and Crockern Tor",
+            summary:"A rewarding circuit from Two Bridges that visits the edge of the remarkable Wistman's Wood before climbing to Longaford Tor. Return across the open ridge by Littaford Tor and Crockern Tor, with wide views over the West Dart valley. The woodland itself is fragile and must be admired from the path.",
+            stops:[
+                ["Two Bridges car park","Begin at the small visitor car park opposite the Two Bridges Hotel. Spaces are very limited; only use a marked space and never park across gateways or along the road."],
+                ["Crockern Farm track","Cross carefully and follow the established track past Crockern Farm. Keep to the public route and look for the path leading into the West Dart valley."],
+                ["Wistman's Wood viewpoint","Reach the path beside Wistman's Wood, a rare upland oak woodland famed for its twisted trees, mosses and lichens. Stay outside the wood and do not scramble over its boulders; enjoy the view from the path."],
+                ["Longaford Tor","Continue north-east across the open moorland to Longaford Tor. The summit gives broad views over the surrounding high moor and the West Dart valley."],
+                ["Littaford Tor","Turn back south along the ridge towards Littaford Tor. Expect rough, uneven ground and take care in poor visibility."],
+                ["Crockern Tor","Continue towards Crockern Tor, looking out for the historic landscape and wide views across the valley. Keep to established paths where possible."],
+                ["Return to Two Bridges","Follow the mapped descent and established tracks back towards the Two Bridges road and the starting car park."]
+            ],
+            instructions:"From the car park opposite the Two Bridges Hotel, follow the established track past Crockern Farm and continue towards the viewpoint beside Wistman's Wood. Do not enter the woodland or climb over its boulders. Continue across the moor to Longaford Tor, then follow the ridge south via Littaford Tor and Crockern Tor before descending by the mapped route to Two Bridges. This is an open-moorland circuit with sections where paths can be indistinct; use OS Explorer OL28 and the linked route guide to confirm the exact line.",
+            safety:"The route crosses exposed moorland where mist and poor weather can make navigation difficult. Avoid attempting the circuit in low visibility or after heavy rain unless you have the experience and equipment to navigate safely. Paths become rough, muddy and wet. Wear sturdy waterproof footwear, carry warm and waterproof layers, a map and compass, and check the forecast before setting out. The car park opposite the hotel is very small; do not park on the road or block access. Wistman's Wood is a fragile National Nature Reserve: stay on the path outside the wood, do not enter or scramble over the boulders, and never remove mosses, lichens or branches."
+        },
+];
 
     page.innerHTML = `
         <button onclick="openCategory('Walking Routes')"
@@ -2264,6 +2296,7 @@ function openTorMoorlandWalkDetails(id) {
                 </div>
 
                 <h3 style="color:#19382e;margin-top:24px;">Route Map</h3>
+                ${walk.mapFile ? `<img src="${walk.mapFile}" alt="Illustrative ${walk.name} route map" style="width:100%;border-radius:12px;border:1px solid #ddd;margin-bottom:12px;">` : ""}
                 <div style="background:#f6f4ed;padding:16px;
                     border:1px solid #e8e4d9;border-radius:10px;">
                     <p style="margin-top:0;">
