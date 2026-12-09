@@ -22168,7 +22168,7 @@ openCategory = function(category) {
     document.getElementById("gallery-upload-form").addEventListener("submit", async event => {
       event.preventDefault();
       const form = event.currentTarget, status = document.getElementById("gallery-upload-status");
-      const file = form.photo.files[0];
+      const file = form.elements.namedItem("photo").files[0];
       if (!file) return;
       if (!["image/jpeg","image/png","image/webp"].includes(file.type)) { status.textContent = "Please choose a JPEG, PNG or WebP image."; return; }
       if (file.size > 10 * 1024 * 1024) { status.textContent = "That photo is larger than 10 MB. Please choose a smaller image."; return; }
@@ -22178,7 +22178,7 @@ openCategory = function(category) {
         const path = "submissions/" + crypto.randomUUID() + "." + ext;
         const upload = await client.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
         if (upload.error) throw upload.error;
-        const insert = await client.from("gallery_photos").insert({title:form.title.value.trim(),location:form.location.value.trim(),photographer:form.photographer.value.trim(),category:form.category.value,storage_path:path,status:"pending"});
+        const insert = await client.from("gallery_photos").insert({title:form.elements.namedItem("title").value.trim(),location:form.elements.namedItem("location").value.trim(),photographer:form.elements.namedItem("photographer").value.trim(),category:form.elements.namedItem("category").value,storage_path:path,status:"pending"});
         if (insert.error) {
           await client.storage.from(BUCKET).remove([path]);
           throw insert.error;
