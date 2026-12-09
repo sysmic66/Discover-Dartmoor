@@ -16357,6 +16357,14 @@ if (category === "Wildlife") {
         return "attractions";
     };
 
+    // Link nearby results to the existing full attraction pages where one exists.
+    const getNearbyDetailId = place => {
+        const normalise = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g,"");
+        return Object.keys(dartmoorPlaces).find(id =>
+            normalise(dartmoorPlaces[id].name) === normalise(place.name)
+        ) || null;
+    };
+
     window.updateNearbyCategory = function() {
         const placeQuery = (document.getElementById('nearbyPlaceSearch')?.value || "").trim().toLowerCase();
         if (placeQuery) {
@@ -16477,8 +16485,12 @@ if (category === "Wildlife") {
                     html:'<div role="img" aria-label="'+markerStyle.label+'" title="'+markerStyle.label+'" style="width:32px;height:32px;border-radius:50%;background:'+markerStyle.background+';border:2px solid white;box-shadow:0 1px 6px #555;display:flex;align-items:center;justify-content:center;font-size:17px;">'+markerStyle.emoji+'</div>',
                     iconSize:[36,36],iconAnchor:[18,18],popupAnchor:[0,-17]
                 });
+                const detailId = getNearbyDetailId(place);
+                const detailButton = detailId
+                    ? '<br><br><button onclick="openAttraction(\''+detailId+'\')" style="background:#19382e;color:white;padding:9px 12px;border:0;border-radius:6px;font-weight:bold;cursor:pointer;">VIEW FULL DETAILS</button>'
+                    : '';
                 L.marker([place.lat,place.lng],{icon:markerIcon})
-                    .bindPopup('<strong style="color:#19382e;">'+markerStyle.emoji+' '+place.name+'</strong><br><span style="color:#987344;">'+place.type+'</span><br>'+place.description+'<br><strong>'+place.distance.toFixed(1)+' miles away (straight line)</strong>')
+                    .bindPopup('<strong style="color:#19382e;">'+markerStyle.emoji+' '+place.name+'</strong><br><span style="color:#987344;">'+place.type+'</span><br>'+place.description+'<br><strong>'+place.distance.toFixed(1)+' miles away (straight line)</strong>'+detailButton)
                     .addTo(nearbyLayer);
                 nearbyBounds.extend([place.lat,place.lng]);
             });
@@ -16513,6 +16525,9 @@ if (category === "Wildlife") {
                 '<div style="font-size:12px;color:#987344;margin:4px 0;">'+place.type+'</div>'+
                 '<div style="font-size:13px;color:#666;line-height:1.45;">'+place.description+'</div></div>'+
                 '<span style="white-space:nowrap;background:#f6f4ed;color:#19382e;padding:5px 8px;border-radius:7px;font-size:12px;font-weight:bold;">'+place.distance.toFixed(1)+' mi</span></div>'+
+                (getNearbyDetailId(place)
+                    ? '<button onclick="openAttraction(\''+getNearbyDetailId(place)+'\')" style="display:inline-block;margin:12px 6px 0 0;padding:9px 12px;background:#c9a66b;color:#19382e;border:0;border-radius:7px;font-size:12px;font-weight:bold;cursor:pointer;">VIEW FULL DETAILS</button>'
+                    : '')+
                 '<a href="'+directions+'" target="_blank" rel="noopener" '+
                 'style="display:inline-block;margin-top:12px;padding:9px 12px;background:#19382e;color:white;border-radius:7px;text-decoration:none;font-size:12px;font-weight:bold;">GET DIRECTIONS →</a>'+
                 '</article>';
