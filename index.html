@@ -3511,6 +3511,20 @@ licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
             waypoints: ["East Dart River, Dartmeet", "Dolly's Cott, Dartmoor", "Brimpts Farm, Dartmoor", "St Raphael's Church, Dartmoor", "Yar Tor, Dartmoor"]
         },
         {
+            name: "Cadover Bridge & Dewerstone Rock Circular",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dewerstone_rocks.jpg",
+            credit: "Photo: Nilfanion · Wikimedia Commons · CC BY-SA 3.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Dewerstone_rocks.jpg",
+            routeSourceUrl: "https://www.nationaltrust.org.uk/visit/devon/cadover-bridge/cadover-bridge-and-the-dewerstone-circular-walk",
+            distance: "3.4 miles · 5.44 km",
+            difficulty: "Challenging",
+            description: "A varied circuit from Cadover Bridge through willow and ancient oak woodland, beside the River Plym and up to the granite crags of Dewerstone Rock before returning over open downland.",
+            origin: "Cadover Bridge Car Park, Shaugh Prior, PL7 5EH",
+            destination: "Cadover Bridge Car Park, Shaugh Prior, PL7 5EH",
+            waypoints: ["North Wood, Dartmoor","Shaugh Bridge, Dartmoor","Goodameavy, Dartmoor","Dewerstone Rock, Dartmoor","Oxen Tor, Dartmoor","Wigford Down, Dartmoor","Cadover Cross, Dartmoor"]
+        },
+        {
             name: "Lydford Gorge Whitelady Waterfall Trail",
             image: "https://commons.wikimedia.org/wiki/Special:FilePath/Whitelady_waterfall_at_Lydford_Gorge_-_geograph.org.uk_-_903598.jpg",
             credit: "Photo: Rob Wilcox · Wikimedia Commons · CC BY-SA 2.0",
@@ -3583,6 +3597,13 @@ ${walk.name === "Postbridge Trail" ? `
 ` : ""}
 
 
+${walk.name === "Cadover Bridge & Dewerstone Rock Circular" ? `
+    <button onclick="openNewRiverWalkDetails('cadover')"
+        style="display:inline-block;background:#987344;color:white;
+        padding:12px 18px;border:0;border-radius:7px;margin-top:10px;">
+        View Walk Guide →
+    </button>
+` : ""}
 ${walk.name === "Dartmeet River Valley Circular" ? `
     <button onclick="openNewRiverWalkDetails('dartmeet')"
         style="display:inline-block;background:#987344;color:white;
@@ -3656,6 +3677,46 @@ function openNewRiverWalkDetails(id) {
             ],
             maps: "https://www.google.com/maps/search/?api=1&query=Dartmeet+Car+Park+Dartmoor"
         },
+        cadover: {
+            name: "Cadover Bridge & Dewerstone Rock Circular",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dewerstone_rocks.jpg",
+            credit: "Nilfanion",
+            source: "https://commons.wikimedia.org/wiki/File:Dewerstone_rocks.jpg",
+            licenseName: "CC BY-SA 3.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+            routeSourceUrl: "https://www.nationaltrust.org.uk/visit/devon/cadover-bridge/cadover-bridge-and-the-dewerstone-circular-walk",
+            distance: "3.4 miles (5.44 km)", time: "Around 2 hours 30 minutes", difficulty: "Challenging",
+            terrain: "Waymarked public footpaths, willow plantation, ancient oak woodland, steep and uneven paths, rocky sections, steps, gates and stiles",
+            start: "Cadover Bridge car park, Shaugh Prior, Plymouth, PL7 5EH (SX 554 645)", type: "Circular",
+            summary: "A varied circuit from Cadover Bridge through the wooded River Plym valley and up to Dewerstone Rock. The route combines riverside paths, ancient oak woodland, a steep climb to the granite crags and open downland views on the return.",
+            map: '<svg viewBox="0 0 700 330" role="img" aria-label="Illustrative Cadover Bridge and Dewerstone circular route map" style="width:100%;height:auto;background:#f3f0e5;border-radius:10px;"><path d="M35 65 C140 105 180 145 270 170 S440 245 660 255" fill="none" stroke="#75a9b5" stroke-width="19" stroke-linecap="round"/><path d="M35 65 C140 105 180 145 270 170 S440 245 660 255" fill="none" stroke="#d7eef0" stroke-width="3"/><path d="M75 75 Q125 120 185 105 Q245 90 280 155 Q320 205 390 190 Q475 170 510 105 Q560 65 625 75" fill="none" stroke="#987344" stroke-width="5" stroke-dasharray="10 8"/><g fill="#19382e" stroke="#fff" stroke-width="3"><circle cx="75" cy="75" r="11"/><circle cx="185" cy="105" r="11"/><circle cx="280" cy="155" r="11"/><circle cx="390" cy="190" r="11"/><circle cx="510" cy="105" r="11"/><circle cx="625" cy="75" r="11"/></g><g fill="#25372e" font-size="14" font-family="Arial"><text x="25" y="45">Cadover Bridge</text><text x="135" y="80">North Wood</text><text x="235" y="135">Shaugh Bridge</text><text x="340" y="225">Dewerstone</text><text x="465" y="80">Wigford Down</text><text x="570" y="48">Return</text><text x="250" y="300" font-weight="bold">RIVER PLYM &amp; DEWERSTONE VALLEY</text></g></svg>',
+            stops: [
+                ["Cadover Bridge car park","Begin at Cadover Bridge car park (SX 554 645). Set off away from the bridge with the River Plym on your right and pass through the gate into the willow plantation."],
+                ["North Wood footbridge","Pass through two gates and cross the footbridge into North Wood. Follow the path beside the large pipe as it enters the ancient oak woodland."],
+                ["West Down","Leave North Wood over the stile and climb onto West Down. The River Plym lies below to the right, with the granite crags of Dewerstone visible across the valley."],
+                ["Woodland descent towards Shaugh Bridge","Take the right-hand fork after the ruined building and follow the woodland path downhill. The route can be slippery; pass the former china-clay settling tanks and continue to the road."],
+                ["Shaugh Bridge","Turn right at the road and descend the steps into Shaugh Bridge car park. Cross the wooden footbridge over the River Plym into Goodameavy."],
+                ["Climb towards Dewerstone Rock","Turn right after the bridge and begin the long, steep climb on the rocky track above the river. Follow the bends and signed path towards the top of Dewerstone Rock."],
+                ["Dewerstone Rock","Reach the granite outcrop above the wooded valley. Enjoy the views from a safe position and keep well away from exposed edges and climbing areas."],
+                ["Oxen Tor and Wigford Down","The path becomes a rocky scramble uphill out of the woods. On open moorland, head north-east along the broad grassy ridge, passing Oxen Tor and crossing Wigford Down."],
+                ["Cadover Cross and return","Follow the boundary wall around Lower Cadworthy, then descend past Cadover Cross with views towards the china-clay workings. Cross the road and return to Cadover Bridge car park."]
+            ],
+            instructions: [
+                ["Start at Cadover Bridge","From the car park, walk away from the bridge with the river on your right and enter the willow plantation through the gate."],
+                ["Follow the National Trust stages","Use the signed public footpaths through North Wood, West Down and the wooded descent to Shaugh Bridge. At Shaugh Bridge, cross the wooden footbridge into Goodameavy."],
+                ["Climb to Dewerstone","Follow the rocky uphill track above the river and take the signed route towards Dewerstone Rock. The climb is steep and route-finding at junctions requires care."],
+                ["Return over the down","From Dewerstone, climb onto open moorland and follow the broad grassy ridge past Oxen Tor and Wigford Down. Continue by the woodland boundary and Cadover Cross back to the start."],
+                ["Navigation","This is a summary of the National Trust's nine-stage route, not turn-by-turn navigation. Use its linked route guide and a current OS Explorer OL28 map, and follow any on-site diversions."]
+            ],
+            safety: [
+                ["Steep and uneven ground","The National Trust grades this walk challenging. Expect steep climbs, rocky and muddy paths, steps, gates, stiles and uneven woodland tracks. Sturdy footwear with good grip is essential."],
+                ["River and slippery paths","The riverside and woodland sections can be muddy or slippery. Keep away from steep river banks and do not attempt unsafe crossings."],
+                ["Dewerstone crags","Stay on the footpath and well back from exposed edges. Do not climb on wet or unstable rock."],
+                ["Livestock and dogs","Keep dogs under close control around livestock and on a lead from 1 April to 31 July, as requested by the National Trust."],
+                ["Weather and navigation","Open moorland can be exposed and conditions change quickly. Carry waterproofs, water and a current map; check access and route notices before setting out."]
+            ],
+            maps: "https://www.google.com/maps/search/?api=1&query=Cadover+Bridge+Car+Park+Shaugh+Prior+PL7+5EH"
+        },
         lydford: {
             name: "Lydford Gorge Whitelady Waterfall Trail",
             image: "https://commons.wikimedia.org/wiki/Special:FilePath/Whitelady_waterfall_at_Lydford_Gorge_-_geograph.org.uk_-_903598.jpg",
@@ -3707,7 +3768,7 @@ function openNewRiverWalkDetails(id) {
         '<div style="padding:20px 25px 30px;">' +
         '<p style="color:#987344;font-size:12px;font-weight:bold;letter-spacing:1px;">DARTMOOR WALKING ROUTE</p>' +
         '<h2 style="color:#19382e;">' + walk.name + '</h2><p style="color:#555;line-height:1.7;">' + walk.summary + '</p>' +
-        '<p style="font-size:11px;color:#777;">Photo: ' + walk.credit + ' · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0 licence</a> · <a href="' + walk.source + '" target="_blank" rel="noopener">Image source</a></p>' +
+        '<p style="font-size:11px;color:#777;">Photo: ' + walk.credit + ' · Wikimedia Commons · <a href="' + (walk.licenseUrl || 'https://creativecommons.org/licenses/by-sa/2.0/') + '" target="_blank" rel="noopener">' + (walk.licenseName || 'CC BY-SA 2.0') + ' licence</a> · <a href="' + walk.source + '" target="_blank" rel="noopener">Image source</a>' + (walk.routeSourceUrl ? ' · <a href="' + walk.routeSourceUrl + '" target="_blank" rel="noopener">Official route guide</a>' : '') + '</p>' +
         '<h3 style="color:#315a48;margin-top:25px;">Route Information</h3><div style="background:#e5eadf;padding:15px;border-radius:10px;">' +
         '<p><strong>Distance:</strong> ' + walk.distance + '</p><p><strong>Estimated time:</strong> ' + walk.time + '</p><p><strong>Difficulty:</strong> ' + walk.difficulty + '</p><p><strong>Terrain:</strong> ' + walk.terrain + '</p><p><strong>Starting point:</strong> ' + walk.start + '</p><p><strong>Route type:</strong> ' + walk.type + '</p></div>' +
         '<h3 style="color:#19382e;margin-top:25px;">Route Map</h3>' + walk.map +
