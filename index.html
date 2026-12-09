@@ -13637,6 +13637,26 @@ rippon: {
         }
     },
 
+
+    gutter_tor: {
+        name: "Gutter Tor",
+        summary: "Explore a granite tor above the Plym valley near Sheepstor.",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Gutter%20Tor.jpg",
+        credit: "Photo: Nilfanion · Wikimedia Commons · CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Gutter_Tor.jpg",
+        description: "Gutter Tor is a granite outcrop on the southern side of Dartmoor, close to Sheepstor and Burrator Reservoir. Its scattered granite rocks overlook the Plym valley and surrounding open moorland.",
+        details: "A short climb from the nearby Scout hut access area leads to the rocky summit. The surrounding landscape also contains historic remains, including the deserted medieval settlement on Gutter Tor.",
+        visitorInfo: {
+            parking: "Limited parking is available near the Scout hut access point. Check local signs, park considerately and do not block the narrow lanes, gateways or access for residents.",
+            access: "The tor is reached by a short walk over rough, uneven ground with a modest climb. The route is not suitable for wheelchairs or pushchairs.",
+            facilities: "There are no toilets, cafés or visitor facilities at the tor. Burrator Reservoir and nearby villages provide the nearest services.",
+            dogs: "Dogs may accompany visitors but must be kept under close control and on a lead near livestock, wildlife and any sensitive historic remains.",
+            highlights: "Enjoy the granite outcrops and views over the Plym valley, with Sheepstor and Burrator Reservoir nearby. Look out for the remains of the medieval settlement.",
+            safety: "Wear sturdy footwear and take care on loose, uneven granite. Respect private land, archaeological remains and livestock. Check weather conditions before exploring the open moor."
+        }
+    },
+
     great_links_tor: {
         name: "Great Links Tor",
         summary: "Discover impressive granite outcrops and far-reaching western moor views.",
@@ -14225,7 +14245,7 @@ function getPlaceCategory(id) {
     const categories = {
 
         "tors-rocks": [
-            "haytor", "houndtor", "bowermansnose", "sheepstor", "fur_tor",
+            "haytor", "houndtor", "bowermansnose", "sheepstor", "fur_tor", "gutter_tor",
             "bellevertor", "brentor", "belstonetor",
             "yestor", "rippon",
             "high_willhays", "great_staple_tor",
@@ -17292,6 +17312,8 @@ L.marker([50.52625, -3.85632])
     addDartmoorDestinationMarker("Sheepstor and St Leonard's Church",50.490210,-4.030398,"sheepstor","Moorland hamlet and granite tor beside Burrator Reservoir.");
     addDartmoorDestinationMarker("Tavy Cleave",50.628020,-4.052400,"tavy_cleave","Remote granite river valley on the upper River Tavy.");
     addDartmoorDestinationMarker("Fur Tor",50.511194,-3.938750,"fur_tor","Remote high-moor tor known as the Queen of the Moor.");
+    addDartmoorDestinationMarker("Gutter Tor",50.488417,-4.003833,"gutter_tor","Granite outcrops above the Plym valley near Sheepstor.");
+    addDartmoorDestinationMarker("Great Links Tor",50.662430,-4.051830,"great_links_tor","High granite summit on Dartmoor's north-western flank.");
 
 
 
