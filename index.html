@@ -7682,6 +7682,85 @@ ${category === "Birds" ? `
         <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
       </div>
     </div>
+
+    <div onclick="openBirdDetails('robin')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Erithacus%20rubecula-Devon.jpg" alt="Robin" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Robin</h3>
+        <p style="color:#666;">A familiar garden and woodland bird, recognised by its bright orange-red breast.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+
+    <div onclick="openBirdDetails('wren')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wren%20%2810552624645%29.jpg" alt="Wren" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Wren</h3>
+        <p style="color:#666;">A tiny, energetic bird with a surprisingly loud song.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+
+    <div onclick="openBirdDetails('blackbird')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Blackbird%20in%20hawthorn%20-%20geograph.org.uk%20-%201091885.jpg" alt="Blackbird" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Blackbird</h3>
+        <p style="color:#666;">A common thrush with a beautiful fluting song, often heard at dawn and dusk.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+
+    <div onclick="openBirdDetails('blue-tit')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Blue%20tit%20-%20geograph.org.uk%20-%201160331.jpg" alt="Blue Tit" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Blue Tit</h3>
+        <p style="color:#666;">A colourful little bird often seen in woodland and around garden feeders.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+
+    <div onclick="openBirdDetails('great-tit')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Great%20Tit%20Gr%C3%B6nvold.jpg" alt="Great Tit" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Great Tit</h3>
+        <p style="color:#666;">The largest British tit, with a distinctive black head and bold yellow underside.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+
+    <div onclick="openBirdDetails('goldfinch')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Goldfinch%20bathing%20by%20The%20Teign%20-%20geograph.org.uk%20-%20887863.jpg" alt="Goldfinch" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Goldfinch</h3>
+        <p style="color:#666;">A colourful finch with a red face, yellow wing flashes and a tinkling call.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+
+    <div onclick="openBirdDetails('great-spotted-woodpecker')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Great%20spotted%20woodpecker%20%28E%29%20%289126192169%29.jpg" alt="Great Spotted Woodpecker" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Great Spotted Woodpecker</h3>
+        <p style="color:#666;">A striking black-and-white woodland bird that drums loudly on tree trunks.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
+
+
+    <div onclick="openBirdDetails('nuthatch')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nuthatch%20%2819439846760%29.jpg" alt="Nuthatch" style="width:100%;height:190px;object-fit:cover;">
+      <div style="padding:15px;">
+        <h3 style="color:#19382e;">Nuthatch</h3>
+        <p style="color:#666;">An agile woodland bird that can climb head-first down tree trunks.</p>
+        <span style="color:#987344;font-weight:bold;">DISCOVER MORE →</span>
+      </div>
+    </div>
 ` : ""}
             ${category === "Reptiles and Amphibians" ? `
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;">
@@ -8743,6 +8822,142 @@ function openBirdDetails(id) {
             advice: "https://creativecommons.org/licenses/by-sa/2.0/"
         },
 
+
+
+        "robin": {
+            name: "Robin",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Erithacus%20rubecula-Devon.jpg",
+            description: "The robin is one of Britain's best-loved birds and is found across Dartmoor in gardens, hedgerows, woodland and open countryside.",
+            identify: "A small round-bodied bird with an orange-red face and breast, brown upperparts and a pale belly.",
+            habitat: "Gardens, hedgerows, woodland edges, parks and scrub.",
+            where: "Look around gardens, woodland paths and hedgerows. Robins often perch in the open and may follow walkers where the ground is disturbed.",
+            season: "Present throughout the year. They are particularly vocal in autumn and winter as well as during the spring breeding season.",
+            facts: [
+                "Both male and female robins defend territories and sing.",
+                "Their orange-red breast helps make them easy to recognise.",
+                "Robins feed on insects, worms, seeds and berries."
+            ],
+            advice: "Watch quietly and avoid approaching nests, which are often hidden in banks, sheds or dense vegetation."
+        },
+
+
+        "wren": {
+            name: "Wren",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Wren%20%2810552624645%29.jpg",
+            description: "The wren is one of Britain's smallest birds and is widespread across Dartmoor. Despite its size, its loud ringing song can carry through woodland and gardens.",
+            identify: "A tiny brown bird with finely barred plumage, a short upright tail and a narrow bill.",
+            habitat: "Woodland, hedgerows, gardens, bracken, scrub and stone walls.",
+            where: "Look low down in thick vegetation, piles of branches and stone walls. You may hear its powerful song before spotting it.",
+            season: "Present throughout the year. Singing is especially noticeable in spring and early summer.",
+            facts: [
+                "The wren is one of the UK's smallest breeding birds.",
+                "It often moves quickly through undergrowth with its tail held upright.",
+                "The male may build several nest structures before a female chooses one."
+            ],
+            advice: "Keep to paths and avoid disturbing dense vegetation where wrens may be nesting."
+        },
+
+
+        "blackbird": {
+            name: "Blackbird",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Blackbird%20in%20hawthorn%20-%20geograph.org.uk%20-%201091885.jpg",
+            description: "The blackbird is a familiar resident of Dartmoor's villages, gardens, hedgerows and wooded valleys. Its rich song is one of the characteristic sounds of the countryside.",
+            identify: "The adult male is black with a bright yellow bill and eye-ring. The female is dark brown, often with a mottled breast.",
+            habitat: "Gardens, woodland, hedgerows, scrub and farmland.",
+            where: "Look on lawns and grassy verges where blackbirds search for worms, or listen from hedges and trees.",
+            season: "Present throughout the year. Males sing most noticeably in spring and early summer.",
+            facts: [
+                "Blackbirds belong to the thrush family.",
+                "They often flick leaves aside while searching for food.",
+                "Their diet includes worms, insects, berries and fruit."
+            ],
+            advice: "Give nesting hedges and shrubs space, especially during spring and summer."
+        },
+
+
+        "blue-tit": {
+            name: "Blue Tit",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Blue%20tit%20-%20geograph.org.uk%20-%201160331.jpg",
+            description: "The blue tit is a lively and familiar bird across Dartmoor's woodlands, villages and gardens. It is often seen searching leaves and branches for small insects.",
+            identify: "A small bird with a blue crown and wings, yellow underside, greenish back and white face marked by a dark eye stripe.",
+            habitat: "Broadleaf woodland, hedgerows, orchards, gardens and parks.",
+            where: "Look among the branches of oak, birch and other broadleaf trees, or around garden feeders.",
+            season: "Present throughout the year. Family groups can be especially noticeable after the breeding season.",
+            facts: [
+                "Blue tits readily use nest boxes with a suitably sized entrance hole.",
+                "They search leaves and twigs for caterpillars and other small insects.",
+                "They are agile birds and can feed while hanging upside down."
+            ],
+            advice: "Observe from a distance and avoid disturbing nest boxes or natural tree cavities during the breeding season."
+        },
+
+
+        "great-tit": {
+            name: "Great Tit",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Great%20Tit%20Gr%C3%B6nvold.jpg",
+            description: "The great tit is a common woodland and garden bird found across Dartmoor. Its clear, repeated song is often heard from trees and hedgerows.",
+            identify: "A fairly large tit with a black head, white cheeks, olive-green back and yellow underside crossed by a dark stripe.",
+            habitat: "Woodland, hedgerows, orchards, gardens and parks.",
+            where: "Listen for its repeated two-note song in broadleaf woodland and look for it searching branches and feeders.",
+            season: "Present throughout the year, with singing and breeding activity most noticeable in spring.",
+            facts: [
+                "The great tit is the largest of Britain's tit species.",
+                "Its song has several variations and is often described as a repeated two-syllable phrase.",
+                "It nests in tree holes and nest boxes."
+            ],
+            advice: "Keep away from nest holes and boxes during the breeding season."
+        },
+
+
+        "goldfinch": {
+            name: "Goldfinch",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Goldfinch%20bathing%20by%20The%20Teign%20-%20geograph.org.uk%20-%20887863.jpg",
+            description: "The goldfinch is a striking small finch found around Dartmoor's gardens, hedgerows, rough grassland and tree-lined lanes. Its bright colours and twittering calls make it easy to recognise.",
+            identify: "A small finch with a red face, black-and-white head markings and a broad bright-yellow band on each black wing.",
+            habitat: "Hedgerows, gardens, woodland edges, rough grassland and areas with seed-bearing plants.",
+            where: "Look around thistles and other seed-rich plants, as well as garden feeders. Goldfinches often travel in small chattering groups.",
+            season: "Present throughout the year. Flocks are often seen feeding together outside the breeding season.",
+            facts: [
+                "Goldfinches use their fine bills to extract seeds from thistles and teasels.",
+                "Their bright yellow wing bars are conspicuous in flight.",
+                "Groups of goldfinches are sometimes called a charm."
+            ],
+            advice: "Leave some seed-bearing plants standing where possible and watch feeding flocks without disturbing them."
+        },
+
+
+        "great-spotted-woodpecker": {
+            name: "Great Spotted Woodpecker",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Great%20spotted%20woodpecker%20%28E%29%20%289126192169%29.jpg",
+            description: "The great spotted woodpecker is increasingly familiar in Dartmoor's wooded valleys and mature woodland. Its bouncing flight and loud drumming can reveal its presence before it is seen.",
+            identify: "A black-and-white bird with large white shoulder patches, a strong chisel-like bill and red under the tail. Adult males have a red patch on the back of the head.",
+            habitat: "Mature woodland, wooded valleys, parks and gardens with established trees.",
+            where: "Listen for drumming in mature woodland and watch tree trunks for birds climbing or clinging vertically.",
+            season: "Present throughout the year. Drumming is most often heard in late winter and spring.",
+            facts: [
+                "Woodpeckers use their strong bills to excavate nest holes in trees.",
+                "They feed on insects, larvae, seeds and nuts.",
+                "Their stiff tail feathers help support them against tree trunks."
+            ],
+            advice: "Keep a respectful distance from nesting trees and avoid repeatedly approaching or disturbing a nest hole."
+        },
+
+
+        "nuthatch": {
+            name: "Nuthatch",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Nuthatch%20%2819439846760%29.jpg",
+            description: "The nuthatch is a distinctive woodland bird found in suitable mature woods around Dartmoor. It is often heard calling from the canopy before it is spotted moving along tree trunks.",
+            identify: "A compact bird with blue-grey upperparts, warm orange-buff underparts, a black eye stripe and a strong pointed bill.",
+            habitat: "Mature broadleaf woodland, parks and gardens with large trees.",
+            where: "Look on mature tree trunks and branches. Nuthatches can move both upwards and downwards, often head-first.",
+            season: "Present throughout the year. They are easier to notice in autumn and winter when leaves have fallen.",
+            facts: [
+                "Nuthatches are the only British bird able to climb down tree trunks head-first.",
+                "They wedge nuts into bark crevices and hammer them open.",
+                "They often use natural tree holes for nesting, narrowing the entrance with mud."
+            ],
+            advice: "Watch quietly from paths and avoid disturbing nest holes or birds feeding in tree crevices."
+        },
 
         nightjar: {
             name: "Nightjar",
