@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "discover-dartmoor-v26";
+const CACHE_NAME = "discover-dartmoor-v27";
 
 const FILES_TO_CACHE = [
     "./offline-map.svg",
