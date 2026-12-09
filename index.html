@@ -7146,6 +7146,15 @@ ${cafe.image ? `
     document.body.appendChild(page);
 }
     
+window.wildlifeCategoryReturnScrollTop = null;
+
+function rememberWildlifeCategoryScroll() {
+    const currentPage = document.getElementById("attraction");
+    if (currentPage) {
+        window.wildlifeCategoryReturnScrollTop = currentPage.scrollTop;
+    }
+}
+
 function openWildlifeCategory(category) {
     document.getElementById("attraction")?.remove();
 
@@ -7960,9 +7969,18 @@ ${category === "Birds" ? `
     `;
 
     document.body.appendChild(page);
+
+    if (window.wildlifeCategoryReturnScrollTop !== null) {
+        const savedScrollTop = window.wildlifeCategoryReturnScrollTop;
+        window.wildlifeCategoryReturnScrollTop = null;
+        requestAnimationFrame(() => {
+            page.scrollTop = savedScrollTop;
+        });
+    }
 }
     
 function openMammalDetails(id) {
+    rememberWildlifeCategoryScroll();
     const mammals = {
 
         pony: {
@@ -8412,6 +8430,7 @@ function openMammalDetails(id) {
 }
 
 function openBirdDetails(id) {
+    rememberWildlifeCategoryScroll();
     const birds = {
         skylark: {
             name: "Skylark",
@@ -8636,6 +8655,7 @@ function openBirdDetails(id) {
     document.body.appendChild(page);
 }
 function openReptileDetails(id) {
+    rememberWildlifeCategoryScroll();
     const reptiles = {
         "common-lizard": {
             name: "Common Lizard",
@@ -8860,6 +8880,7 @@ function openReptileDetails(id) {
     document.body.appendChild(page);
 }
 function openInsectDetails(id) {
+    rememberWildlifeCategoryScroll();
     const insects = {
         "marsh-fritillary": {
             name: "Marsh Fritillary",
@@ -9084,6 +9105,7 @@ function openInsectDetails(id) {
     document.body.appendChild(page);
 }
     function openPlantDetails(id) {
+    rememberWildlifeCategoryScroll();
     const plants = {
         heather: {
             name: "Common Heather",
@@ -9311,6 +9333,7 @@ function openInsectDetails(id) {
     document.body.appendChild(page);
     }
     function openRiverWildlifeDetails(id) {
+    rememberWildlifeCategoryScroll();
     const species = {
         otter: {
             name: "European Otter",
