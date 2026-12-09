@@ -16401,8 +16401,31 @@ if (category === "Wildlife") {
                 showNearbyDartmoorPlaces(anchor.lat,anchor.lng,anchor.name);
                 return;
             }
+            // Do not leave results from an earlier search visible when the new
+            // place name does not match anything in the nearby-place index.
+            lastNearbyLocation = null;
+            window.dartmoorNearbyReturnActive = false;
+
+            const nearbyMap = window.dartmoorMapInstance;
+            const nearbyLayer = window.dartmoorNearbyLayerGroup;
+            if (nearbyLayer) {
+                nearbyLayer.clearLayers();
+                if (nearbyMap && nearbyMap.hasLayer(nearbyLayer)) {
+                    nearbyMap.removeLayer(nearbyLayer);
+                }
+            }
+
+            // Restore the normal map markers while the visitor corrects the search.
+            (window.dartmoorBaseMapMarkers || []).forEach(function(layer) {
+                if (nearbyMap && !nearbyMap.hasLayer(layer)) layer.addTo(nearbyMap);
+            });
+
+            const list = document.getElementById('nearbyPlacesList');
+            if (list) list.innerHTML = "";
             const status = document.getElementById('nearbyStatus');
             if (status) status.textContent = "No matching Dartmoor place found. Try a place such as Haytor, Castle Drogo or Fingle Bridge.";
+            const filterStatus = document.getElementById('dartmoorMapFilterStatus');
+            if (filterStatus) filterStatus.textContent = "Showing all mapped places. Correct the place name or choose a map category.";
             return;
         }
         if (lastNearbyLocation) showNearbyDartmoorPlaces(lastNearbyLocation.lat,lastNearbyLocation.lng);
