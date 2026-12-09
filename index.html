@@ -1477,6 +1477,33 @@ function openEastDartRiverbankDetails() {
             ],
             instructions:"This is a longer route and the exact line should be planned using a current walking map. Follow established paths where possible and allow extra time for navigation and breaks.",
             safety:"This is a substantial moorland walk. Carry enough water, food, warm layers and waterproofs. Conditions can change quickly and some sections may be boggy or difficult to follow in poor visibility."
+        },
+        {
+            id:"wistmans-wood-edge",
+            name:"Wistman’s Wood from Two Bridges",
+            image:"https://commons.wikimedia.org/wiki/Special:FilePath/Wistman%27s_Wood%2C_Dartmoor_%28geograph_4801748%29.jpg",
+            photoCredit:"Alan Hunt · Wikimedia Commons · CC BY-SA 2.0",
+            licenseName:"CC BY-SA 2.0",
+            licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0/",
+            sourceUrl:"https://commons.wikimedia.org/wiki/File:Wistman%27s_Wood,_Dartmoor_(geograph_4801748).jpg",
+            routeSourceUrl:"https://www.dartmoor.gov.uk/enjoy-dartmoor/places/wistmans-wood",
+            routeSourceLabel:"Dartmoor National Park – Wistman’s Wood",
+            distance:"About 2.5 miles · 4 km return",
+            time:"Around 1 hour",
+            difficulty:"Easy to moderate",
+            type:"Out and Back",
+            start:"Small visitor car park opposite Two Bridges Hotel",
+            terrain:"A broad track at first, narrowing to a rough, wet and muddy moorland path",
+            destination:"Viewing point beside Wistman’s Wood, Dartmoor",
+            summary:"A short walk through the West Dart valley to a view of Wistman’s Wood, one of Dartmoor’s rare ancient oakwoods. Enjoy the woodland from the path without entering its fragile interior.",
+            stops:[
+                ["Two Bridges visitor car park","Start from the small visitor car park opposite Two Bridges Hotel. Parking is very limited, so never obstruct the road, gateways or access."],
+                ["Crockern Farm","Follow the broad track passing to the right of Crockern Farmhouse, keeping to the public route."],
+                ["Wistman’s Wood viewing point","Continue through the gateway as the path narrows. Pause on the path for views of the ancient oakwood in the West Dart valley."],
+                ["Return to Two Bridges","Retrace the same path to the starting point."]
+            ],
+            instructions:"From the small car park opposite Two Bridges Hotel, follow the broad track passing to the right of Crockern Farmhouse. Continue to the gateway, where the path narrows and becomes rough, muddy and wet. Stop at the path-side viewing point and return the same way. Follow the Dartmoor National Park guidance and do not enter the wood.",
+            safety:"Wistman’s Wood is a fragile National Nature Reserve with rare mosses and lichens. Do not walk into the wood or scramble over its boulders. The path becomes rough, wet and muddy, and the weather can change quickly. Parking is very limited; do not park across gateways or along the road. Check current access and weather before setting out."
         }
     ];
 
@@ -1569,6 +1596,8 @@ function openTorMoorlandWalkDetails(id) {
                     rel="noopener">View licence</a>
                     · <a href="${walk.sourceUrl}" target="_blank"
                     rel="noopener">Image source</a>
+                    ${walk.routeSourceUrl ? `· <a href="${walk.routeSourceUrl}" target="_blank"
+                    rel="noopener">${walk.routeSourceLabel || "Route source"}</a>` : ""}
                 </p>
 
                 <h3 style="color:#315a48;">Route Information</h3>
