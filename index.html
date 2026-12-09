@@ -16341,7 +16341,47 @@ if (category === "Wildlife") {
         const list = document.getElementById('nearbyPlacesList');
         const status = document.getElementById('nearbyStatus');
         if (!list || !status) return;
-        status.textContent = "Showing the 8 closest listed places, ordered by straight-line distance. Travel distances may differ.";
+        status.textContent = "Showing the 8 closest listed places on the map, ordered by straight-line distance. Travel distances may differ.";
+
+        // Plot the same eight nearby results on the main map using its five marker styles.
+        const nearbyMap = window.dartmoorMapInstance;
+        const nearbyLayer = window.dartmoorNearbyLayerGroup;
+        if (nearbyMap && nearbyLayer && window.L) {
+            nearbyLayer.clearLayers();
+            const nearbyBounds = L.latLngBounds([[userLat,userLng]]);
+            L.marker([userLat,userLng])
+                .bindPopup('<strong style="color:#19382e;">📍 You are here</strong>')
+                .addTo(nearbyLayer);
+            nearest.forEach(place => {
+                const nearbyText = (place.name+" "+place.type+" "+place.description).toLowerCase();
+                let nearbyCategory = "attractions";
+                if (/walking route start/.test(nearbyText)) nearbyCategory = "walks";
+                else if (/car park|parking/.test(nearbyText)) nearbyCategory = "parking";
+                else if (/visitor centre|visitor information|tourist information|information centre|toilets|public wc|ev charging|tramper hire/.test(nearbyText)) nearbyCategory = "visitor";
+                else if (/clapper bridge|grimspound|stone circle|stone row|prehistoric|historic|heritage|ancient|medieval|mine|monument|viaduct|finch foundry|prison museum/.test(nearbyText)) nearbyCategory = "heritage";
+                else if (/bellever forest|wistman|dewerstone|spitchwick/.test(nearbyText)) nearbyCategory = "walks";
+                const markerStyles = {
+                    attractions:{emoji:"📍",background:"#19382e",label:"Attraction"},
+                    walks:{emoji:"🥾",background:"#c9a66b",label:"Walking area"},
+                    parking:{emoji:"🅿️",background:"#4779a8",label:"Car park"},
+                    heritage:{emoji:"🏛️",background:"#987344",label:"Heritage site"},
+                    visitor:{emoji:"ℹ️",background:"#477f78",label:"Visitor facility"}
+                };
+                const markerStyle = markerStyles[nearbyCategory];
+                const markerIcon = L.divIcon({
+                    className:"dartmoor-category-map-icon",
+                    html:'<div role="img" aria-label="'+markerStyle.label+'" title="'+markerStyle.label+'" style="width:32px;height:32px;border-radius:50%;background:'+markerStyle.background+';border:2px solid white;box-shadow:0 1px 6px #555;display:flex;align-items:center;justify-content:center;font-size:17px;">'+markerStyle.emoji+'</div>',
+                    iconSize:[36,36],iconAnchor:[18,18],popupAnchor:[0,-17]
+                });
+                L.marker([place.lat,place.lng],{icon:markerIcon})
+                    .bindPopup('<strong style="color:#19382e;">'+markerStyle.emoji+' '+place.name+'</strong><br><span style="color:#987344;">'+place.type+'</span><br>'+place.description+'<br><strong>'+place.distance.toFixed(1)+' miles away (straight line)</strong>')
+                    .addTo(nearbyLayer);
+                nearbyBounds.extend([place.lat,place.lng]);
+            });
+            nearbyLayer.addTo(nearbyMap);
+            nearbyMap.fitBounds(nearbyBounds,{padding:[30,30],maxZoom:12});
+        }
+
         list.innerHTML = nearest.map(place => {
             const directions = 'https://www.google.com/maps/dir/?api=1&destination='+
                 encodeURIComponent(place.lat+','+place.lng);
@@ -16388,6 +16428,8 @@ if (category === "Wildlife") {
     return;
         }
         const map = L.map('dartmoorMap').setView([50.57, -3.9], 10);
+        window.dartmoorMapInstance = map;
+        window.dartmoorNearbyLayerGroup = L.layerGroup();
 // My Location button
 const locationButton = L.control({ position: 'topright' });
 
