@@ -13713,6 +13713,63 @@ rippon: {
         }
     },
 
+    hare_tor: {
+        name: "Hare Tor",
+        summary: "Reach a high granite summit above the remote Willsworthy moorland.",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hare_Tor_-_Dartmoor_-_geograph.org.uk_-_135728.jpg",
+        credit: "Photo: Richard Knights · Wikimedia Commons · CC BY-SA 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Hare_Tor_-_Dartmoor_-_geograph.org.uk_-_135728.jpg",
+        description: "Hare Tor is a prominent 531-metre granite summit on the north-western edge of Dartmoor, above the Willsworthy area. Its elevated position gives it far-reaching views across the surrounding high moor.",
+        details: "The summit is a rewarding destination for experienced walkers exploring the Willsworthy and Tavy Cleave area. The open landscape is remote and exposed, with old military range features nearby.",
+        visitorInfo: {
+            parking: "Lane End and other signed public parking areas are used for walks in the Willsworthy area. Check signs and do not obstruct access.",
+            access: "Open moorland walking over rough, uneven and sometimes boggy ground. Navigation is required.",
+            facilities: "There are no visitor facilities at the summit.",
+            dogs: "Keep dogs under close control around livestock and observe any access restrictions.",
+            highlights: "Enjoy the high granite summit, broad moorland views and the dramatic landscape around Tavy Cleave.",
+            safety: "Hare Tor is within the Willsworthy military training area. Check current firing notices and red flags before entering the range area; never cross range boundaries when firing is taking place. The summit is exposed and navigation can be difficult in poor visibility."
+        }
+    },
+
+    doe_tor: {
+        name: "Doe Tor",
+        summary: "Explore a distinctive rocky summit on the western edge of Dartmoor.",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dartmoor%2C_Doe_Tor_-_geograph.org.uk_-_1015935.jpg",
+        credit: "Photo: Nigel Cox · Wikimedia Commons · CC BY-SA 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Dartmoor,_Doe_Tor_-_geograph.org.uk_-_1015935.jpg",
+        description: "Doe Tor is a rocky 425-metre summit near Lydford on Dartmoor's western side, with views across the surrounding moorland and towards the Brat Tor area.",
+        details: "The tor sits in open upland terrain and is a useful destination for longer walks around Lydford and the Willsworthy area. The summit and surrounding slopes are exposed and can be wet underfoot.",
+        visitorInfo: {
+            parking: "Use recognised public parking in the Lydford or Willsworthy area and check local signs before setting out.",
+            access: "Access is on foot across open moorland, with rough, uneven and potentially boggy ground.",
+            facilities: "There are no facilities at the tor.",
+            dogs: "Keep dogs under close control around livestock and follow any military range access restrictions.",
+            highlights: "See the rocky summit and enjoy views across the western moorland landscape.",
+            safety: "Doe Tor is close to the Willsworthy military firing range. Check current firing notices and obey red flags and range signs. Do not enter restricted areas during live firing. Carry a map and compass and take care in poor visibility."
+        }
+    },
+
+    white_tor: {
+        name: "White Tor",
+        summary: "Discover a striking rocky summit and its remarkable prehistoric enclosure.",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Higher_White_tor.jpg",
+        credit: "Photo: Herbythyme · Wikimedia Commons · CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Higher_White_tor.jpg",
+        description: "White Tor near Peter Tavy is a 468-metre summit of dark, angular metamorphic rock. Its summit contains the remains of an important prehistoric enclosure, making it both a natural and archaeological landmark.",
+        details: "Explore the rugged rock piles and the remains of the Neolithic enclosure, with views across western Dartmoor towards Great Links Tor, Great Mis Tor and Tavy Cleave. The clitter around the summit is particularly uneven.",
+        visitorInfo: {
+            parking: "A commonly used approach starts from the old quarry at Smeardon Down near Peter Tavy. Parking is limited; check signs and avoid blocking access.",
+            access: "Reach the tor on foot across open moorland. The final approach includes rough ground, scree and substantial clitter.",
+            facilities: "There are no toilets, cafés or visitor facilities at the tor.",
+            dogs: "Dogs are welcome where access permits. Keep them under close control around livestock and wildlife.",
+            highlights: "Explore the dramatic dark rock formations, prehistoric enclosure remains and wide views across western Dartmoor.",
+            safety: "The clitter and scree can be unstable and may twist ankles. White Tor is outside the live firing range, but is close to Merrivale Range; check firing times before continuing east towards Langstone Moor. Carry suitable navigation and footwear."
+        }
+    },
+
     great_links_tor: {
         name: "Great Links Tor",
         summary: "Discover impressive granite outcrops and far-reaching western moor views.",
@@ -14310,7 +14367,7 @@ function getPlaceCategory(id) {
             "south_hessary_tor", "dewerstone","cosdon_hill", "great_links_tor",
 "steeperton_tor", "oke_tor",
 "sourton_tors", "pew_tor"
-        ],
+        , "hare_tor", "doe_tor", "white_tor"],
 
         "water-reservoirs": [
             "postbridge", "burrator", "fernworthy",
@@ -17374,6 +17431,9 @@ L.marker([50.52625, -3.85632])
     addDartmoorDestinationMarker("Green Tor",50.658861,-4.040611,"green_tor","High granite tor on Dartmoor's north-western moor.");
     addDartmoorDestinationMarker("Kitty Tor",50.669000,-4.030000,"kitty_tor","Remote high-moor tor with historic military observation posts.");
 
+    addDartmoorDestinationMarker("Hare Tor",50.639683,-4.050914,"hare_tor","High granite summit above the Willsworthy moorland.");
+    addDartmoorDestinationMarker("Doe Tor",50.644960,-4.060900,"doe_tor","Rocky summit near Lydford, close to the Willsworthy range.");
+    addDartmoorDestinationMarker("White Tor",50.589426,-4.060519,"white_tor","Rocky summit near Peter Tavy with a prehistoric enclosure.");
 
 
     const dartmoorFilterMarkers = [];
