@@ -14444,6 +14444,7 @@ function openVillageTownWalks() {
             difficulty:"Easy – quiet lanes and public footpaths",
             type:"Riverside and countryside circular",
             start:"South Brent village car park off Station Road, South Brent, Devon (TQ10 9AL)",
+            terrain:"Riverside paths, quiet lanes and public footpaths; expect some uneven or muddy ground after rain.",
             description:"A short countryside circuit from South Brent combining quiet lanes and public footpaths with peaceful stretches beside the River Avon. The route heads out towards Brentmoor and the hamlet of Didworthy before returning to the village.",
             stops:[
                 ["South Brent village","Start from the village car park off Station Road and make your way towards the public footpaths leading out of the village."],
@@ -14474,7 +14475,7 @@ function openVillageTownWalks() {
       '<img src="'+w.image+'" alt="'+w.name+'" loading="eager" style="width:100%;height:190px;object-fit:cover;border-radius:10px;margin-bottom:8px;" onerror="this.style.display=\'none\';">'+
       '<p style="color:#777;font-size:11px;margin-top:0;">'+w.credit+' · <a href="'+w.creditLink+'" target="_blank" rel="noopener">Photo source</a></p>'+
       '<h3 style="color:#19382e;margin:0 0 8px;">'+w.name+'</h3><p style="color:#987344;font-weight:bold;">'+w.distance+' · '+w.difficulty+'</p>'+
-      '<p style="color:#555;line-height:1.6;">'+w.description+'</p><button onclick="openVillageTownWalkGuide(\''+w.id+'\')" style="display:inline-block;background:#987344;color:white;padding:12px 18px;border:0;border-radius:7px;margin-top:10px;font-weight:bold;">View Walk Guide →</button></div>').join("")+
+      '<p style="color:#555;line-height:1.6;">'+w.description+'</p><button onclick="window.openVillageTownWalkGuide(\''+w.id+'\')" style="display:inline-block;background:#987344;color:white;padding:12px 18px;border:0;border-radius:7px;margin-top:10px;font-weight:bold;">View Walk Guide →</button></div>').join("")+
       '</div><p style="max-width:900px;margin:22px auto;color:#777;font-size:12px;line-height:1.5;">Route details are based on the linked Dartmoor National Park Authority guides. Check current access notices, weather and path conditions before setting out.</p>';
     document.body.appendChild(page);
     window.openVillageTownWalkGuide=function(id){
