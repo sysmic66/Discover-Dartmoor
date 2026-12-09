@@ -17010,6 +17010,11 @@ if (category === "Wildlife") {
         {name:"Fingle Woods",type:"Nature & walking",lat:50.6964,lng:-3.7541,description:"Extensive woodland on the steep Teign Gorge slopes, with waymarked trails and riverside access."},
         {name:"East Okement Valley",type:"Nature & walking",lat:50.69377027,lng:-3.97659232,description:"Remote river valley on northern Dartmoor; parts lie within the Okehampton military training area, so check access and firing times."},
         {name:"West Okement Valley",type:"Nature & walking",lat:50.69023466,lng:-4.03927876,description:"Wild river valley below High Willhays and Meldon; check military range access before walking on the high moor."},
+        {name:"Avon Dam",type:"Nature & walking",lat:50.473,lng:-3.865,description:"Remote reservoir on southern Dartmoor, reached on foot from Shipley Bridge along the River Avon valley."},
+        {name:"Shipley Bridge",type:"Nature & walking",lat:50.451047,lng:-3.860666,description:"Starting point for the Avon Dam walk, with car parking and visitor facilities."},
+        {name:"Tottiford Reservoir",type:"Nature & walking",lat:50.636,lng:-3.683,description:"Peaceful eastern-fringe reservoir with a circular woodland walk and picnic spots."},
+        {name:"Trenchford Reservoir",type:"Nature & walking",lat:50.630,lng:-3.691,description:"Reservoir on Dartmoor's eastern fringe, linked by woodland paths with Tottiford."},
+        {name:"Kennick Reservoir",type:"Nature & walking",lat:50.647,lng:-3.694,description:"Reservoir in the eastern lakes group, surrounded by wooded countryside."}
         {name:"Buckland Monachorum",type:"Village",lat:50.4937,lng:-4.1012,description:"Historic village on Dartmoor's western edge, close to Buckland Abbey and the River Tavy."},
         {name:"Ashburton",type:"Town",lat:50.5158,lng:-3.7557,description:"Historic market town on the southern edge of Dartmoor, with independent shops and heritage streets."},
         {name:"Buckfastleigh",type:"Town",lat:50.4815,lng:-3.7780,description:"Historic town at the southern gateway to Dartmoor, home to Buckfast Abbey and South Devon Railway."},
@@ -18106,6 +18111,20 @@ L.marker([50.52625, -3.85632])
         L.marker([place.lat,place.lng]).addTo(map).bindPopup(
             '<strong>' + place.name + '</strong><br>' + place.description +
             '<br><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + " Devon") + '" target="_blank" rel="noopener">Get directions →</a>'
+        );
+    });
+
+    // Southern and eastern reservoir landmarks and their main access point.
+    [
+        {name:"Avon Dam",lat:50.473,lng:-3.865,description:"Remote reservoir on southern Dartmoor, reached on foot from Shipley Bridge."},
+        {name:"Shipley Bridge",lat:50.451047,lng:-3.860666,description:"Main starting point for the Avon Dam walk; car parking and facilities."},
+        {name:"Tottiford Reservoir",lat:50.636,lng:-3.683,description:"Eastern-fringe reservoir with a circular woodland walk."},
+        {name:"Trenchford Reservoir",lat:50.630,lng:-3.691,description:"Reservoir linked to Tottiford by woodland paths."},
+        {name:"Kennick Reservoir",lat:50.647,lng:-3.694,description:"Wooded reservoir on Dartmoor's eastern fringe."}
+    ].forEach(function(place) {
+        L.marker([place.lat,place.lng]).addTo(map).bindPopup(
+            '<strong>' + place.name + '</strong><br>' + place.description +
+            '<br><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + " Dartmoor Devon") + '" target="_blank" rel="noopener">Get directions →</a>'
         );
     });
 
