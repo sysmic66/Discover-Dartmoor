@@ -16916,7 +16916,7 @@ L.marker([50.52625, -3.85632])
     dartmoorWalkStarts.forEach(function(walk) {
         L.marker([walk.lat,walk.lng],{icon:dartmoorWalkIcon})
             .addTo(map)
-            .bindPopup('<div style="min-width:190px;"><strong style="color:#19382e;">🥾 '+walk.name+'</strong><br><span style="color:#987344;font-size:12px;">WALKING ROUTE START</span><br><strong>Start:</strong> '+walk.start+'<br>'+walk.detail+'<br><button onclick="'+(walk.routeId ? 'openEasyAccessibleWalks(\\''+walk.routeId+'\\')' : 'openCategory(\\'Walking Routes\\')')+'" style="margin-top:9px;background:#19382e;color:white;padding:8px 12px;border:0;border-radius:6px;">'+(walk.routeId ? 'Open this walk' : 'Browse walking routes')+'</button></div>');
+            .bindPopup('<div style="min-width:190px;"><strong style="color:#19382e;">🥾 '+walk.name+'</strong><br><span style="color:#987344;font-size:12px;">WALKING ROUTE START</span><br><strong>Start:</strong> '+walk.start+'<br>'+walk.detail+'<br><button onclick="'+(walk.routeId ? 'openEasyAccessibleWalks(\''+walk.routeId+'\')' : 'openCategory(\'Walking Routes\')')+'" style="margin-top:9px;background:#19382e;color:white;padding:8px 12px;border:0;border-radius:6px;">'+(walk.routeId ? 'Open this walk' : 'Browse walking routes')+'</button></div>');
     });
 
     const dartmoorFilterMarkers = [];
