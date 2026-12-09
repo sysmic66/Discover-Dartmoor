@@ -1,8 +1,9 @@
 
-const CACHE_NAME = "discover-dartmoor-v52";
+const CACHE_NAME = "discover-dartmoor-v53";
 
 const FILES_TO_CACHE = [
     "./offline-map.svg",
+    "./lydford-railway-path-map.svg",
     "./haytor-audio-map-v2.svg",
     "./haytor-quarry-map.svg",
     "./haytor-houndtor-map.svg",
