@@ -16639,6 +16639,48 @@ function openCategory(category) {
 
     const favourites = getFavourites();
 
+    if (category === "Discover Dartmoor Plus") {
+        page.innerHTML = `
+            <button onclick="document.getElementById('attraction').remove()" style="padding:12px 20px;background:#19382e;color:white;border:0;border-radius:7px;">← Back</button>
+            <div style="max-width:900px;margin:24px auto 50px;">
+                <div style="background:#19382e;color:#f6f4ed;padding:28px;border-radius:18px;">
+                    <p style="color:#c9a66b;font-weight:bold;letter-spacing:2px;margin:0 0 8px;">THE COMPLETE DARTMOOR EXPERIENCE</p>
+                    <h1 style="font-family:Georgia,serif;font-size:32px;margin:0 0 10px;">Discover Dartmoor <span style="color:#c9a66b;">Plus</span></h1>
+                    <p style="line-height:1.6;margin:0;color:#f6f4ed;">Plan your own days out, keep your favourite stops together and make the most of your time on the moor.</p>
+                </div>
+                <section style="background:white;border-radius:15px;padding:22px;margin-top:18px;box-shadow:0 4px 18px #1c352010;">
+                    <p style="color:#987344;font-weight:bold;letter-spacing:1px;margin:0;">YOUR FIRST PLUS TOOL</p>
+                    <h2 style="color:#19382e;font-family:Georgia,serif;margin:8px 0;">My Dartmoor Adventure</h2>
+                    <p style="color:#657168;line-height:1.5;">Build a personal itinerary by adding places from across Dartmoor. Your plan is saved on this device, so you can come back to it later.</p>
+                    <label for="plusTripTitle" style="display:block;font-weight:bold;color:#19382e;margin:16px 0 6px;">Give your adventure a name</label>
+                    <input id="plusTripTitle" type="text" maxlength="60" placeholder="e.g. A day around the eastern moor" oninput="savePlusTripTitle(this.value)" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #d8d5ca;border-radius:8px;font:inherit;">
+                    <label for="plusPlaceSelect" style="display:block;font-weight:bold;color:#19382e;margin:16px 0 6px;">Add a place to your itinerary</label>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <select id="plusPlaceSelect" style="flex:1;min-width:190px;padding:12px;border:1px solid #d8d5ca;border-radius:8px;background:white;font:inherit;">
+                            <option value="">Choose a Dartmoor place…</option>
+                        </select>
+                        <button onclick="addPlusStop()" style="padding:12px 18px;background:#19382e;color:white;border:0;border-radius:8px;font-weight:bold;">＋ Add stop</button>
+                    </div>
+                    <div id="plusItinerary" style="margin-top:20px;"></div>
+                </section>
+                <section style="background:#f6f4ed;border-radius:15px;padding:22px;margin-top:18px;">
+                    <h3 style="color:#19382e;margin-top:0;">More with Plus</h3>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
+                        <div><strong>🥾 Detailed walking guides</strong><p style="color:#657168;font-size:14px;">Richer route information and practical walk notes.</p></div>
+                        <div><strong>🗺️ Offline adventures</strong><p style="color:#657168;font-size:14px;">Take saved guides and maps with you when signal is poor.</p></div>
+                        <div><strong>🎧 Audio guides</strong><p style="color:#657168;font-size:14px;">Discover the stories behind Dartmoor's special places.</p></div>
+                        <div><strong>✨ Hidden gems</strong><p style="color:#657168;font-size:14px;">Find quieter corners and lesser-known discoveries.</p></div>
+                        <div><strong>🔎 Advanced map filters</strong><p style="color:#657168;font-size:14px;">Tailor the map to the places and facilities you need.</p></div>
+                    </div>
+                    <p style="font-size:13px;color:#68766d;margin-bottom:0;">Plus membership and payment are not yet live. The trip planner is an early feature preview and is currently available to try.</p>
+                </section>
+            </div>
+        `;
+        document.body.appendChild(page);
+        renderPlusPlanner();
+        return;
+    }
+
     // Explore is a proper category directory, linking into the existing sections.
     if (category === "Explore") {
         const exploreCategories = [
@@ -16647,7 +16689,8 @@ function openCategory(category) {
             { name: "Wildlife", description: "Explore Dartmoor's animals, birds, plants and habitats.", icon: "🦉" },
             { name: "Food and Drink", description: "Find pubs, cafés, restaurants and local food.", icon: "🍽️" },
             { name: "History and Heritage", description: "Discover ancient sites, mining heritage and local history.", icon: "🏛️" },
-            { name: "Maps and Nearby", description: "Open the interactive map, filters and nearby search.", icon: "🗺️" }
+            { name: "Maps and Nearby", description: "Open the interactive map, filters and nearby search.", icon: "🗺️" },
+            { name: "Discover Dartmoor Plus", description: "Build your own itinerary and explore the Plus features.", icon: "⭐" }
         ];
         page.innerHTML = `
             <button onclick="document.getElementById('attraction').remove()"
@@ -21785,6 +21828,119 @@ function openHistory(id) {
     `;
 
     document.body.appendChild(page);
+}
+
+function getPlusTrip() {
+    try {
+        const saved = JSON.parse(localStorage.getItem("dartmoorPlusTrip") || "{}");
+        return { title: saved.title || "", stops: Array.isArray(saved.stops) ? saved.stops : [] };
+    } catch (error) {
+        return { title: "", stops: [] };
+    }
+}
+
+function savePlusTrip(trip) {
+    localStorage.setItem("dartmoorPlusTrip", JSON.stringify(trip));
+}
+
+function savePlusTripTitle(value) {
+    const trip = getPlusTrip();
+    trip.title = value;
+    savePlusTrip(trip);
+}
+
+function renderPlusPlanner() {
+    const select = document.getElementById("plusPlaceSelect");
+    const list = document.getElementById("plusItinerary");
+    if (!select || !list) return;
+
+    const places = Object.entries(dartmoorPlaces || {}).filter(([id, place]) => place && place.name)
+        .sort((a, b) => a[1].name.localeCompare(b[1].name));
+    select.innerHTML = '<option value="">Choose a Dartmoor place…</option>' +
+        places.map(([id, place]) => '<option value="' + id + '">' +
+            String(place.name).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+            '</option>').join("");
+
+    const trip = getPlusTrip();
+    const title = document.getElementById("plusTripTitle");
+    if (title) title.value = trip.title;
+
+    if (!trip.stops.length) {
+        list.innerHTML = '<div style="padding:20px;background:#f6f4ed;border-radius:10px;text-align:center;color:#657168;">Your itinerary is empty. Add your first stop above to start planning.</div>';
+        return;
+    }
+
+    list.innerHTML = '<h3 style="color:#19382e;">Your itinerary · ' + trip.stops.length + ' stop' + (trip.stops.length === 1 ? '' : 's') + '</h3>' +
+        trip.stops.map((stop, index) => {
+            const place = dartmoorPlaces[stop.id];
+            if (!place) return '';
+            const safeName = String(place.name).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeNote = String(stop.note || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const query = encodeURIComponent(place.search || place.name);
+            return '<article style="background:#fff;border:1px solid #e8e4d9;border-radius:11px;padding:15px;margin:10px 0;">' +
+                '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;">' +
+                '<strong style="color:#19382e;">' + (index + 1) + '. ' + safeName + '</strong>' +
+                '<button onclick="removePlusStop(\'' + stop.id + '\')" style="border:0;background:#f4eee9;color:#8b4034;padding:7px 10px;border-radius:7px;">Remove</button></div>' +
+                '<label style="display:block;color:#657168;font-size:13px;margin:12px 0 5px;">Your notes</label>' +
+                '<textarea oninput="updatePlusStopNote(\'' + stop.id + '\',this.value)" rows="2" placeholder="Add a note for this stop…" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #ddd8cc;border-radius:8px;font:inherit;">' + safeNote + '</textarea>' +
+                '<a href="https://www.google.com/maps/search/?api=1&query=' + query + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;color:#315a48;font-weight:bold;">Get directions →</a>' +
+                '</article>';
+        }).join("") +
+        '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;">' +
+        '<button onclick="clearPlusTrip()" style="padding:11px 15px;border:1px solid #b9b2a4;background:white;color:#5d625e;border-radius:8px;">Clear itinerary</button>' +
+        '<button onclick="sharePlusTrip()" style="padding:11px 15px;border:0;background:#19382e;color:white;border-radius:8px;">Share itinerary</button></div>';
+}
+
+function addPlusStop() {
+    const select = document.getElementById("plusPlaceSelect");
+    if (!select || !select.value) return;
+    const trip = getPlusTrip();
+    if (trip.stops.some(stop => stop.id === select.value)) {
+        alert("That place is already in your itinerary.");
+        return;
+    }
+    trip.stops.push({ id: select.value, note: "" });
+    savePlusTrip(trip);
+    renderPlusPlanner();
+}
+
+function removePlusStop(id) {
+    const trip = getPlusTrip();
+    trip.stops = trip.stops.filter(stop => stop.id !== id);
+    savePlusTrip(trip);
+    renderPlusPlanner();
+}
+
+function updatePlusStopNote(id, note) {
+    const trip = getPlusTrip();
+    const stop = trip.stops.find(item => item.id === id);
+    if (stop) {
+        stop.note = note;
+        savePlusTrip(trip);
+    }
+}
+
+function clearPlusTrip() {
+    if (!confirm("Clear your saved Dartmoor itinerary?")) return;
+    savePlusTrip({ title: "", stops: [] });
+    renderPlusPlanner();
+}
+
+function sharePlusTrip() {
+    const trip = getPlusTrip();
+    const lines = [trip.title || "My Dartmoor Adventure", ""];
+    trip.stops.forEach((stop, index) => {
+        const place = dartmoorPlaces[stop.id];
+        if (place) lines.push((index + 1) + ". " + place.name + (stop.note ? " — " + stop.note : ""));
+    });
+    const content = lines.join("\n");
+    if (navigator.share) {
+        navigator.share({ title: trip.title || "My Dartmoor Adventure", text: content }).catch(() => {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(content).then(() => alert("Itinerary copied.")).catch(() => alert("Unable to copy itinerary on this device."));
+    } else {
+        alert(content);
+    }
 }
 
 const previousOpenCategoryForHistory = openCategory;
