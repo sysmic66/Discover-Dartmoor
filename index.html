@@ -17149,6 +17149,10 @@ if (category === "Wildlife") {
         {name:"Butterdon Hill",type:"Landmark",lat:50.41491245,lng:-3.89225713,description:"A high southern Dartmoor hill with prehistoric stone rows and cairns along its ridge."},
         {name:"Weatherdon Hill",type:"Landmark",lat:50.41435852,lng:-3.89920256,description:"A hill on the southern moor near Butterdon Hill, with prehistoric remains across the surrounding ridge."},
         {name:"Hangershell Rock",type:"Landmark",lat:50.42078447,lng:-3.89011206,description:"A rocky outcrop on the Butterdon ridge, near prehistoric cairns and the ancient landscape above Harford."},
+        {name:"Peter Tavy",type:"Village",lat:50.57905,lng:-4.10017,description:"Historic village on Dartmoor’s western edge, with St Peter’s Church and the Peter Tavy Inn; a gateway to White Tor and the upper River Tavy."},
+        {name:"Mary Tavy",type:"Village",lat:50.59524,lng:-4.11715,description:"Western Dartmoor village with a strong mining heritage, near Wheal Friendship and the River Tavy."},
+        {name:"Tavistock",type:"Town",lat:50.5496,lng:-4.1446,description:"Historic market and stannary town on Dartmoor’s western boundary, known for its abbey remains and Pannier Market."},
+        {name:"Horrabridge",type:"Village",lat:50.51023,lng:-4.09805,description:"Village on Dartmoor’s south-western edge beside the River Walkham, with a historic packhorse bridge."},
     ];
 
     let lastNearbyLocation = null;
@@ -18040,6 +18044,18 @@ L.marker([50.52625, -3.85632])
     addDartmoorDestinationMarker("Ger Tor",50.625194,-4.056417,"ger_tor","Granite summit overlooking Tavy Cleave.");
     addDartmoorDestinationMarker("Green Tor",50.658861,-4.040611,"green_tor","High granite tor on Dartmoor's north-western moor.");
     addDartmoorDestinationMarker("Kitty Tor",50.669000,-4.030000,"kitty_tor","Remote high-moor tor with historic military observation posts.");
+
+    // Western-edge settlement pins; these use the standard attraction marker style.
+    function addDartmoorSettlementMarker(name,lat,lng,description) {
+        L.marker([lat,lng]).addTo(map).bindPopup(
+            '<div style="min-width:180px;"><strong>' + name + '</strong><br>' + description +
+            '<br><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + " Devon") + '" target="_blank" rel="noopener">Get directions →</a></div>'
+        );
+    }
+    addDartmoorSettlementMarker("Peter Tavy",50.57905,-4.10017,"Village on Dartmoor’s western edge, close to White Tor and the River Tavy.");
+    addDartmoorSettlementMarker("Mary Tavy",50.59524,-4.11715,"Historic mining village on the western side of Dartmoor.");
+    addDartmoorSettlementMarker("Tavistock",50.5496,-4.1446,"Historic market town on Dartmoor’s western boundary.");
+    addDartmoorSettlementMarker("Horrabridge",50.51023,-4.09805,"Village beside the River Walkham on Dartmoor’s south-western edge.");
 
     addDartmoorDestinationMarker("Hare Tor",50.639683,-4.050914,"hare_tor","High granite summit above the Willsworthy moorland.");
     addDartmoorDestinationMarker("Doe Tor",50.644960,-4.060900,"doe_tor","Rocky summit near Lydford, close to the Willsworthy range.");
