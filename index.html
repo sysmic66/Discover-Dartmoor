@@ -16672,6 +16672,14 @@ function openCategory(category) {
                     </div>
                     <div id="plusItinerary" style="margin-top:20px;"></div>
                 </section>
+                <section style="background:white;border-radius:15px;padding:22px;margin-top:18px;box-shadow:0 4px 18px #1c352010;">
+                    <p style="color:#987344;font-weight:bold;letter-spacing:1px;margin:0;">PLUS DISCOVERY COLLECTION</p>
+                    <h2 style="color:#19382e;font-family:Georgia,serif;margin:8px 0;">Hidden Gems of Dartmoor</h2>
+                    <p style="color:#657168;line-height:1.55;">A hand-picked collection of quieter corners, tucked-away heritage and lesser-known viewpoints. These are existing places in the main guide, brought together here so you can discover them without creating duplicate listings.</p>
+                    <div id="plusHiddenGems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px;"></div>
+                    <a href="https://www.google.com/maps/dir/?api=1&origin=Shaugh+Bridge%2C+Dartmoor&destination=Higher+Uppacott%2C+Dartmoor&waypoints=Scorhill+Stone+Circle%2C+Dartmoor%7CGrey+Wethers+Stone+Circles%2C+Dartmoor%7CRippon+Tor%2C+Dartmoor%7CThe+Dewerstone%2C+Dartmoor" target="_blank" rel="noopener" style="display:inline-block;margin-top:17px;padding:12px 16px;background:#19382e;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold;">🗺️ View the hidden gems route map →</a>
+                    <p style="font-size:12px;color:#68766d;margin-bottom:0;">The route is a planning aid, not a recommended one-day itinerary. Check access, parking, weather and travel conditions before setting out.</p>
+                </section>
                 <section style="background:#f6f4ed;border-radius:15px;padding:22px;margin-top:18px;">
                     <h3 style="color:#19382e;margin-top:0;">More with Plus</h3>
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
@@ -16687,6 +16695,7 @@ function openCategory(category) {
         `;
         document.body.appendChild(page);
         renderPlusPlanner();
+        renderPlusHiddenGems();
         return;
     }
 
@@ -21898,6 +21907,43 @@ function renderPlusPlanner() {
         '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;">' +
         '<button onclick="clearPlusTrip()" style="padding:11px 15px;border:1px solid #b9b2a4;background:white;color:#5d625e;border-radius:8px;">Clear itinerary</button>' +
         '<button onclick="sharePlusTrip()" style="padding:11px 15px;border:0;background:#19382e;color:white;border-radius:8px;">Share itinerary</button></div>';
+}
+
+function renderPlusHiddenGems() {
+    const container = document.getElementById("plusHiddenGems");
+    if (!container) return;
+
+    // Curated references to existing place IDs: no duplicate place records are created.
+    const gems = [
+        { id: "shaughbridge", area: "Southern Dartmoor", reason: "A peaceful riverside meeting point with woodland paths and striking granite scenery.", nearby: "The Dewerstone and the Plym Valley" },
+        { id: "dewerstone", area: "Plym Valley", reason: "Dramatic granite outcrops rise above a wooded valley, with rewarding views for walkers.", nearby: "Shaugh Bridge and Cadover Bridge" },
+        { id: "higheruppacott", area: "Widecombe area", reason: "A rare traditional Dartmoor longhouse that offers a glimpse into the area's farming past. Access is by arranged visit, so check before travelling.", nearby: "Widecombe-in-the-Moor and Hound Tor" },
+        { id: "scorhill", area: "North-east Dartmoor", reason: "An atmospheric prehistoric stone circle set in open moorland, reached on foot over uneven ground.", nearby: "Gidleigh and the North Teign valley" },
+        { id: "greywethers", area: "Central Dartmoor", reason: "Two remarkable prehistoric stone circles in a remote, open moorland setting.", nearby: "Fernworthy and Postbridge" },
+        { id: "rippon", area: "Eastern Dartmoor", reason: "A quieter high point with wide views across the eastern moor and surrounding countryside.", nearby: "Haytor and Widecombe-in-the-Moor" }
+    ];
+
+    const escapeHtml = value => String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    container.innerHTML = gems.map(gem => {
+        const place = dartmoorPlaces[gem.id];
+        if (!place) return "";
+        const name = escapeHtml(place.name);
+        const image = place.image ? '<img src="' + escapeHtml(place.image) + '" alt="' + name + '" loading="lazy" style="width:100%;height:145px;object-fit:cover;display:block;">' : "";
+        const credit = place.credit ? '<p style="font-size:10px;color:#777;margin:8px 0 0;">' + escapeHtml(place.credit) + '</p>' : "";
+        const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place.name + ", Dartmoor, Devon");
+        return '<article style="border:1px solid #e8e4d9;border-radius:12px;overflow:hidden;background:#fff;">' +
+            image +
+            '<div style="padding:14px;">' +
+            '<p style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#987344;font-weight:bold;margin:0 0 6px;">' + escapeHtml(gem.area) + '</p>' +
+            '<h3 style="color:#19382e;margin:0 0 8px;font-family:Georgia,serif;">' + name + '</h3>' +
+            '<p style="font-size:14px;line-height:1.5;color:#53645a;">' + escapeHtml(gem.reason) + '</p>' +
+            '<p style="font-size:12px;color:#68766d;"><strong>Nearby:</strong> ' + escapeHtml(gem.nearby) + '</p>' +
+            '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">' +
+            '<button onclick="openAttraction(\'' + gem.id + '\')" style="border:0;background:#19382e;color:white;padding:9px 12px;border-radius:7px;font-weight:bold;">Place details</button>' +
+            '<a href="' + mapUrl + '" target="_blank" rel="noopener" style="align-self:center;color:#315a48;font-weight:bold;font-size:13px;">Directions →</a>' +
+            '</div>' + credit +
+            '</div></article>';
+    }).join("");
 }
 
 function addPlusStop() {
