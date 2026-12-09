@@ -15699,46 +15699,52 @@ openCategory = function(category) {
 
 
 <script>
-// Remember the scroll position of every in-app page before it is removed.
-// When that page is opened again, restore the previous position.
+// Save scroll positions as the user scrolls, then restore them whenever
+// an in-app page with the same heading is recreated.
 (() => {
-    const dartmoorPageScrollPositions = new Map();
+    const savedPositions = new Map();
 
-    function getDartmoorPageKey(page) {
-        const heading = page.querySelector("h1, h2, h3");
-        return heading
-            ? heading.textContent.trim().replace(/\s+/g, " ")
-            : page.id;
+    function pageKey(page) {
+        const heading = page.querySelector("h1, h2");
+        return heading ? heading.textContent.trim().replace(/\s+/g, " ") : "attraction";
     }
 
-    const dartmoorPageObserver = new MutationObserver(records => {
-        records.forEach(record => {
-            record.removedNodes.forEach(node => {
-                if (node.nodeType === 1 && node.id === "attraction") {
-                    const key = getDartmoorPageKey(node);
-                    dartmoorPageScrollPositions.set(key, node.scrollTop);
-                }
+    function trackPage(page) {
+        if (!page || page.id !== "attraction" || page.dataset.scrollTracked) return;
+        page.dataset.scrollTracked = "true";
+
+        const key = pageKey(page);
+        page.addEventListener("scroll", () => {
+            savedPositions.set(key, page.scrollTop);
+        }, { passive: true });
+
+        if (savedPositions.has(key)) {
+            const position = savedPositions.get(key);
+            page.scrollTop = position;
+            requestAnimationFrame(() => {
+                if (page.isConnected) page.scrollTop = position;
             });
-        });
+        }
+    }
 
-        records.forEach(record => {
-            record.addedNodes.forEach(node => {
-                if (node.nodeType !== 1 || node.id !== "attraction") return;
+    const originalAppendChild = Node.prototype.appendChild;
+    Node.prototype.appendChild = function(node) {
+        const result = originalAppendChild.call(this, node);
+        if (node && node.nodeType === 1 && node.id === "attraction") {
+            trackPage(node);
+        }
+        return result;
+    };
 
-                const key = getDartmoorPageKey(node);
-                if (!dartmoorPageScrollPositions.has(key)) return;
+    const originalRemove = Element.prototype.remove;
+    Element.prototype.remove = function() {
+        if (this.id === "attraction") {
+            savedPositions.set(pageKey(this), this.scrollTop);
+        }
+        return originalRemove.call(this);
+    };
 
-                const savedPosition = dartmoorPageScrollPositions.get(key);
-                node.scrollTop = savedPosition;
-
-                requestAnimationFrame(() => {
-                    if (node.isConnected) node.scrollTop = savedPosition;
-                });
-            });
-        });
-    });
-
-    dartmoorPageObserver.observe(document.body, { childList: true });
+    document.querySelectorAll("#attraction").forEach(trackPage);
 })();
 </script>
 
