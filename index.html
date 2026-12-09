@@ -16675,7 +16675,9 @@ function openCategory(category) {
                 <section style="background:white;border-radius:15px;padding:22px;margin-top:18px;box-shadow:0 4px 18px #1c352010;">
                     <p style="color:#987344;font-weight:bold;letter-spacing:1px;margin:0;">PLUS DISCOVERY COLLECTION</p>
                     <h2 style="color:#19382e;font-family:Georgia,serif;margin:8px 0;">Hidden Gems of Dartmoor</h2>
-                    <p style="color:#657168;line-height:1.55;">A hand-picked collection of quieter corners, tucked-away heritage and lesser-known viewpoints. These are existing places in the main guide, brought together here so you can discover them without creating duplicate listings.</p>
+                    <p style="color:#657168;line-height:1.55;">A hand-picked collection of quieter corners, tucked-away heritage and lesser-known viewpoints. Filter by the kind of discovery you fancy, open the full place guide or add a gem straight to your own adventure.</p>
+                    <label for="plusGemFilter" style="display:block;color:#19382e;font-weight:bold;margin:14px 0 7px;">Explore by type</label>
+                    <select id="plusGemFilter" onchange="renderPlusHiddenGems()" style="width:100%;max-width:360px;padding:11px;border:1px solid #d8d5ca;border-radius:8px;background:white;font:inherit;"><option value="all">All hidden gems</option><option value="quiet">Quiet corners & viewpoints</option><option value="heritage">Ancient places & heritage</option><option value="rivers">Rivers, woods & wildlife</option></select>
                     <div id="plusHiddenGems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px;"></div>
                     <a href="https://www.google.com/maps/dir/?api=1&origin=Shaugh+Bridge%2C+Dartmoor&destination=Higher+Uppacott%2C+Dartmoor&waypoints=Scorhill+Stone+Circle%2C+Dartmoor%7CGrey+Wethers+Stone+Circles%2C+Dartmoor%7CRippon+Tor%2C+Dartmoor%7CThe+Dewerstone%2C+Dartmoor" target="_blank" rel="noopener" style="display:inline-block;margin-top:17px;padding:12px 16px;background:#19382e;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold;">🗺️ View the hidden gems route map →</a>
                     <p style="font-size:12px;color:#68766d;margin-bottom:0;">The route is a planning aid, not a recommended one-day itinerary. Check access, parking, weather and travel conditions before setting out.</p>
@@ -21913,39 +21915,69 @@ function renderPlusHiddenGems() {
     const container = document.getElementById("plusHiddenGems");
     if (!container) return;
 
-    // Curated references to existing place IDs: no duplicate place records are created.
+    // Curated references to existing place IDs; the collection does not create duplicate place records.
     const gems = [
-        { id: "shaughbridge", area: "Southern Dartmoor", reason: "A peaceful riverside meeting point with woodland paths and striking granite scenery.", nearby: "The Dewerstone and the Plym Valley" },
-        { id: "dewerstone", area: "Plym Valley", reason: "Dramatic granite outcrops rise above a wooded valley, with rewarding views for walkers.", nearby: "Shaugh Bridge and Cadover Bridge" },
-        { id: "higheruppacott", area: "Widecombe area", reason: "A rare traditional Dartmoor longhouse that offers a glimpse into the area's farming past. Access is by arranged visit, so check before travelling.", nearby: "Widecombe-in-the-Moor and Hound Tor" },
-        { id: "scorhill", area: "North-east Dartmoor", reason: "An atmospheric prehistoric stone circle set in open moorland, reached on foot over uneven ground.", nearby: "Gidleigh and the North Teign valley" },
-        { id: "greywethers", area: "Central Dartmoor", reason: "Two remarkable prehistoric stone circles in a remote, open moorland setting.", nearby: "Fernworthy and Postbridge" },
-        { id: "rippon", area: "Eastern Dartmoor", reason: "A quieter high point with wide views across the eastern moor and surrounding countryside.", nearby: "Haytor and Widecombe-in-the-Moor" }
+        { id: "shaughbridge", area: "Southern Dartmoor", type: "rivers", reason: "A peaceful meeting of rivers beside ancient woodland, granite boulders and old industrial remains.", nearby: "The Dewerstone and the Plym Valley" },
+        { id: "dewerstone", area: "Plym Valley", type: "quiet", reason: "Dramatic granite outcrops rise above a wooded valley. The steep woodland paths reward walkers with striking views.", nearby: "Shaugh Bridge and Cadover Bridge" },
+        { id: "higheruppacott", area: "Widecombe area", type: "heritage", reason: "A rare traditional Dartmoor longhouse that offers a glimpse into the area's farming past. Visits are normally by pre-booked guided tour.", nearby: "Widecombe-in-the-Moor and Hound Tor" },
+        { id: "scorhill", area: "North-east Dartmoor", type: "heritage", reason: "An atmospheric prehistoric stone circle in a remote moorland setting. Reaching it involves rough, uneven open ground.", nearby: "Gidleigh and the North Teign valley" },
+        { id: "greywethers", area: "Central Dartmoor", type: "heritage", reason: "Two remarkable prehistoric stone circles in a remote setting high on the open moor. Best approached with reliable navigation.", nearby: "Fernworthy and Postbridge" },
+        { id: "rippon", area: "Eastern Dartmoor", type: "quiet", reason: "A quieter high point with wide views across the eastern moor, plus nearby Bronze Age remains.", nearby: "Haytor and Widecombe-in-the-Moor" },
+        { id: "grimspound", area: "B3212 / central moor", type: "heritage", reason: "A remarkable Bronze Age settlement enclosed by a stone wall, with the remains of ancient roundhouses. Access is across rough open moorland.", nearby: "Widecombe-in-the-Moor and Hameldown" },
+        { id: "belstonetor", area: "Northern Dartmoor", type: "quiet", reason: "A rocky summit above Belstone village with far-reaching views across the northern moor and surrounding countryside.", nearby: "Belstone village and Nine Stones" },
+        { id: "merrivale", area: "Western Dartmoor", type: "heritage", reason: "A fascinating prehistoric landscape of stone rows, standing stones and burial remains, often missed by visitors heading straight for the tors.", nearby: "Four Winds and Princetown" },
+        { id: "finglebridge", area: "North-east fringe", type: "rivers", reason: "A historic bridge in a beautiful wooded valley, with quieter paths and wildlife-rich riverside scenery beyond the main picnic spot.", nearby: "Fingle Woods and Castle Drogo" }
     ];
 
+    const filter = document.getElementById("plusGemFilter");
+    const selected = filter ? filter.value : "all";
+    const visibleGems = gems.filter(gem => selected === "all" || gem.type === selected);
     const escapeHtml = value => String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    container.innerHTML = gems.map(gem => {
+
+    container.innerHTML = visibleGems.map(gem => {
         const place = dartmoorPlaces[gem.id];
         if (!place) return "";
         const name = escapeHtml(place.name);
-        const image = place.image ? '<img src="' + escapeHtml(place.image) + '" alt="' + name + '" loading="lazy" style="width:100%;height:145px;object-fit:cover;display:block;">' : "";
-        const credit = place.credit ? '<p style="font-size:10px;color:#777;margin:8px 0 0;">' + escapeHtml(place.credit) + '</p>' : "";
+        const image = place.image ? '<img src="' + escapeHtml(place.image) + '" alt="' + name + '" loading="lazy" style="width:100%;height:155px;object-fit:cover;display:block;">' : "";
+        const credit = place.credit ? '<p style="font-size:10px;color:#777;margin:9px 0 0;">' + escapeHtml(place.credit) + '</p>' : "";
+        const access = place.visitorInfo && place.visitorInfo.access ? '<p style="font-size:12px;color:#68766d;line-height:1.45;"><strong>Access:</strong> ' + escapeHtml(place.visitorInfo.access) + '</p>' : "";
         const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place.name + ", Dartmoor, Devon");
-        return '<article style="border:1px solid #e8e4d9;border-radius:12px;overflow:hidden;background:#fff;">' +
+        const typeLabel = gem.type === "heritage" ? "HISTORY & HERITAGE" : gem.type === "rivers" ? "RIVERS & WOODLAND" : "QUIETER CORNERS";
+        return '<article style="border:1px solid #e8e4d9;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;">' +
             image +
-            '<div style="padding:14px;">' +
-            '<p style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#987344;font-weight:bold;margin:0 0 6px;">' + escapeHtml(gem.area) + '</p>' +
+            '<div style="padding:14px;display:flex;flex-direction:column;flex:1;">' +
+            '<p style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#987344;font-weight:bold;margin:0 0 6px;">' + typeLabel + ' · ' + escapeHtml(gem.area) + '</p>' +
             '<h3 style="color:#19382e;margin:0 0 8px;font-family:Georgia,serif;">' + name + '</h3>' +
             '<p style="font-size:14px;line-height:1.5;color:#53645a;">' + escapeHtml(gem.reason) + '</p>' +
             '<p style="font-size:12px;color:#68766d;"><strong>Nearby:</strong> ' + escapeHtml(gem.nearby) + '</p>' +
-            '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">' +
-            '<button onclick="openAttraction(\'' + gem.id + '\')" style="border:0;background:#19382e;color:white;padding:9px 12px;border-radius:7px;font-weight:bold;">Place details</button>' +
-            '<a href="' + mapUrl + '" target="_blank" rel="noopener" style="align-self:center;color:#315a48;font-weight:bold;font-size:13px;">Directions →</a>' +
+            access +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;">' +
+            '<button onclick="openAttraction(\'' + gem.id + '\')" style="border:0;background:#19382e;color:white;padding:9px 11px;border-radius:7px;font-weight:bold;">Place details</button>' +
+            '<button onclick="addPlusGemStop(\'' + gem.id + '\')" style="border:1px solid #c9a66b;background:#f8f3e8;color:#604b2e;padding:9px 11px;border-radius:7px;font-weight:bold;">＋ Add to adventure</button>' +
+            '<a href="' + mapUrl + '" target="_blank" rel="noopener" style="align-self:center;color:#315a48;font-weight:bold;font-size:12px;">Directions →</a>' +
             '</div>' + credit +
             '</div></article>';
     }).join("");
+
+    if (!visibleGems.length) {
+        container.innerHTML = '<p style="color:#68766d;">No gems in this group yet.</p>';
+    }
 }
 
+function addPlusGemStop(id) {
+    const place = dartmoorPlaces[id];
+    if (!place) return;
+    const trip = getPlusTrip();
+    if (trip.stops.some(stop => stop.id === id)) {
+        alert(place.name + " is already in your itinerary.");
+        return;
+    }
+    trip.stops.push({ id: id, note: "Discovered in Hidden Gems" });
+    savePlusTrip(trip);
+    renderPlusPlanner();
+    const planner = document.getElementById("plusItinerary");
+    if (planner) planner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
 function addPlusStop() {
     const select = document.getElementById("plusPlaceSelect");
     if (!select || !select.value) return;
