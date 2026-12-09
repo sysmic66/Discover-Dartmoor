@@ -16591,7 +16591,7 @@ if (category === "Wildlife") {
     let lastNearbyLocation = null;
     const getNearbyCategory = place => {
         const nearbyText = (place.name+" "+place.type+" "+place.description).toLowerCase();
-        if (/walking route start|walk|woodland|nature|reservoir|gorge|forest|waterfall|moorland/.test(nearbyText)) return "walks";
+        if (/walking route start|walk|woodland|nature|reservoir|gorge|forest|waterfall/.test(nearbyText)) return "walks";
         if (/car park|parking/.test(nearbyText)) return "parking";
         if (/visitor centre|visitor information|tourist information|information centre|toilets|public wc|ev charging|tramper hire/.test(nearbyText)) return "visitor";
         if (/clapper bridge|grimspound|stone circle|stone row|prehistoric|historic|heritage|ancient|medieval|mine|quarry|monument|viaduct|finch foundry|prison museum/.test(nearbyText)) return "heritage";
@@ -16611,7 +16611,9 @@ if (category === "Wildlife") {
             haytornationalparkvisitorcentre: "haytor",
             postbridgevisitorcentre: "postbridge",
             postbridgenationalparkvisitorcentre: "postbridge",
-            brentor: "brentor"
+            brentor: "brentor",
+            brentorandstmichaelschurch: "brentor",
+            sheepstorandstleonardschurch: "sheepstor"
         };
         if (nearbyDetailAliases[placeName] &&
             dartmoorPlaces[nearbyDetailAliases[placeName]]) {
