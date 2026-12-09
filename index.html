@@ -18271,8 +18271,8 @@ L.marker([50.52625, -3.85632])
         if (!(layer instanceof L.Marker) || !layer.getPopup()) return;
         const popupContent = layer.getPopup().getContent();
         const popupHtml = typeof popupContent === "string" ? popupContent : "";
-        const headingMatch = popupHtml.match(/<(?:b|strong)[^>]*>([\\s\\S]*?)<\\/(?:b|strong)>/i);
-        const rawHeading = headingMatch ? headingMatch[1] : popupHtml.replace(/<[^>]*>/g," ").split(/[.\\n]/)[0];
+        const headingMatch = popupHtml.match(/<(?:b|strong)[^>]*>([\s\S]*?)<\/(?:b|strong)>/i);
+        const rawHeading = headingMatch ? headingMatch[1] : popupHtml.replace(/<[^>]*>/g," ").split(/[.\n]/)[0];
         const markerKey = rawHeading.replace(/<[^>]*>/g," ").replace(/&[^;]+;/g," ").toLowerCase().replace(/[^a-z0-9]/g,"");
         if (markerKey && seenDartmoorMarkerNames.has(markerKey)) {
             map.removeLayer(layer);
