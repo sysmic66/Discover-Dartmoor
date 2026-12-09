@@ -17224,6 +17224,9 @@ L.marker([50.52625, -3.85632])
     addDartmoorDestinationMarker("Wheal Betsy",50.613054,-4.107209,"wheal_betsy","Historic mining site with a distinctive 19th-century engine house.");
     addDartmoorDestinationMarker("Foggintor Quarry",50.543457,-4.025204,"foggintor_quarry","Historic granite quarry and industrial heritage site near Princetown.");
     addDartmoorDestinationMarker("Down Tor Stone Circle",50.506060,-3.994103,"down_tor_stone_circle","Prehistoric stone circle and stone row on southern Dartmoor.");
+    addDartmoorDestinationMarker("Stalldown Stone Row",50.446878,-3.927788,"stalldown_stone_row","Bronze Age stone row and cairn circle on southern Dartmoor.");
+    addDartmoorDestinationMarker("Nun’s Cross",50.512607,-3.969259,"nuns_cross","Medieval granite wayside cross; a scheduled monument on the old abbey track.");
+    addDartmoorDestinationMarker("Ditsworthy Warren House",50.479170,-3.996942,"ditsworthy_warren_house","Historic warren keeper’s house. No vehicle access; the land around the house is closed to the public.");
 
 
 
@@ -17247,7 +17250,7 @@ L.marker([50.52625, -3.85632])
         // Give practical map facilities and parking their own clear categories first.
         if (/car park|parking/.test(markerName)) return "parking";
         if (/visitor centre|visitor information|tourist information|information centre|toilets|public wc|ev charging|tramper hire/.test(markerName)) return "visitor";
-        if (/clapper bridge|grimspound|stone circle|stone row|prehistoric|historic|heritage|ancient|medieval|mine|monument|viaduct|finch foundry|prison museum/.test(markerName)) return "heritage";
+        if (/clapper bridge|grimspound|stone circle|stone row|prehistoric|historic|heritage|ancient|medieval|mine|quarry|monument|viaduct|finch foundry|prison museum/.test(markerName)) return "heritage";
 
         // Woodland and riverside trail access points belong in walking areas.
         // Standalone reservoirs, waterfalls and gorge attractions remain in attractions.
