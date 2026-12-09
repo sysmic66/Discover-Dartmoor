@@ -13151,6 +13151,10 @@ function openReservoirLakesideWalks() {
     const walks = [
         {
             id: "fernworthy-reservoir-circular",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Fernworthy%20reservoir%20-%20geograph.org.uk%20-%20551184.jpg",
+            credit: "Photo: Mac Hawkins · Wikimedia Commons · CC BY-SA 2.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Fernworthy_reservoir_-_geograph.org.uk_-_551184.jpg",
             name: "Fernworthy Reservoir Circular",
             distance: "2.6 miles · 4.2 km",
             difficulty: "Easy to moderate",
@@ -13170,6 +13174,10 @@ function openReservoirLakesideWalks() {
         },
         {
             id: "venford-reservoir-circuit",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Low%20water%20in%20Venford%20Reservoir.jpg",
+            credit: "Photo: Nilfanion · Wikimedia Commons · CC BY-SA 3.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Low_water_in_Venford_Reservoir.jpg",
             name: "Venford Reservoir Waterside Walk",
             distance: "Just over 1 mile · about 1.6 km",
             difficulty: "Easy",
@@ -13188,6 +13196,10 @@ function openReservoirLakesideWalks() {
         },
         {
             id: "burrator-arboretum-circular",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Burrator%20reservoir%20Jan%202011.jpg",
+            credit: "Photo: Nilfanion · Wikimedia Commons · CC BY-SA 3.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Burrator_reservoir_Jan_2011.jpg",
             name: "Burrator Arboretum Nature Trail",
             distance: "0.5–0.6 miles · 0.8–1 km",
             difficulty: "Easy access",
@@ -13207,6 +13219,10 @@ function openReservoirLakesideWalks() {
         },
         {
             id: "shipley-bridge-avon-dam",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Avon%20Dam.JPG",
+            credit: "Photo: Chixoy · Wikimedia Commons · CC BY-SA 3.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Avon_Dam.JPG",
             name: "Shipley Bridge to Avon Dam",
             distance: "2.5 miles · 4 km one way",
             difficulty: "Easy access – route graded suitable for all",
@@ -13225,6 +13241,10 @@ function openReservoirLakesideWalks() {
         },
         {
             id: "fernworthy-winneys-down",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Fernworthy%20Stone%20Circle%20-%20geograph.org.uk%20-%20175416.jpg",
+            credit: "Photo: Dave Farmer · Wikimedia Commons · CC BY-SA 2.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Fernworthy_Stone_Circle_-_geograph.org.uk_-_175416.jpg",
             name: "Fernworthy Reservoir to Winney’s Down",
             distance: "7.5 miles · 12 km (shorter circular route)",
             time: "At least 6 hours",
@@ -13264,17 +13284,16 @@ function openReservoirLakesideWalks() {
         <button onclick="openCategory('Walking Routes')" style="padding:12px 20px;background:#19382e;color:white;border:0;border-radius:7px;">← Back to Walking Routes</button>
         <h2 style="color:#19382e;text-align:center;margin:25px 0 8px;">Reservoir & Lakeside Walks</h2>
         <p style="text-align:center;color:#666;max-width:700px;margin:0 auto 24px;line-height:1.6;">Waterside routes around Dartmoor, from short woodland circuits to longer valley walks. Distances and access notes are shown clearly on each guide.</p>
-        <div style="max-width:950px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px;">
+        <div style="max-width:850px;margin:25px auto;display:grid;gap:18px;">
             ${walks.map(w => `
-                <article style="background:white;border-radius:13px;overflow:hidden;border:1px solid #e8e4d9;display:flex;flex-direction:column;height:100%;">
-                    <div style="height:105px;min-height:105px;background:linear-gradient(135deg,#19382e,#547c6a);display:flex;align-items:center;justify-content:center;font-size:42px;">🏞️</div>
-                    <div style="padding:17px;display:flex;flex-direction:column;flex:1;">
-                        <h3 style="color:#19382e;margin:0 0 9px;">${w.name}</h3>
-                        <p style="color:#987344;font-weight:bold;margin:0 0 8px;">${w.distance}</p>
-                        <p style="color:#666;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 14px;">${w.description}</p>
-                        <button onclick="openReservoirWalkGuide('${w.id}')" style="background:#987344;color:white;padding:11px 16px;border:0;border-radius:7px;font-weight:bold;margin-top:auto;align-self:flex-start;">VIEW WALK GUIDE →</button>
-                    </div>
-                </article>`).join("")}
+                <div style="background:white;padding:20px;border-radius:12px;">
+                    ${w.image ? `<img src="${w.image}" alt="${w.name}" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px;margin-bottom:8px;">` : ''}
+                    ${w.credit ? `<p style="color:#777;font-size:11px;margin-top:0;">${w.credit} · <a href="${w.licenseUrl}" target="_blank" rel="noopener">Licence</a></p>` : ''}
+                    <h3 style="color:#19382e;margin:0 0 8px;">${w.name}</h3>
+                    <p style="color:#987344;font-weight:bold;">${w.distance} · ${w.difficulty}</p>
+                    <p style="color:#555;line-height:1.6;">${w.description}</p>
+                    <button onclick="openReservoirWalkGuide('${w.id}')" style="display:inline-block;background:#987344;color:white;padding:12px 18px;border:0;border-radius:7px;margin-top:10px;font-weight:bold;">View Walk Guide →</button>
+                </div>`).join('')}
         </div>
         <p style="max-width:900px;margin:22px auto;color:#777;font-size:12px;line-height:1.5;">Route details are based on the linked sources. Always check local access notices, weather and current path conditions before setting out.</p>
     `;
