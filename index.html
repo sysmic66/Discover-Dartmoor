@@ -8776,7 +8776,8 @@ ${category === "Birds" ? `
     </div>
 
     <div onclick="openBirdDetails('raven')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Heinola%20-%20Common%20Raven.jpg" alt="Raven" style="width:100%;height:190px;object-fit:cover;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Corvus_corax.jpg" alt="Raven" style="width:100%;height:190px;object-fit:cover;">
+      <p style="font-size:10px;color:#777;margin:4px 12px 0;">Photo: Juan Lacruz · <a href="https://commons.wikimedia.org/wiki/File:Corvus_corax.jpg" target="_blank" style="color:#777;">Wikimedia Commons</a></p>
       <div style="padding:15px;">
         <h3 style="color:#19382e;">Raven</h3>
         <p style="color:#666;">A large, intelligent black bird often seen soaring above Dartmoor's tors and valleys.</p>
@@ -8852,7 +8853,8 @@ ${category === "Birds" ? `
 
 
     <div onclick="openBirdDetails('great-tit')" style="background:white;border-radius:12px;overflow:hidden;cursor:pointer;">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Great%20Tit%20Gr%C3%B6nvold.jpg" alt="Great Tit" style="width:100%;height:190px;object-fit:cover;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Great_tit_-_Parus_major.jpg" alt="Great Tit" style="width:100%;height:190px;object-fit:cover;">
+      <p style="font-size:10px;color:#777;margin:4px 12px 0;">Photo: Francis Franklin · <a href="https://commons.wikimedia.org/wiki/File:Great_tit_-_Parus_major.jpg" target="_blank" style="color:#777;">Wikimedia Commons</a></p>
       <div style="padding:15px;">
         <h3 style="color:#19382e;">Great Tit</h3>
         <p style="color:#666;">The largest British tit, with a distinctive black head and bold yellow underside.</p>
@@ -10377,18 +10379,19 @@ function openBirdDetails(id) {
 
         "raven": {
             name: "Raven",
-            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Heinola%20-%20Common%20Raven.jpg",
-            photoCredit: "Observe from a distance and never approach a nest.",
-            photoLink: "Tiia Monto",
-            licenseName: "https://commons.wikimedia.org/wiki/File:Heinola_-_Common_Raven.jpg",
-            licenseUrl: "CC BY-SA 3.0",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Corvus_corax.jpg",
+            photoCredit: "Juan Lacruz",
+            licenseName: "CC BY-SA 3.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Corvus_corax.jpg",
+
             description: "A large, intelligent black bird often seen soaring above Dartmoor's tors and valleys.",
             identify: "A very large black bird with a heavy bill, shaggy throat feathers and wedge-shaped tail.",
             habitat: "Rocky tors, cliffs, wooded valleys, open moorland and farmland.",
             where: "Look and listen around rocky outcrops and high open ground for pairs soaring overhead.",
             season: "Present throughout the year; pairs display and nest in late winter and spring.",
             facts: ["Ravens are highly intelligent and can perform impressive aerial rolls."],
-            advice: "https://creativecommons.org/licenses/by-sa/3.0/"
+            advice: "Watch from a distance and never approach a nest."
         },
 
         "kestrel": {
@@ -10511,7 +10514,11 @@ function openBirdDetails(id) {
 
         "great-tit": {
             name: "Great Tit",
-            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Great%20Tit%20Gr%C3%B6nvold.jpg",
+            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Great_tit_-_Parus_major.jpg",
+            photoCredit: "Francis Franklin",
+            licenseName: "CC BY-SA 4.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Great_tit_-_Parus_major.jpg",
             description: "The great tit is a common woodland and garden bird found across Dartmoor. Its clear, repeated song is often heard from trees and hedgerows.",
             identify: "A fairly large tit with a black head, white cheeks, olive-green back and yellow underside crossed by a dark stripe.",
             habitat: "Woodland, hedgerows, orchards, gardens and parks.",
@@ -10522,7 +10529,7 @@ function openBirdDetails(id) {
                 "Its song has several variations and is often described as a repeated two-syllable phrase.",
                 "It nests in tree holes and nest boxes."
             ],
-            advice: "Keep away from nest holes and boxes during the breeding season."
+            advice: "Watch from a distance and never approach a nest."
         },
 
 
