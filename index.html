@@ -17010,6 +17010,22 @@ if (category === "Wildlife") {
         {name:"Fingle Woods",type:"Nature & walking",lat:50.6964,lng:-3.7541,description:"Extensive woodland on the steep Teign Gorge slopes, with waymarked trails and riverside access."},
         {name:"East Okement Valley",type:"Nature & walking",lat:50.69377027,lng:-3.97659232,description:"Remote river valley on northern Dartmoor; parts lie within the Okehampton military training area, so check access and firing times."},
         {name:"West Okement Valley",type:"Nature & walking",lat:50.69023466,lng:-4.03927876,description:"Wild river valley below High Willhays and Meldon; check military range access before walking on the high moor."},
+        {name:"Buckland Monachorum",type:"Village",lat:50.4937,lng:-4.1012,description:"Historic village on Dartmoor's western edge, close to Buckland Abbey and the River Tavy."},
+        {name:"Ashburton",type:"Town",lat:50.5158,lng:-3.7557,description:"Historic market town on the southern edge of Dartmoor, with independent shops and heritage streets."},
+        {name:"Buckfastleigh",type:"Town",lat:50.4815,lng:-3.7780,description:"Historic town at the southern gateway to Dartmoor, home to Buckfast Abbey and South Devon Railway."},
+        {name:"Bovey Tracey",type:"Town",lat:50.5929,lng:-3.6750,description:"Market town on Dartmoor's eastern edge, known as the gateway to the moor."},
+        {name:"Lustleigh",type:"Village",lat:50.6190,lng:-3.7170,description:"Traditional village on the eastern edge of Dartmoor, with access to Lustleigh Cleave."},
+        {name:"Holne",type:"Village",lat:50.5252,lng:-3.8195,description:"Small moorland village above the River Dart, with historic church and walking routes."},
+        {name:"South Zeal",type:"Village",lat:50.7180,lng:-3.9150,description:"Historic village on the northern edge of Dartmoor, close to the Tarka Trail and moorland paths."},
+        {name:"Belstone",type:"Village",lat:50.7120,lng:-3.9700,description:"Moorland village beneath Belstone Common and the northern Dartmoor tors."},
+        {name:"Gidleigh",type:"Village",lat:50.6870,lng:-3.8510,description:"Quiet Dartmoor village near the North Teign valley and Gidleigh Park."},
+        {name:"Throwleigh",type:"Village",lat:50.6990,lng:-3.8660,description:"Small village on Dartmoor's north-eastern fringe, surrounded by lanes and moorland scenery."},
+        {name:"Ponsworthy",type:"Village",lat:50.5570,lng:-3.8370,description:"Picturesque hamlet in the Dart valley, with traditional stone buildings and river walks."},
+        {name:"Lydford",type:"Village",lat:50.6470,lng:-4.1020,description:"Historic village on Dartmoor's western edge, near Lydford Gorge and castle."},
+        {name:"Sourton",type:"Village",lat:50.6880,lng:-4.1050,description:"Village on Dartmoor's north-western edge, close to the Granite Way and Meldon."},
+        {name:"South Brent",type:"Town",lat:50.4260,lng:-3.8330,description:"Market town at the southern edge of Dartmoor, beneath the southern moor."},
+        {name:"Cornwood",type:"Village",lat:50.4320,lng:-3.9410,description:"Village on Dartmoor's south-western fringe, with access to wooded valleys and moorland."},
+        {name:"Shaugh Prior",type:"Village",lat:50.4540,lng:-4.0300,description:"Village on the south-western edge of Dartmoor, near the Plym valley and historic woodland."}
         {name:"Princetown",type:"Village",lat:50.5432,lng:-3.9887,description:"Dartmoor village with the National Park Visitor Centre, shops and the Dartmoor Prison Museum."},
         {name:"Two Bridges",type:"Landmark",lat:50.5597,lng:-3.9862,description:"Historic river crossing and popular starting point for walks across the central moor."},
         {name:"Lustleigh Cleave",type:"Nature & walking",lat:50.6150,lng:-3.7180,description:"Steep wooded valley and granite-edge landscape above the village of Lustleigh, with public footpaths."},
@@ -18074,6 +18090,22 @@ L.marker([50.52625, -3.85632])
         L.marker([place.lat,place.lng]).addTo(map).bindPopup(
             '<strong>' + place.name + '</strong><br>' + place.description +
             '<br><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + " Dartmoor Devon") + '" target="_blank" rel="noopener">Get directions →</a>'
+        );
+    });
+
+    // Additional southern, eastern and northern gateway villages for map browsing.
+    [
+        {name:"South Zeal",lat:50.7180,lng:-3.9150,description:"Historic village on Dartmoor's northern edge."},
+        {name:"Gidleigh",lat:50.6870,lng:-3.8510,description:"Village near the North Teign valley."},
+        {name:"Throwleigh",lat:50.6990,lng:-3.8660,description:"Village on Dartmoor's north-eastern fringe."},
+        {name:"Ponsworthy",lat:50.5570,lng:-3.8370,description:"Historic hamlet in the Dart valley."},
+        {name:"South Brent",lat:50.4260,lng:-3.8330,description:"Town on Dartmoor's southern edge."},
+        {name:"Cornwood",lat:50.4320,lng:-3.9410,description:"Village on Dartmoor's south-western fringe."},
+        {name:"Shaugh Prior",lat:50.4540,lng:-4.0300,description:"Village near the Plym valley."}
+    ].forEach(function(place) {
+        L.marker([place.lat,place.lng]).addTo(map).bindPopup(
+            '<strong>' + place.name + '</strong><br>' + place.description +
+            '<br><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + " Devon") + '" target="_blank" rel="noopener">Get directions →</a>'
         );
     });
 
