@@ -17210,10 +17210,12 @@ if (category === "Wildlife") {
     let lastNearbyLocation = null;
     const getNearbyCategory = place => {
         const nearbyText = (place.name+" "+place.type+" "+place.description).toLowerCase();
-        if (/walking route start|walk|woodland|nature|reservoir|gorge|forest|waterfall/.test(nearbyText)) return "walks";
+        // Keep Nearby classification in the same priority order as the main map.
+        if (/walking route start/.test(nearbyText)) return "walks";
         if (/car park|parking/.test(nearbyText)) return "parking";
         if (/visitor centre|visitor information|tourist information|information centre|toilets|public wc|ev charging|tramper hire/.test(nearbyText)) return "visitor";
         if (/clapper bridge|grimspound|stone circle|stone row|prehistoric|historic|heritage|ancient|medieval|mine|quarry|monument|viaduct|finch foundry|prison museum/.test(nearbyText)) return "heritage";
+        if (/bellever forest|wistman|dewerstone|spitchwick|bovey valley woods|dunsford nature reserve|fingle woods|okement valley|lustleigh cleave|two bridges/.test(nearbyText)) return "walks";
         return "attractions";
     };
 
@@ -18264,10 +18266,22 @@ L.marker([50.52625, -3.85632])
     });
 
     const dartmoorFilterMarkers = [];
+    const seenDartmoorMarkerNames = new Set();
     map.eachLayer(function(layer) {
-        if (layer instanceof L.Marker && layer.getPopup()) dartmoorFilterMarkers.push(layer);
+        if (!(layer instanceof L.Marker) || !layer.getPopup()) return;
+        const popupContent = layer.getPopup().getContent();
+        const popupHtml = typeof popupContent === "string" ? popupContent : "";
+        const headingMatch = popupHtml.match(/<(?:b|strong)[^>]*>([\\s\\S]*?)<\\/(?:b|strong)>/i);
+        const rawHeading = headingMatch ? headingMatch[1] : popupHtml.replace(/<[^>]*>/g," ").split(/[.\\n]/)[0];
+        const markerKey = rawHeading.replace(/<[^>]*>/g," ").replace(/&[^;]+;/g," ").toLowerCase().replace(/[^a-z0-9]/g,"");
+        if (markerKey && seenDartmoorMarkerNames.has(markerKey)) {
+            map.removeLayer(layer);
+            return;
+        }
+        if (markerKey) seenDartmoorMarkerNames.add(markerKey);
+        dartmoorFilterMarkers.push(layer);
     });
-    // Keep a reference so nearby search can temporarily hide these default browse pins.
+    // Keep one browse pin per named place so filters and nearby mode never show duplicates.
     window.dartmoorBaseMapMarkers = dartmoorFilterMarkers;
 
     function getDartmoorMarkerCategory(layer) {
