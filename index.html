@@ -16945,6 +16945,30 @@ L.marker([50.52625, -3.85632])
         return "attractions";
     }
 
+    // Give every map category its own clear, consistent marker icon.
+    function getDartmoorCategoryIcon(category) {
+        const styles = {
+            attractions:{emoji:"📍",background:"#19382e",label:"Attraction"},
+            walks:{emoji:"🥾",background:"#c9a66b",label:"Walking route"},
+            parking:{emoji:"🅿️",background:"#4779a8",label:"Car park"},
+            heritage:{emoji:"🏛️",background:"#987344",label:"Heritage site"},
+            visitor:{emoji:"ℹ️",background:"#477f78",label:"Visitor facility"}
+        };
+        const style = styles[category] || styles.attractions;
+        return L.divIcon({
+            className:"dartmoor-category-map-icon",
+            html:'<div role="img" aria-label="'+style.label+'" title="'+style.label+'" style="width:32px;height:32px;border-radius:50%;background:'+style.background+';border:2px solid white;box-shadow:0 1px 6px #555;display:flex;align-items:center;justify-content:center;font-size:17px;">'+style.emoji+'</div>',
+            iconSize:[36,36],
+            iconAnchor:[18,18],
+            popupAnchor:[0,-17]
+        });
+    }
+
+    // Apply category icons to all existing markers, including the walking-start pins.
+    dartmoorFilterMarkers.forEach(function(layer) {
+        layer.setIcon(getDartmoorCategoryIcon(getDartmoorMarkerCategory(layer)));
+    });
+
     window.filterDartmoorMapMarkers = function(category) {
         let shown = 0;
         dartmoorFilterMarkers.forEach(function(layer) {
