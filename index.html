@@ -16610,6 +16610,19 @@ function openWalkCategoryComingSoon(categoryName, description) {
 }
 function openCategory(category) {
 
+    // The bottom Map tab opens the existing Maps & Nearby experience.
+    if (category === "Map") category = "Maps and Nearby";
+
+    // Keep the bottom navigation highlight in step with the selected section.
+    document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+    const navLabels = { "Explore": "Explore", "Maps and Nearby": "Map", "Favourites": "Favourites" };
+    const activeLabel = navLabels[category];
+    if (activeLabel) {
+        document.querySelectorAll(".nav-item").forEach(item => {
+            if (item.textContent.trim().endsWith(activeLabel)) item.classList.add("active");
+        });
+    }
+
     document.getElementById("attraction")?.remove();
 
     const page = document.createElement("section");
@@ -16625,8 +16638,43 @@ function openCategory(category) {
     `;
 
     const favourites = getFavourites();
-  
-    
+
+    // Explore is a proper category directory, linking into the existing sections.
+    if (category === "Explore") {
+        const exploreCategories = [
+            { name: "Places to Visit", description: "Discover tors, villages, beauty spots and hidden gems.", icon: "📍" },
+            { name: "Walking Routes", description: "Find walks, trails and routes across Dartmoor.", icon: "🥾" },
+            { name: "Wildlife", description: "Explore Dartmoor's animals, birds, plants and habitats.", icon: "🦉" },
+            { name: "Food and Drink", description: "Find pubs, cafés, restaurants and local food.", icon: "🍽️" },
+            { name: "History and Heritage", description: "Discover ancient sites, mining heritage and local history.", icon: "🏛️" },
+            { name: "Maps and Nearby", description: "Open the interactive map, filters and nearby search.", icon: "🗺️" }
+        ];
+        page.innerHTML = `
+            <button onclick="document.getElementById('attraction').remove()"
+                style="padding:12px 20px;background:#19382e;color:white;border:0;border-radius:7px;">
+                ← Back to Home
+            </button>
+            <div style="max-width:1000px;margin:25px auto;">
+                <p style="color:#987344;font-weight:bold;letter-spacing:2px;text-align:center;">DISCOVER MORE</p>
+                <h1 style="font-family:Georgia,serif;color:#19382e;text-align:center;">Explore Dartmoor</h1>
+                <p style="color:#666;text-align:center;line-height:1.6;">Choose what you'd like to discover. Each section opens its own collection of Dartmoor places and experiences.</p>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:25px;">
+                    ${exploreCategories.map(item => `
+                        <button onclick="openCategory('${item.name}')"
+                            style="text-align:left;background:white;border:0;border-radius:12px;padding:22px;box-shadow:0 4px 18px #1c352010;cursor:pointer;color:#19382e;min-height:145px;">
+                            <span style="font-size:27px;">${item.icon}</span>
+                            <h3 style="font-family:Georgia,serif;margin:12px 0 7px;">${item.name}</h3>
+                            <p style="color:#68766d;line-height:1.5;margin:0;font-size:14px;">${item.description}</p>
+                            <span style="display:inline-block;margin-top:14px;color:#987344;font-weight:bold;font-size:12px;">EXPLORE →</span>
+                        </button>
+                    `).join("")}
+                </div>
+            </div>
+        `;
+        document.body.appendChild(page);
+        return;
+    }
+
 if (category === "Wildlife") {
     page.innerHTML = `
         <button onclick="document.getElementById('attraction').remove()"
