@@ -16301,6 +16301,10 @@ if (category === "Wildlife") {
                 <option value="heritage">Heritage sites</option>
                 <option value="visitor">Visitor facilities</option>
             </select>
+            <label for="nearbyPlaceSearch" style="display:block;color:#19382e;font-weight:bold;font-size:13px;margin:0 0 6px;">Or search by place name</label>
+            <input id="nearbyPlaceSearch" type="search" placeholder="e.g. Haytor, Castle Drogo or Fingle Bridge"
+                oninput="updateNearbyCategory()"
+                style="width:100%;max-width:360px;box-sizing:border-box;padding:12px;border:1px solid #d5d0c2;border-radius:8px;background:white;color:#19382e;margin-bottom:12px;">
             <br>
             <button onclick="findNearbyDartmoorPlaces()"
                 style="padding:12px 18px;background:#19382e;color:white;
@@ -16381,6 +16385,8 @@ if (category === "Wildlife") {
         // Reset the nearby category selector and remove the nearby results list.
         const categorySelect = document.getElementById("nearbyCategoryFilter");
         if (categorySelect) categorySelect.value = "all";
+        const placeSearch = document.getElementById("nearbyPlaceSearch");
+        if (placeSearch) placeSearch.value = "";
 
         const list = document.getElementById("nearbyPlacesList");
         const status = document.getElementById("nearbyStatus");
@@ -16411,9 +16417,13 @@ if (category === "Wildlife") {
             return 3958.8 * 2 * Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
         };
         const selectedCategory = document.getElementById('nearbyCategoryFilter')?.value || "all";
-        const matchingPlaces = dartmoorNearbyPlaces.filter(place =>
-            selectedCategory === "all" || getNearbyCategory(place) === selectedCategory
-        );
+        const placeQuery = (document.getElementById('nearbyPlaceSearch')?.value || "").trim().toLowerCase();
+        const matchingPlaces = dartmoorNearbyPlaces.filter(place => {
+            const matchesCategory = selectedCategory === "all" || getNearbyCategory(place) === selectedCategory;
+            const searchableText = (place.name+" "+place.type+" "+place.description).toLowerCase();
+            const matchesName = !placeQuery || searchableText.includes(placeQuery);
+            return matchesCategory && matchesName;
+        });
         const nearest = matchingPlaces.map(place => ({
             ...place,distance:distanceMiles(userLat,userLng,place.lat,place.lng)
         })).sort((a,b)=>a.distance-b.distance).slice(0,8);
@@ -16421,9 +16431,10 @@ if (category === "Wildlife") {
         const status = document.getElementById('nearbyStatus');
         if (!list || !status) return;
         const categoryLabel = selectedCategory === "all" ? "listed places" : document.getElementById('nearbyCategoryFilter').selectedOptions[0].text.toLowerCase();
+        const searchLabel = placeQuery ? ' matching "'+placeQuery+'"' : "";
         status.textContent = nearest.length
-            ? "Showing "+nearest.length+" closest "+categoryLabel+" on the map, ordered by straight-line distance. Travel distances may differ."
-            : "No listed places found in this category.";
+            ? "Showing "+nearest.length+" closest "+categoryLabel+searchLabel+" on the map, ordered by straight-line distance. Travel distances may differ."
+            : "No listed places match this name and category. Try a shorter search or choose All categories.";
 
         // Plot the same eight nearby results on the main map using its five marker styles.
         const nearbyMap = window.dartmoorMapInstance;
