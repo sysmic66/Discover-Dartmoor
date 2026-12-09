@@ -349,6 +349,25 @@ footer strong {
     z-index: 2;
 }
 
+
+.dartmoor-map-filter {
+    padding: 10px 13px;
+    background: #e7e4d9;
+    color: #19382e;
+    border: 1px solid #d5d0c2;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.dartmoor-map-filter.active {
+    background: #19382e;
+    color: #fff;
+    border-color: #19382e;
+}
+.dartmoor-map-filter:focus-visible {
+    outline: 3px solid #c9a66b;
+    outline-offset: 2px;
+}
 </style>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -16217,14 +16236,12 @@ if (category === "Wildlife") {
             background:#f6f4ed;border-radius:12px;">
             <h3 style="color:#19382e;margin:0 0 10px;">Filter map places</h3>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button onclick="filterDartmoorMapMarkers('all')" style="padding:10px 13px;background:#19382e;color:white;border:0;border-radius:7px;">All places</button>
-                <button onclick="filterDartmoorMapMarkers('attractions')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Attractions</button>
-                <button onclick="filterDartmoorMapMarkers('parking')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Car parks</button>
-                <button onclick="filterDartmoorMapMarkers('visitor')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Visitor information</button>
-                <button onclick="filterDartmoorMapMarkers('heritage')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Heritage</button>
-                <button onclick="filterDartmoorMapMarkers('nature')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Nature & views</button>
-                <button onclick="filterDartmoorMapMarkers('villages')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Villages</button>
-                <button onclick="filterDartmoorMapMarkers('landmarks')" style="padding:10px 13px;background:#315a48;color:white;border:0;border-radius:7px;">Tors & landmarks</button>
+                <button class="dartmoor-map-filter active" data-filter="all" onclick="filterDartmoorMapMarkers('all')">All places</button>
+                <button class="dartmoor-map-filter" data-filter="attractions" onclick="filterDartmoorMapMarkers('attractions')">Attractions</button>
+                <button class="dartmoor-map-filter" data-filter="walks" onclick="filterDartmoorMapMarkers('walks')">Walking areas</button>
+                <button class="dartmoor-map-filter" data-filter="parking" onclick="filterDartmoorMapMarkers('parking')">Car parks</button>
+                <button class="dartmoor-map-filter" data-filter="heritage" onclick="filterDartmoorMapMarkers('heritage')">Heritage sites</button>
+                <button class="dartmoor-map-filter" data-filter="visitor" onclick="filterDartmoorMapMarkers('visitor')">Visitor facilities</button>
             </div>
             <p id="dartmoorMapFilterStatus" style="font-size:12px;color:#666;margin:10px 0 0;">
                 Showing all mapped places.
@@ -16865,24 +16882,29 @@ L.marker([50.52625, -3.85632])
         if (layer instanceof L.Marker && layer.getPopup()) dartmoorFilterMarkers.push(layer);
     });
 
+    function getDartmoorMarkerCategory(layer) {
+        const popupContent = layer.getPopup().getContent();
+        const popupText = (typeof popupContent === "string"
+            ? popupContent
+            : (popupContent && popupContent.textContent) || "").toLowerCase();
+        const markerName = popupText.replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim();
+
+        // Give practical map facilities and parking their own clear categories first.
+        if (/car park|parking/.test(markerName)) return "parking";
+        if (/visitor centre|visitor information|tourist information|information centre|toilets|public wc|ev charging|tramper hire/.test(markerName)) return "visitor";
+        if (/clapper bridge|grimspound|stone circle|stone row|prehistoric|historic|heritage|ancient|medieval|mine|monument|viaduct|finch foundry|prison museum/.test(markerName)) return "heritage";
+
+        // Existing mapped woodland, river and reservoir access points used by walkers.
+        if (/bellever forest|wistman|burrator|venford reservoir|meldon reservoir|dartmeet|fingle bridge|shaugh bridge|dewerstone|spitchwick|becky falls|lydford gorge/.test(markerName)) return "walks";
+
+        return "attractions";
+    }
+
     window.filterDartmoorMapMarkers = function(category) {
         let shown = 0;
         dartmoorFilterMarkers.forEach(function(layer) {
-            const popupContent = layer.getPopup().getContent();
-            const popupText = (typeof popupContent === "string"
-                ? popupContent
-                : (popupContent && popupContent.textContent) || "").toLowerCase();
-
-            let matches = category === "all";
-            if (category === "parking") matches = /car park|parking/.test(popupText);
-            if (category === "visitor") matches = /visitor centre|visitor information|tourist information/.test(popupText);
-            if (category === "heritage") matches = /clapper|historic|heritage|stone circle|stone row|ancient|mine|medieval|monument|bridge/.test(popupText);
-            if (category === "nature") matches = /reservoir|forest|wood|waterfall|gorge|moorland|river|nature|scenic/.test(popupText);
-            if (category === "villages") matches = /widecombe-in-the-moor|widecombe/.test(popupText);
-            if (category === "landmarks") matches = /haytor rocks|hound tor|bowerman|brentor|dartmeet|fingle bridge|belstone tor|yes tor|rippon tor|dewerstone|shaugh bridge|spitchwick/.test(popupText);
-            if (category === "attractions") {
-                matches = /castle drogo|becky falls|buckfast abbey|okehampton castle/.test(popupText);
-            }
+            const markerCategory = getDartmoorMarkerCategory(layer);
+            const matches = category === "all" || markerCategory === category;
 
             if (matches) {
                 if (!map.hasLayer(layer)) layer.addTo(map);
@@ -16891,17 +16913,22 @@ L.marker([50.52625, -3.85632])
                 map.removeLayer(layer);
             }
         });
+
+        document.querySelectorAll(".dartmoor-map-filter").forEach(function(button) {
+            const active = button.dataset.filter === category;
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+
         const status = document.getElementById("dartmoorMapFilterStatus");
         if (status) {
             const labels = {
-                all:"all mapped places",
-                attractions:"attractions and landmarks",
+                all:"mapped places",
+                attractions:"attractions",
+                walks:"walking areas and trail access points",
                 parking:"car parks",
-                visitor:"visitor information points",
-                heritage:"heritage locations",
-                nature:"nature and scenic locations",
-                villages:"villages",
-                landmarks:"tors and landmarks"
+                heritage:"heritage sites",
+                visitor:"visitor facilities"
             };
             status.textContent = "Showing " + shown + " " + (labels[category] || "mapped places") + ".";
         }
