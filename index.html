@@ -17180,6 +17180,29 @@ L.marker([50.52625, -3.85632])
             .bindPopup('<div style="min-width:190px;"><strong style="color:#19382e;">🥾 '+walk.name+'</strong><br><span style="color:#987344;font-size:12px;">WALKING ROUTE START</span><br><strong>Start:</strong> '+walk.start+'<br>'+walk.detail+'<br><button onclick="'+(walk.routeId ? 'openEasyAccessibleWalks(\''+walk.routeId+'\')' : 'openCategory(\'Walking Routes\')')+'" style="margin-top:9px;background:#19382e;color:white;padding:8px 12px;border:0;border-radius:6px;">'+(walk.routeId ? 'Open this walk' : 'Browse walking routes')+'</button></div>');
     });
 
+
+    // Additional destination pins from the Places to Visit collection.
+    // Coordinates checked against the Dartmoor tor location index.
+    function addDartmoorDestinationMarker(name, lat, lng, detailId, description) {
+        L.marker([lat,lng]).addTo(map).bindPopup(
+            '<div style="min-width:180px;"><strong>' + name +
+            '</strong><br>' + description +
+            '<br><button onclick="openAttraction(\'' + detailId +
+            '\')" style="margin-top:9px;background:#19382e;color:white;padding:8px 12px;border:0;border-radius:6px;">View destination</button></div>'
+        );
+    }
+
+    addDartmoorDestinationMarker("Bellever Tor",50.5719313092,-3.9153861380,"bellevertor","Granite tor above Bellever Forest.");
+    addDartmoorDestinationMarker("Cox Tor",50.5668168257,-4.0760228507,"cox_tor","Western Dartmoor tor with wide moorland views.");
+    addDartmoorDestinationMarker("Great Staple Tor",50.5655039412,-4.0600397788,"great_staple_tor","Granite outcrop on the Merrivale range.");
+    addDartmoorDestinationMarker("Great Mis Tor",50.5740884202,-4.0321671337,"great_mis_tor","Prominent granite tor on the high moor.");
+    addDartmoorDestinationMarker("Leather Tor",50.5282653283,-4.0139734125,"leather_tor","Granite tor overlooking the Burrator area.");
+    addDartmoorDestinationMarker("Sharpitor",50.5146987204,-4.0338467052,"sharpitor","Rocky viewpoint above Burrator Reservoir.");
+    addDartmoorDestinationMarker("Combestone Tor",50.5308103261,-3.8779128340,"combestone_tor","Granite tor above the Dart valley.");
+    addDartmoorDestinationMarker("King's Tor",50.5460800463,-4.0394315725,"kings_tor","Granite tor near the old Princetown railway.");
+    addDartmoorDestinationMarker("South Hessary Tor",50.545,-3.991,"south_hessary_tor","High moorland tor above Princetown.");
+    addDartmoorDestinationMarker("High Willhays",50.6852596132,-4.0111313840,"high_willhays","The highest point on Dartmoor.");
+
     const dartmoorFilterMarkers = [];
     map.eachLayer(function(layer) {
         if (layer instanceof L.Marker && layer.getPopup()) dartmoorFilterMarkers.push(layer);
