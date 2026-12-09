@@ -13368,6 +13368,126 @@ function openLongDistanceWalks() {
     });
 }
 
+
+function openVillageTownWalks() {
+    const sourceBase = "https://www.dartmoor.gov.uk/enjoy-dartmoor/outdoor-activities/walking/walking-routes/";
+    const walks = [
+        {
+            id:"ilsington-village-circular", name:"Ilsington Village & Green Lanes",
+            image:"https://www.dartmoor.gov.uk/__data/assets/image/0017/173312/IMG_8942-RESIZED.jpg",
+            credit:"Image: Dartmoor National Park Authority", creditLink:sourceBase+"welcome-to-dartmoor-ilsington-walk",
+            distance:"3.1 miles · 5 km", time:"Around 2 hours", difficulty:"Moderate", type:"Circular village and green-lane walk",
+            start:"Ilsington Parish Hall (only when the hall is not in use)",
+            terrain:"Green lanes, rough and sometimes muddy ground, several hills and a short wooded section.",
+            description:"A village circuit combining Ilsington’s historic church and manor remains with quiet green lanes, wooded paths and open views towards Haytor Rocks.",
+            stops:[
+                ["Ilsington village","Start by the parish hall and follow the village road past the pub towards Simms Hill."],
+                ["Simms Hill green lane","Turn down the lane and continue as it becomes rocky. It can be muddy after rain; climb to the crossroads."],
+                ["Haytor viewpoints","Take the left lane at the crossroads, then follow the route downhill and back uphill on the next green lane. Look out for views towards Haytor."],
+                ["Granite signpost","Reach the road junction and look for the early nineteenth-century granite signpost pointing towards nearby villages."],
+                ["Woodland and river","Continue uphill to the kissing gate, follow the field edge to the small gate, then take the wooded track downhill to the river and follow it upstream to the road."],
+                ["Church and return","Turn left at the road junction and climb back towards the village. Visit the churchyard and the remains of the sixteenth-century manor before returning."]
+            ],
+            instructions:[
+                ["Leave the village","From Ilsington Parish Hall, turn left and follow the road past the pub. Take the left turn at Simms Hill and descend the lane."],
+                ["Climb to the crossroads","Continue along the rocky lane and up the hill to the crossroads. Take the left-hand lane."],
+                ["Follow the green lanes","Follow the lane downhill as it bends right to a road. Turn right, walk about 100 metres, then take the lane on the left and climb to the next junction. Turn left and continue to the road."],
+                ["Reach the river","Follow the road uphill until the kissing gate on the left. Cross the field edge to the small gate, then follow the wooded track downhill to the river and walk upstream to the road."],
+                ["Return to Ilsington","Turn left to the T-junction, then right uphill. At the church turn left and continue past the church and pub to the village."]
+            ],
+            safety:"The green lanes can be rough, steep and muddy. The route includes road walking and gates. Wear grippy footwear, take care on the hills and do not use the parish hall parking when the hall is in use.",
+            source:sourceBase+"welcome-to-dartmoor-ilsington-walk", sourceLabel:"Dartmoor National Park Authority – Ilsington Walk"
+        },
+        {
+            id:"hexworthy-village-circular", name:"Hexworthy, Week Ford & Combestone Tor",
+            image:"https://www.dartmoor.gov.uk/__data/assets/image/0022/173281/20160512-DNPA-AG-Hexworthy-Bridge-RESIZED.jpg",
+            credit:"Image: Dartmoor National Park Authority", creditLink:sourceBase+"welcome-to-dartmoor-hexworthy-walk",
+            distance:"3.1 miles · 5 km", time:"Around 2½ hours", difficulty:"Moderate to challenging", type:"Circular village, river and moorland walk",
+            start:"Layby outside the Forest Inn, Hexworthy",
+            terrain:"Roads, farm lanes, fields, rocky tracks, a steep climb and river stepping stones.",
+            description:"A varied walk through medieval farmsteads and along an old packhorse route, visiting the remains of Week Ford’s historic tin mills before climbing to Combestone Tor for wide Dart Valley views.",
+            stops:[
+                ["Forest Inn layby","Start at the layby outside the Forest Inn and follow the road downhill, away from the inn."],
+                ["Hexworthy Farmstead","Follow the farm lane through the historic farmstead, then pass through the gates and fields towards the river bridge."],
+                ["Hexworthy Bridge","Cross the bridge and continue along the road, which follows part of an old packhorse route between Tavistock and Ashburton."],
+                ["St Raphael’s Church","Pass the small nineteenth-century church, then take the track on the right above the gateway."],
+                ["Week Ford tin mills","Follow the track downhill to the river and the stepping stones. The ruined buildings are remains of historic tin-processing works."],
+                ["Combestone Tor","After crossing the stepping stones, climb the rocky track to the road and turn left to visit Combestone Tor. Return downhill along the road to Hexworthy."]
+            ],
+            instructions:[
+                ["Farm lane and fields","From the layby, walk downhill with the Forest Inn on your left. Continue onto the farm lane through Hexworthy Farmstead. Pass the houses, use the lower gate and follow the wall on your right. Cross the stone stiles and descend to the bridge."],
+                ["Packhorse route","Cross the stile to the road, turn left over the bridge and continue along the road to St Raphael’s Church."],
+                ["Week Ford","After the church, take the track on the right above the gateway. Go through the gate, keep right and descend to the river and stepping stones."],
+                ["Steep climb to the tor","Cross the stepping stones only if safe. Follow the river left, cross the stream and climb the bridleway with the fence and wall on your right. Follow waymarkers to the cattle grid and gateway, then continue uphill to the road."],
+                ["Return to Hexworthy","Turn left to Combestone Tor for the viewpoint. Return to the road and follow it downhill to the layby."]
+            ],
+            safety:"This route has a strenuous, rocky climb and river stepping stones. Do not attempt the stepping stones when water is high, fast or slippery; turn back if conditions are unsafe. Check weather and river levels, wear proper boots and carry a map.",
+            source:sourceBase+"welcome-to-dartmoor-hexworthy-walk", sourceLabel:"Dartmoor National Park Authority – Hexworthy Walk"
+        },
+        {
+            id:"buckfastleigh-town-circular", name:"Buckfastleigh Town & Buckfast Abbey",
+            image:"https://www.dartmoor.gov.uk/__data/assets/image/0031/173299/20190514-DNPA-SJ-Holy-Trinity-Church-Steps-2-RESIZED.jpg",
+            credit:"Image: Dartmoor National Park Authority", creditLink:sourceBase+"welcome-to-dartmoor-buckfastleigh-walk",
+            distance:"3.6 miles · 5.8 km (short option 1.2 miles · 2 km)", time:"Around 3½ hours", difficulty:"Moderate", type:"Town and heritage circular walk",
+            start:"Victoria Woodholme car park, Buckfastleigh",
+            terrain:"Town pavements and roads, fields, moderate off-road paths and a long flight of steps.",
+            description:"Explore Buckfastleigh’s medieval street pattern, the old Valiant Soldier, the ruined Holy Trinity Church and the historic abbey at Buckfast. A shorter return option is available from the church area.",
+            stops:[
+                ["Victoria Woodholme car park","Begin at the pay-and-display car park and follow the pavement towards the town centre."],
+                ["Medieval high street","At the Globe Inn, turn right and walk down the high street into Lower Town. Look for the old burgage plots and the Valiant Soldier."],
+                ["Historic bridge and Kissing Steps","Continue towards the steam railway, cross the old bridge and take the signed steps uphill towards Holy Trinity Church."],
+                ["Holy Trinity Church","Explore the shell of the ruined church and the viewpoint over the town. The cave system opposite is protected; do not enter cave openings."],
+                ["Buckfast Abbey","For the longer route, take the signed footpath through the fields towards Buckfast Abbey and follow the pavements around the abbey entrance."],
+                ["Return to Buckfastleigh","Follow the signed route back towards the town and car park, using the linked National Park directions for the final streets and paths."]
+            ],
+            instructions:[
+                ["Town centre","From the car park turn right and follow the pavement to the centre. At the Globe Inn turn right down the high street. Continue towards the steam railway."],
+                ["Church steps","Cross the bridge and take the signed public footpath steps uphill to Holy Trinity Church. Take care on the long stairway, especially when wet."],
+                ["Short route option","For the shorter 2 km option, follow Church Hill Lane downhill, then use the pavements back towards the high street and car park."],
+                ["Long route to the Abbey","For the full route, take the footpath through the kissing gate and across the fields to the main road. Follow the pavement uphill past the Buckfast Abbey entrance."],
+                ["Return leg","Continue along the signed lanes and paths on the official route back towards Buckfastleigh. Check the National Park route page for the complete final-leg directions before setting out."]
+            ],
+            safety:"The route includes a long stairway, road walking and field paths. Take care on the steps, particularly in wet weather. The short option avoids the longer Abbey loop. Do not enter caves or climb on ruined masonry.",
+            source:sourceBase+"welcome-to-dartmoor-buckfastleigh-walk", sourceLabel:"Dartmoor National Park Authority – Buckfastleigh Walk"
+        }
+    ];
+    document.getElementById("attraction")?.remove();
+    const page=document.createElement("section");
+    page.id="attraction";
+    page.style.cssText="position:fixed;inset:0;z-index:100;background:#f6f4ed;overflow-y:auto;padding:25px;box-sizing:border-box;";
+    page.innerHTML='<button onclick="openCategory(\\'Walking Routes\\')" style="padding:12px 20px;background:#19382e;color:white;border:0;border-radius:7px;">← Back to Walking Routes</button>'+
+      '<h2 style="color:#19382e;text-align:center;margin:25px 0 8px;">Village & Town Walks</h2>'+
+      '<p style="max-width:850px;margin:0 auto 22px;text-align:center;color:#666;line-height:1.6;">Explore Dartmoor villages, historic streets, old lanes and the countryside around them.</p>'+
+      '<div style="max-width:850px;margin:25px auto;display:grid;gap:18px;">'+walks.map(w=>'<div style="background:white;padding:20px;border-radius:12px;">'+
+      '<img src="'+w.image+'" alt="'+w.name+'" loading="eager" style="width:100%;height:190px;object-fit:cover;border-radius:10px;margin-bottom:8px;" onerror="this.style.display=\\'none\\';">'+
+      '<p style="color:#777;font-size:11px;margin-top:0;">'+w.credit+' · <a href="'+w.creditLink+'" target="_blank" rel="noopener">Photo source</a></p>'+
+      '<h3 style="color:#19382e;margin:0 0 8px;">'+w.name+'</h3><p style="color:#987344;font-weight:bold;">'+w.distance+' · '+w.difficulty+'</p>'+
+      '<p style="color:#555;line-height:1.6;">'+w.description+'</p><button onclick="openVillageTownWalkGuide(\\''+w.id+'\\')" style="display:inline-block;background:#987344;color:white;padding:12px 18px;border:0;border-radius:7px;margin-top:10px;font-weight:bold;">View Walk Guide →</button></div>').join("")+
+      '</div><p style="max-width:900px;margin:22px auto;color:#777;font-size:12px;line-height:1.5;">Route details are based on the linked Dartmoor National Park Authority guides. Check current access notices, weather and path conditions before setting out.</p>';
+    document.body.appendChild(page);
+    window.openVillageTownWalkGuide=function(id){
+        const w=walks.find(item=>item.id===id); if(!w)return;
+        document.getElementById("walkGuide")?.remove();
+        const guide=document.createElement("section"); guide.id="walkGuide";
+        guide.style.cssText="position:fixed;inset:0;z-index:1000;background:#f6f4ed;overflow-y:auto;padding:20px;box-sizing:border-box;";
+        const list=(arr)=>arr.map((item,i)=>'<h4 style="color:#19382e;margin-bottom:5px;">'+(i+1)+'. '+item[0]+'</h4><p style="margin-top:0;color:#555;line-height:1.6;">'+item[1]+'</p>').join("");
+        guide.innerHTML='<button onclick="document.getElementById(\\'walkGuide\\').remove()" style="background:#19382e;color:white;padding:12px 20px;border:0;border-radius:7px;">← Back to Village & Town Walks</button>'+
+        '<div style="max-width:820px;margin:22px auto;background:white;border-radius:14px;padding:22px;"><h2 style="color:#19382e;">'+w.name+'</h2>'+
+        '<img src="'+w.image+'" alt="'+w.name+'" loading="eager" style="display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:14px 0 6px;" onerror="this.style.display=\\'none\\';">'+
+        '<p style="font-size:11px;color:#777;margin:4px 0 14px;">'+w.credit+' · <a href="'+w.creditLink+'" target="_blank" rel="noopener">Photo source</a></p>'+
+        '<div style="background:#e5eadf;padding:14px;border-radius:10px;line-height:1.7;"><p><strong>Distance:</strong> '+w.distance+'</p><p><strong>Time:</strong> '+w.time+'</p><p><strong>Difficulty:</strong> '+w.difficulty+'</p><p><strong>Route type:</strong> '+w.type+'</p><p><strong>Starting point:</strong> '+w.start+'</p><p><strong>Terrain:</strong> '+w.terrain+'</p></div>'+
+        '<p style="color:#555;line-height:1.7;">'+w.description+'</p><h3 style="color:#19382e;margin-top:24px;">Illustrative Route Map</h3>'+
+        '<div style="background:#edf1e9;border:1px solid #d8dfd3;border-radius:12px;padding:18px;text-align:center;"><div style="font-size:13px;color:#53665a;margin-bottom:8px;">SCHEMATIC OVERVIEW · NOT TO SCALE</div>'+
+        '<svg viewBox="0 0 600 150" role="img" aria-label="Illustrative route line, not for navigation" style="width:100%;max-width:600px;height:auto;"><path d="M35 82 C100 15 155 145 235 72 S360 15 430 82 S520 135 565 58" fill="none" stroke="#4f8068" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 9"/><circle cx="35" cy="82" r="10" fill="#19382e"/><circle cx="565" cy="58" r="10" fill="#987344"/><text x="35" y="115" font-size="13" fill="#19382e">Start</text><text x="565" y="32" font-size="13" fill="#19382e" text-anchor="end">Finish</text></svg><p style="font-size:12px;color:#777;margin-bottom:0;">Illustrative only, not a navigational map. Use the official route information and a current OS map.</p></div>'+
+        '<div style="background:#e5eadf;padding:17px;border-radius:10px;margin-top:20px;"><h3 style="color:#19382e;margin-top:0;">Guided Stops</h3>'+list(w.stops)+'</div>'+
+        '<h3 style="color:#19382e;margin-top:22px;">Walking Instructions</h3><div style="background:#f4f1e8;padding:16px;border-radius:10px;margin-bottom:12px;">'+list(w.instructions)+'</div>'+
+        '<div style="background:#f7e8e5;padding:16px;border-radius:10px;margin-top:18px;"><h3 style="color:#8b3027;margin-top:0;">Walking Safety</h3><p style="color:#633b36;line-height:1.7;margin-bottom:0;">'+w.safety+'</p></div>'+
+        '<div style="background:#f1e8dc;padding:16px;border-radius:10px;margin-top:18px;"><h3 style="color:#795b36;margin-top:0;">View Walk Guide</h3><p style="color:#5e5142;">Open the original National Park guide for its downloadable map and full route notes.</p><a href="'+w.source+'" target="_blank" rel="noopener" style="color:#795b36;font-weight:bold;">'+w.sourceLabel+' ↗</a></div>'+
+        '<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(w.start)+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:20px;background:#19382e;color:white;text-decoration:none;padding:13px 18px;border-radius:7px;font-weight:bold;">OPEN START POINT IN GOOGLE MAPS →</a></div>';
+        document.body.appendChild(guide);
+    };
+}
+
 function openWalkCategoryComingSoon(categoryName, description) {
     document.getElementById('attraction')?.remove();
     const page = document.createElement('section');
@@ -14267,7 +14387,7 @@ if (category === "Walking Routes") {
             name: "Village & Town Walks",
             icon: "🏘️",
             description: "Discover Dartmoor villages and their surrounding countryside.",
-            action: "openWalkCategoryComingSoon('Village & Town Walks','Explore village streets, historic lanes and countryside paths around Dartmoor communities.')"
+            action: "openVillageTownWalks()"
         },
         {
             name: "Family-Friendly Walks",
