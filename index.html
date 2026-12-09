@@ -16378,8 +16378,22 @@ if (category === "Wildlife") {
                     .addTo(nearbyLayer);
                 nearbyBounds.extend([place.lat,place.lng]);
             });
+            // Ensure Leaflet has measured the map correctly, then display the nearby pins.
             nearbyLayer.addTo(nearbyMap);
+            nearbyMap.invalidateSize();
             nearbyMap.fitBounds(nearbyBounds,{padding:[30,30],maxZoom:12});
+
+            // Bring the map into view so visitors can actually see the plotted results.
+            const mapElement = document.getElementById('dartmoorMap');
+            if (mapElement) {
+                setTimeout(() => {
+                    mapElement.scrollIntoView({behavior:"smooth",block:"center"});
+                    nearbyMap.invalidateSize();
+                    nearbyMap.fitBounds(nearbyBounds,{padding:[30,30],maxZoom:12});
+                }, 250);
+            }
+        } else {
+            status.textContent = "Nearby places found, but the map is not ready yet. Please reopen Maps & Nearby and try again.";
         }
 
         list.innerHTML = nearest.map(place => {
