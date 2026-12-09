@@ -17010,6 +17010,10 @@ if (category === "Wildlife") {
         {name:"Fingle Woods",type:"Nature & walking",lat:50.6964,lng:-3.7541,description:"Extensive woodland on the steep Teign Gorge slopes, with waymarked trails and riverside access."},
         {name:"East Okement Valley",type:"Nature & walking",lat:50.69377027,lng:-3.97659232,description:"Remote river valley on northern Dartmoor; parts lie within the Okehampton military training area, so check access and firing times."},
         {name:"West Okement Valley",type:"Nature & walking",lat:50.69023466,lng:-4.03927876,description:"Wild river valley below High Willhays and Meldon; check military range access before walking on the high moor."},
+        {name:"Princetown",type:"Village",lat:50.5432,lng:-3.9887,description:"Dartmoor village with the National Park Visitor Centre, shops and the Dartmoor Prison Museum."},
+        {name:"Two Bridges",type:"Landmark",lat:50.5597,lng:-3.9862,description:"Historic river crossing and popular starting point for walks across the central moor."},
+        {name:"Lustleigh Cleave",type:"Nature & walking",lat:50.6150,lng:-3.7180,description:"Steep wooded valley and granite-edge landscape above the village of Lustleigh, with public footpaths."},
+        {name:"Haytor Quarry",type:"Heritage",lat:50.5746,lng:-3.7625,description:"Historic granite quarry below Haytor, with tramway remains and evidence of Dartmoor's quarrying industry."},
         {name:"Arms Tor",type:"Landmark",lat:50.6571710807,lng:-4.0640490732,description:"Granite tor on the north-western edge of Dartmoor with far-reaching moorland views."},
         {name:"Birch Tor",type:"Landmark",lat:50.61816581,lng:-3.8580670486,description:"Granite tor on the eastern moor near the historic Golden Dagger mine area."},
         {name:"Buckland Beacon",type:"Landmark",lat:50.5440044116,lng:-3.7868026149,description:"Prominent hilltop landmark on the eastern side of Dartmoor."},
@@ -18045,6 +18049,19 @@ L.marker([50.52625, -3.85632])
     addDartmoorDestinationMarker("Black-a-Tor Copse",50.68484,-4.03227,"black_a_tor_copse","Remote high-altitude oak woodland beside the West Okement.");
     addDartmoorDestinationMarker("Emsworthy Mire",50.57366,-3.76791,"emsworthy_mire","Wetland nature reserve known for bluebells and moorland wildlife.");
 
+    // Important gateways and walking areas added during the map coverage audit.
+    [
+        {name:"Princetown",lat:50.5432,lng:-3.9887,description:"Dartmoor village, visitor centre and local facilities."},
+        {name:"Two Bridges",lat:50.5597,lng:-3.9862,description:"Historic crossing and central Dartmoor walking starting point."},
+        {name:"Lustleigh Cleave",lat:50.6150,lng:-3.7180,description:"Wooded valley and public walking paths above Lustleigh."},
+        {name:"Haytor Quarry",lat:50.5746,lng:-3.7625,description:"Historic granite quarry and tramway remains below Haytor."}
+    ].forEach(function(place) {
+        L.marker([place.lat,place.lng]).addTo(map).bindPopup(
+            '<strong>' + place.name + '</strong><br>' + place.description +
+            '<br><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + " Dartmoor Devon") + '" target="_blank" rel="noopener">Get directions →</a>'
+        );
+    });
+
     // Additional woodland and river-valley destinations from the coverage audit.
     // These use map directions rather than linking to detail pages that do not yet exist.
     [
@@ -18084,7 +18101,7 @@ L.marker([50.52625, -3.85632])
 
         // Woodland and riverside trail access points belong in walking areas.
         // Standalone reservoirs, waterfalls and gorge attractions remain in attractions.
-        if (/bellever forest|wistman|dewerstone|spitchwick|bovey valley woods|dunsford nature reserve|fingle woods|okement valley/.test(markerName)) return "walks";
+        if (/bellever forest|wistman|dewerstone|spitchwick|bovey valley woods|dunsford nature reserve|fingle woods|okement valley|lustleigh cleave|two bridges/.test(markerName)) return "walks";
 
         return "attractions";
     }
