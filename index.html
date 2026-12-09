@@ -16212,9 +16212,92 @@ if (category === "Wildlife") {
             style="width:100%;height:450px;border-radius:12px;
             margin:20px auto;max-width:1000px;">
         </div>
+
+        <section style="max-width:1000px;margin:22px auto;padding:18px;
+            background:#f6f4ed;border-radius:14px;">
+            <h3 style="color:#19382e;margin:0 0 8px;">📍 Nearby places</h3>
+            <p style="color:#666;margin:0 0 14px;">
+                Share your location to find Dartmoor attractions, landmarks and useful places closest to you.
+            </p>
+            <button onclick="findNearbyDartmoorPlaces()"
+                style="padding:12px 18px;background:#19382e;color:white;
+                border:0;border-radius:8px;font-weight:bold;">
+                FIND PLACES NEAR ME
+            </button>
+            <p id="nearbyStatus" style="color:#666;font-size:13px;margin:12px 0;"></p>
+            <div id="nearbyPlacesList" style="display:grid;gap:10px;"></div>
+        </section>
     `;
 
     document.body.appendChild(page);
+
+    const dartmoorNearbyPlaces = [
+        {name:"Haytor Rocks",type:"Landmark",lat:50.578,-lng:3.755,description:"Famous granite tor and panoramic views."},
+        {name:"Haytor Visitor Centre",type:"Visitor information",lat:50.58097,lng:-3.74473,description:"Visitor information, walking advice and facilities."},
+        {name:"Postbridge Clapper Bridge",type:"Heritage",lat:50.561,lng:-3.862,description:"Historic granite clapper bridge."},
+        {name:"Postbridge Visitor Centre",type:"Visitor information",lat:50.593465,lng:-3.913779,description:"Visitor information, exhibitions and facilities."},
+        {name:"Bellever Forest",type:"Nature & walking",lat:50.562,lng:-3.879,description:"Woodland trails and open moorland walks."},
+        {name:"Grimspound",type:"Heritage",lat:50.585,lng:-3.858,description:"Ancient Bronze Age settlement."},
+        {name:"Hound Tor",type:"Landmark",lat:50.586,lng:-3.772,description:"Granite tor and medieval village remains."},
+        {name:"Widecombe-in-the-Moor",type:"Village",lat:50.576,lng:-3.810,description:"Picturesque Dartmoor village and church."},
+        {name:"Bowerman's Nose",type:"Landmark",lat:50.61023,lng:-3.78086,description:"Distinctive granite rock formation."},
+        {name:"Burrator Reservoir",type:"Nature & walking",lat:50.49381,lng:-4.04564,description:"Reservoir, woodland and scenic walking."},
+        {name:"Fernworthy Reservoir",type:"Nature & walking",lat:50.64093,lng:-3.88896,description:"Reservoir and forest walks."},
+        {name:"Wistman's Wood",type:"Nature & walking",lat:50.577,lng:-3.961,description:"Ancient oak woodland."},
+        {name:"Lydford Gorge",type:"Nature & walking",lat:50.6414,lng:-4.111,description:"Wooded gorge and waterfalls."},
+        {name:"Castle Drogo",type:"Attraction",lat:50.69657,lng:-3.80382,description:"Castle overlooking the Teign Gorge."},
+        {name:"Merrivale Stone Rows",type:"Heritage",lat:50.55476,lng:-4.04221,description:"Prehistoric stone rows and monuments."},
+        {name:"Scorhill Stone Circle",type:"Heritage",lat:50.67058,lng:-3.90542,description:"Remote prehistoric stone circle."},
+        {name:"Fingle Bridge",type:"Landmark",lat:50.69551,lng:-3.78099,description:"Historic bridge beside the River Teign."},
+        {name:"Becky Falls",type:"Attraction",lat:50.6065,lng:-3.7559,description:"Waterfalls and ancient woodland."},
+        {name:"Dartmeet",type:"Landmark",lat:50.5433,lng:-3.8756,description:"Historic river crossing and popular walking area."},
+        {name:"Brentor",type:"Landmark",lat:50.60326,lng:-4.16237,description:"Church perched on a volcanic hill."},
+        {name:"Meldon Reservoir",type:"Nature & walking",lat:50.70208,lng:-4.04136,description:"Reservoir and views over the Okement Valley."}
+    ];
+
+    function showNearbyDartmoorPlaces(userLat,userLng) {
+        const distanceMiles = (lat1,lon1,lat2,lon2) => {
+            const rad = value => value * Math.PI / 180;
+            const dLat = rad(lat2-lat1), dLon = rad(lon2-lon1);
+            const a = Math.sin(dLat/2)**2 +
+                Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+            return 3958.8 * 2 * Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+        };
+        const nearest = dartmoorNearbyPlaces.map(place => ({
+            ...place,distance:distanceMiles(userLat,userLng,place.lat,place.lng)
+        })).sort((a,b)=>a.distance-b.distance).slice(0,8);
+        const list = document.getElementById('nearbyPlacesList');
+        const status = document.getElementById('nearbyStatus');
+        if (!list || !status) return;
+        status.textContent = "Closest listed places to your location (straight-line distance).";
+        list.innerHTML = nearest.map(place => {
+            const directions = 'https://www.google.com/maps/dir/?api=1&destination='+
+                encodeURIComponent(place.lat+','+place.lng);
+            return '<article style="background:white;padding:13px;border-radius:10px;">'+
+                '<div style="display:flex;justify-content:space-between;gap:10px;align-items:start;">'+
+                '<div><strong style="color:#19382e;">'+place.name+'</strong>'+
+                '<div style="font-size:12px;color:#987344;margin:3px 0;">'+place.type+'</div>'+
+                '<div style="font-size:13px;color:#666;">'+place.description+'</div></div>'+
+                '<strong style="white-space:nowrap;color:#19382e;">'+place.distance.toFixed(1)+' mi</strong></div>'+
+                '<a href="'+directions+'" target="_blank" rel="noopener" '+
+                'style="display:inline-block;margin-top:9px;color:#987344;font-weight:bold;">GET DIRECTIONS →</a>'+
+                '</article>';
+        }).join('');
+    }
+
+    window.findNearbyDartmoorPlaces = function() {
+        const status = document.getElementById('nearbyStatus');
+        if (!navigator.geolocation) {
+            status.textContent = "Location is not supported on this device or browser.";
+            return;
+        }
+        status.textContent = "Finding your location… Please allow location access.";
+        navigator.geolocation.getCurrentPosition(
+            position => showNearbyDartmoorPlaces(position.coords.latitude,position.coords.longitude),
+            () => { status.textContent = "We couldn't access your location. Check your device location setting and browser permission, then try again."; },
+            {enableHighAccuracy:true,timeout:12000,maximumAge:60000}
+        );
+    };
 
     setTimeout(() => {
         if (!navigator.onLine) {
@@ -16250,6 +16333,7 @@ locationButton.onAdd = function() {
                 const lng = position.coords.longitude;
 
                 map.setView([lat, lng], 14);
+                showNearbyDartmoorPlaces(lat,lng);
 
                 L.marker([lat, lng])
                     .addTo(map)
