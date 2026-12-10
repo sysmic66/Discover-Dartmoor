@@ -22326,6 +22326,16 @@ function renderTorBagging() {
     '<p style="margin:7px 0 0;color:#68766d;line-height:1.5;">' + completed + ' of 10 tors bagged. Your progress is saved on this device.</p>' +
     '<div style="height:9px;background:#e9e6dc;border-radius:9px;margin-top:13px;overflow:hidden;"><div style="height:100%;width:' + (completed*10) + '%;background:#c9a66b;"></div></div>' +
     '<small style="color:#68766d;">' + (completed*10) + '% complete</small></div>' +
+    '<section style="background:#fff;border:1px solid #e8e4d9;border-radius:12px;padding:17px;margin:17px 0 22px;">' +
+    '<h2 style="color:#19382e;font-family:Georgia,serif;margin:0 0 13px;">Your personal tor statistics</h2>' +
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;">' +
+    '<div style="background:#f6f4ed;border-radius:9px;padding:12px;"><strong style="display:block;color:#19382e;font-size:24px;">' + completed + '/10</strong><small style="color:#68766d;">Tors bagged</small></div>' +
+    '<div style="background:#f6f4ed;border-radius:9px;padding:12px;"><strong style="display:block;color:#19382e;font-size:24px;">' + (completed*10) + '%</strong><small style="color:#68766d;">Collection complete</small></div>' +
+    '<div style="background:#f6f4ed;border-radius:9px;padding:12px;"><strong style="display:block;color:#19382e;font-size:24px;">' + achievements.filter(award => completed >= award.count).length + '/4</strong><small style="color:#68766d;">Badges earned</small></div>' +
+    '</div>' +
+    '<p style="color:#68766d;font-size:12px;line-height:1.5;margin:13px 0 0;">First tor: ' + (earnedDates.length ? new Date(earnedDates[0]).toLocaleDateString("en-GB") : 'Not yet bagged') +
+    '<br>Most recent tor: ' + (earnedDates.length ? new Date(earnedDates[earnedDates.length-1]).toLocaleDateString("en-GB") : 'Not yet bagged') + '</p>' +
+    '<small style="color:#987344;">Your statistics are private and saved on this device.</small></section>' +
     '<h2 style="color:#19382e;font-family:Georgia,serif;">Your badges &amp; achievements</h2>' +
     '<p style="color:#68766d;font-size:13px;line-height:1.5;">Earn these awards as you check in at more tors. Your unlocked badges and dates are saved with your tor progress.</p>' +
     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:22px;">' + achievementCards + '</div>' +
