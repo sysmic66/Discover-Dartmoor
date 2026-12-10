@@ -507,6 +507,10 @@ footer strong {
     </div>
     </div>
 
+<div class="card" onclick="openCategory('Tor Bagging')" style="border:2px solid #c9a66b;">
+<div style="height:190px;background:#19382e;display:flex;align-items:center;justify-content:center;color:#c9a66b;font-size:64px;">⛰️</div>
+<div class="card-content"><h3>Tor Bagging</h3><p>Climb Dartmoor's tors, collect achievements and build your own summit collection.</p><span class="explore-link">START YOUR CHALLENGE →</span></div></div>
+
 <div class="card" onclick="openCategory('Discover Dartmoor Plus')" style="border:2px solid #c9a66b;">
     <div style="height:190px;background:#19382e;display:flex;align-items:center;justify-content:center;color:#c9a66b;font-size:64px;">⭐</div>
     <div class="card-content">
@@ -22245,6 +22249,59 @@ openCategory = function(category) {
     window.galleryShowAdmin();
   };
 })();
+</script>
+
+<script>
+function openTorBagging() {
+  document.getElementById("attraction")?.remove();
+  const tors = [
+    ["Haytor","Eastern Dartmoor","Easy to moderate","A famous granite landmark with far-reaching views."],
+    ["Hound Tor","Eastern Dartmoor","Moderate","A dramatic rocky summit beside a medieval village site."],
+    ["Bellever Tor","Central Dartmoor","Easy to moderate","A rewarding summit above Bellever Forest."],
+    ["Great Staple Tor","Western Dartmoor","Moderate","A striking granite outcrop on the open moor."],
+    ["Great Mis Tor","Western Dartmoor","Moderate","A prominent granite tor with expansive moorland views."],
+    ["High Willhays","Northern Dartmoor","Challenging","The highest point on Dartmoor; exposed moorland terrain."],
+    ["Yes Tor","Northern Dartmoor","Challenging","A high, open summit near High Willhays."],
+    ["Rippon Tor","Eastern Dartmoor","Moderate","An open summit with broad views across the eastern moor."],
+    ["Sheeps Tor","South-western Dartmoor","Moderate","A distinctive granite hill overlooking Burrator."],
+    ["Sharpitor","South-western Dartmoor","Moderate","A rocky viewpoint above the Burrator area."]
+  ];
+  const page = document.createElement("section");
+  page.id = "attraction";
+  page.style.cssText = "position:fixed;inset:0;z-index:100;background:#f6f4ed;overflow-y:auto;padding:22px;box-sizing:border-box;";
+  let cards = "";
+  tors.forEach((tor,index) => {
+    cards += '<article style="background:white;border:1px solid #e8e4d9;border-radius:12px;padding:16px;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:12px;color:#987344;font-weight:bold;">FREE TOR ' + (index+1) + '</span><span style="font-size:19px;">⛰️</span></div>' +
+      '<h3 style="color:#19382e;margin:9px 0 5px;">' + tor[0] + '</h3>' +
+      '<p style="color:#68766d;font-size:13px;margin:0 0 8px;">' + tor[1] + ' · ' + tor[2] + '</p>' +
+      '<p style="color:#536158;font-size:14px;line-height:1.5;margin:0;">' + tor[3] + '</p>' +
+      '<div style="margin-top:13px;padding-top:10px;border-top:1px solid #eee9de;color:#987344;font-size:12px;font-weight:bold;">○ NOT YET BAGGED</div></article>';
+  });
+  page.innerHTML = '<div style="max-width:900px;margin:0 auto 45px;">' +
+    '<button onclick="document.getElementById(\'attraction\').remove()" style="padding:11px 17px;background:#19382e;color:white;border:0;border-radius:8px;">← Back</button>' +
+    '<div style="background:#19382e;color:#f6f4ed;padding:25px;border-radius:16px;margin-top:20px;"><div style="font-size:38px;">⛰️</div>' +
+    '<p style="color:#c9a66b;font-weight:bold;letter-spacing:2px;margin:8px 0;">DISCOVER DARTMOOR CHALLENGE</p><h1 style="font-family:Georgia,serif;margin:0 0 10px;">Tor Bagging</h1>' +
+    '<p style="line-height:1.6;margin:0;color:#e6e9e3;">Explore Dartmoor one summit at a time. Start with these ten free tors, then keep an eye out for the full Premium collection.</p></div>' +
+    '<div style="background:white;border-radius:12px;padding:17px;margin:17px 0;"><strong style="color:#19382e;">Your starter challenge</strong>' +
+    '<p style="margin:7px 0 0;color:#68766d;line-height:1.5;">10 free tors · GPS check-ins and achievement rewards are coming in the next stage.</p>' +
+    '<div style="height:9px;background:#e9e6dc;border-radius:9px;margin-top:13px;overflow:hidden;"><div style="height:100%;width:0%;background:#c9a66b;"></div></div><small style="color:#68766d;">0 of 10 completed</small></div>' +
+    '<h2 style="color:#19382e;font-family:Georgia,serif;">Your 10 free tors</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;">' + cards + '</div>' +
+    '<section style="background:#19382e;color:#f6f4ed;border:1px solid #c9a66b;border-radius:14px;padding:20px;margin-top:22px;"><div style="color:#c9a66b;font-size:24px;">🏆 ⭐</div>' +
+    '<h2 style="font-family:Georgia,serif;margin:7px 0;">Unlock the full Tor Bagging collection</h2><p style="color:#e2e7e1;line-height:1.55;margin:0;">Discover more Dartmoor summits with Premium, work towards bigger achievements and build your complete tor collection.</p>' +
+    '<p style="color:#c9a66b;font-size:12px;font-weight:bold;letter-spacing:1px;margin-bottom:0;">PREMIUM COLLECTION · COMING SOON</p></section>' +
+    '<p style="font-size:12px;color:#68766d;line-height:1.5;margin-top:18px;">Always check current access information, weather and conditions before setting out. Dartmoor can be exposed, with uneven or boggy ground. Difficulty labels are general guidance, not a substitute for route planning.</p></div>';
+  document.body.appendChild(page);
+}
+const openCategoryBeforeTorBagging = openCategory;
+openCategory = function(category) {
+  if (category === "Tor Bagging") {
+    document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+    openTorBagging();
+    return;
+  }
+  return openCategoryBeforeTorBagging(category);
+};
 </script>
 
 </body>
