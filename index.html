@@ -22342,6 +22342,12 @@ function renderTorBagging() {
     '<p style="color:#68766d;font-size:12px;line-height:1.5;margin:13px 0 0;">First tor: ' + (earnedDates.length ? new Date(earnedDates[0]).toLocaleDateString("en-GB") : 'Not yet bagged') +
     '<br>Most recent tor: ' + (earnedDates.length ? new Date(earnedDates[earnedDates.length-1]).toLocaleDateString("en-GB") : 'Not yet bagged') + '</p>' +
     '<small style="color:#987344;">Your statistics are private and saved on this device.</small></section>' +
+    '<section style="background:white;border:1px solid #e8e4d9;border-radius:12px;padding:16px;margin:18px 0;">' +
+    '<h2 style="color:#19382e;font-family:Georgia,serif;margin:0 0 7px;">Your Tor Collection Map</h2>' +
+    '<p style="color:#68766d;font-size:13px;line-height:1.5;margin:0 0 12px;">Explore all ten free tors. Tap a pin to see its details. Green means bagged; gold means still to visit.</p>' +
+    '<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#536158;margin-bottom:10px;"><span>🟢 Bagged</span><span>🟡 To visit</span><strong style="margin-left:auto;">' + completed + ' / 10 bagged · ' + (completed*10) + '%</strong></div>' +
+    '<div id="tor-collection-map" style="height:340px;width:100%;border-radius:10px;overflow:hidden;background:#e7eadf;"></div>' +
+    '<small style="display:block;color:#68766d;margin-top:8px;">Map data © OpenStreetMap contributors.</small></section>' +
     '<h2 style="color:#19382e;font-family:Georgia,serif;">Your badges &amp; achievements</h2>' +
     '<p style="color:#68766d;font-size:13px;line-height:1.5;">Earn these awards as you check in at more tors. Your unlocked badges and dates are saved with your tor progress.</p>' +
     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:22px;">' + achievementCards + '</div>' +
@@ -22351,6 +22357,35 @@ function renderTorBagging() {
     '<h2 style="font-family:Georgia,serif;margin:7px 0;">Unlock the full Tor Bagging collection</h2><p style="color:#e2e7e1;line-height:1.55;margin:0;">Discover more Dartmoor summits with Premium, work towards bigger achievements and build your complete tor collection.</p>' +
     '<p style="color:#c9a66b;font-size:12px;font-weight:bold;letter-spacing:1px;margin-bottom:0;">PREMIUM COLLECTION · COMING SOON</p></section>' +
     '<p style="font-size:12px;color:#68766d;line-height:1.5;margin-top:18px;">GPS check-ins require location permission and an internet-secure connection (HTTPS). Your location is checked only when you press the button; it is not tracked in the background. Check current access restrictions, military firing notices, weather and conditions before setting out. Dartmoor can be exposed, with uneven or boggy ground. Difficulty labels are general guidance, not a substitute for route planning.</p>';
+  const mapElement = document.getElementById("tor-collection-map");
+  if (mapElement && window.L) {
+    if (window.torCollectionMapInstance) {
+      window.torCollectionMapInstance.remove();
+      window.torCollectionMapInstance = null;
+    }
+    const map = L.map(mapElement).setView([50.59,-3.91],10);
+    window.torCollectionMapInstance = map;
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution:"&copy; OpenStreetMap contributors",
+      maxZoom:18
+    }).addTo(map);
+    const bounds = [];
+    DARTMOOR_TORS.forEach(tor => {
+      const bagged = !!progress[tor.name];
+      const marker = L.circleMarker([tor.lat,tor.lon], {
+        radius:9,
+        color:bagged ? "#245b43" : "#9a712d",
+        fillColor:bagged ? "#3f9467" : "#c9a66b",
+        fillOpacity:0.95,
+        weight:2
+      }).addTo(map);
+      const state = bagged ? "✓ BAGGED" : "TO VISIT";
+      marker.bindPopup("<strong>" + tor.name + "</strong><br>" + state + "<br>" + tor.area + "<br><a href='https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(tor.name + " Dartmoor") + "' target='_blank' rel='noopener'>Open directions</a>");
+      bounds.push([tor.lat,tor.lon]);
+    });
+    map.fitBounds(bounds,{padding:[20,20]});
+    setTimeout(() => map.invalidateSize(),150);
+  }
 }
 function checkInTor(index) {
   const tor = DARTMOOR_TORS[index];
