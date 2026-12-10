@@ -22309,10 +22309,9 @@ function renderTorBagging() {
     .map(item => item.date)
     .sort((a,b) => new Date(a) - new Date(b));
   const achievements = [
-    {count:1, badge:"🥉", name:"First Summit", detail:"Bag your first tor."},
-    {count:3, badge:"🥈", name:"Tor Explorer", detail:"Bag 3 different tors."},
-    {count:5, badge:"🥇", name:"Dartmoor Adventurer", detail:"Bag 5 different tors."},
-    {count:10, badge:"🏆", name:"Master of the Moor", detail:"Bag all 10 free tors."}
+    {count:3, badge:"🥉", name:"Bronze Tor Bagging", detail:"Bag any 3 of the free tors."},
+    {count:5, badge:"🥈", name:"Silver Tor Bagging", detail:"Bag any 5 of the free tors."},
+    {count:10, badge:"🥇", name:"Gold Tor Bagging", detail:"Bag all 10 free tors."}
   ];
   const achievementCards = achievements.map(award => {
     const unlocked = completed >= award.count;
@@ -22329,7 +22328,7 @@ function renderTorBagging() {
   content.innerHTML =
     '<div style="background:white;border-radius:12px;padding:17px;margin:17px 0;">' +
     '<strong style="color:#19382e;">Your starter challenge</strong>' +
-    '<p style="margin:7px 0 0;color:#68766d;line-height:1.5;">' + completed + ' of 10 tors bagged. Your progress is saved on this device.</p>' +
+    '<p style="margin:7px 0 0;color:#68766d;line-height:1.5;">' + (completed === 10 ? 'Congratulations! You have bagged all 10 free tors!' : completed + ' of 10 tors bagged. Your progress is saved on this device.') + '</p>' +
     '<div style="height:9px;background:#e9e6dc;border-radius:9px;margin-top:13px;overflow:hidden;"><div style="height:100%;width:' + (completed*10) + '%;background:#c9a66b;"></div></div>' +
     '<small style="color:#68766d;">' + (completed*10) + '% complete</small></div>' +
     '<section style="background:#fff;border:1px solid #e8e4d9;border-radius:12px;padding:17px;margin:17px 0 22px;">' +
@@ -22337,7 +22336,7 @@ function renderTorBagging() {
     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;">' +
     '<div style="background:#f6f4ed;border-radius:9px;padding:12px;"><strong style="display:block;color:#19382e;font-size:24px;">' + completed + '/10</strong><small style="color:#68766d;">Tors bagged</small></div>' +
     '<div style="background:#f6f4ed;border-radius:9px;padding:12px;"><strong style="display:block;color:#19382e;font-size:24px;">' + (completed*10) + '%</strong><small style="color:#68766d;">Collection complete</small></div>' +
-    '<div style="background:#f6f4ed;border-radius:9px;padding:12px;"><strong style="display:block;color:#19382e;font-size:24px;">' + achievements.filter(award => completed >= award.count).length + '/4</strong><small style="color:#68766d;">Badges earned</small></div>' +
+    '<div style="background:#f6f4ed;border-radius:9px;padding:12px;"><strong style="display:block;color:#19382e;font-size:24px;">' + achievements.filter(award => completed >= award.count).length + '/3</strong><small style="color:#68766d;">Badges earned</small></div>' +
     '</div>' +
     '<p style="color:#68766d;font-size:12px;line-height:1.5;margin:13px 0 0;">First tor: ' + (earnedDates.length ? new Date(earnedDates[0]).toLocaleDateString("en-GB") : 'Not yet bagged') +
     '<br>Most recent tor: ' + (earnedDates.length ? new Date(earnedDates[earnedDates.length-1]).toLocaleDateString("en-GB") : 'Not yet bagged') + '</p>' +
