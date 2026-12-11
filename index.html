@@ -17035,7 +17035,7 @@ if (category === "Wildlife") {
             background:#f6f4ed;border-radius:12px;">
             <h3 style="color:#19382e;margin:0 0 10px;">Filter map places</h3>
             <div class="dartmoor-map-filter-list">
-                <button class="dartmoor-map-filter active" data-filter="all" onclick="filterDartmoorMapMarkers('all')">All places</button>
+                <button class="dartmoor-map-filter" data-filter="all" onclick="filterDartmoorMapMarkers('all')">All places</button>
                 <button class="dartmoor-map-filter" data-filter="attractions" onclick="filterDartmoorMapMarkers('attractions')">Attractions</button>
                 <button class="dartmoor-map-filter" data-filter="walks" onclick="filterDartmoorMapMarkers('walks')">Walking areas</button>
                 <button class="dartmoor-map-filter" data-filter="parking" onclick="filterDartmoorMapMarkers('parking')">Car parks</button>
@@ -17043,7 +17043,7 @@ if (category === "Wildlife") {
                 <button class="dartmoor-map-filter" data-filter="visitor" onclick="filterDartmoorMapMarkers('visitor')">Visitor facilities</button>
             </div>
             <p id="dartmoorMapFilterStatus" style="font-size:12px;color:#666;margin:10px 0 0;">
-                Showing all mapped places.
+                Select a category above to show map markers.
             </p>
             <div style="border-top:1px solid #ded9cc;margin-top:14px;padding-top:12px;">
                 <h4 style="color:#19382e;margin:0 0 8px;font-size:13px;">Map legend</h4>
@@ -18453,6 +18453,11 @@ L.marker([50.52625, -3.85632])
     // Apply category icons to all existing markers, including the walking-start pins.
     dartmoorFilterMarkers.forEach(function(layer) {
         layer.setIcon(getDartmoorCategoryIcon(getDartmoorMarkerCategory(layer)));
+    });
+
+    // Start with a clean map: show markers only after a visitor selects a category.
+    map.eachLayer(function(layer) {
+        if (layer instanceof L.Marker) map.removeLayer(layer);
     });
 
     window.filterDartmoorMapMarkers = function(category) {
