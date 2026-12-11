@@ -37,16 +37,6 @@
 <text x="105" y="267" class="small">and Becka Brook valley</text>
 <text x="100" y="875" class="place">Haytor Vale</text>
 <text x="100" y="897" class="small">Visitor / Information Centre area</text>
-<text x="690" y="890" class="place">Haytor Rocks</text>
-<text x="690" y="912" class="small">granite outcrops</text>
-<text x="145" y="585" class="place">Holwell Lawn</text>
-<text x="145" y="607" class="small">open grassland</text>
-<text x="300" y="440" class="place">Greator Rocks</text>
-<text x="300" y="462" class="small">granite outcrops</text>
-<text x="510" y="555" class="place">Smallacombe Rocks</text>
-<text x="510" y="577" class="small">and prehistoric remains</text>
-<text x="150" y="205" class="place">Hound Tor Rocks</text>
-<text x="150" y="227" class="small">and medieval settlement</text>
 <!-- Approximate stop-to-stop connectors; deliberately not shown as footpaths -->
 <path d="M765 830 L615 770 L565 680 L465 500 L315 350 L215 290 L190 380 L115 530 L315 410 L465 500 L565 860 L765 830"
  fill="none" stroke="#987344" stroke-width="5" stroke-dasharray="12 10" stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#arrow)" opacity=".9"/>
@@ -79,7 +69,7 @@
 <path class="leader" d="M335 405L380 385"/><text x="388" y="380" class="place">Greator Rocks</text><text x="388" y="399" class="ref">SX747 786</text>
 <!-- Stop 10, same published location as stop 4 -->
 <path d="M480 515L520 550" class="leader"/><circle cx="530" cy="560" r="17" fill="#987344" stroke="#fff" stroke-width="3"/><text x="530" y="566" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">10</text>
-<text x="555" y="557" class="small">Stop 10 returns to</text><text x="555" y="577" class="small">Smallacombe Rocks</text>
+<text x="555" y="557" class="place">Smallacombe Rocks · return</text><text x="555" y="577" class="ref">Stop 10 · same area as Stop 4</text>
 <!-- Stop 11 -->
 <circle class="stop" cx="565" cy="860" r="20"/><text class="num" x="565" y="866">11</text>
 <path class="leader" d="M585 860L635 850"/><text x="642" y="846" class="place">Haytor Rocks</text><text x="642" y="865" class="ref">SX757 771</text>
