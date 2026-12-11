@@ -1,102 +1,98 @@
-
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
-  <rect width="800" height="1000" fill="#f3f0e5"/>
-
-  <text x="400" y="55" text-anchor="middle"
-    font-size="32" font-weight="bold" fill="#19382e">
-    HAYTOR AUDIO WALK
-  </text>
-  <text x="400" y="92" text-anchor="middle"
-    font-size="19" fill="#987344">
-    6.3 miles · 10 km · 11 stopping points
-  </text>
-
-  <rect x="45" y="125" width="710" height="690"
-    rx="20" fill="#e3ead9" stroke="#c4d1b9" stroke-width="3"/>
-
-  <path d="M620 540 L500 500 L460 440 L380 320
-    L260 220 L180 180 L160 240 L100 340
-    L260 260 L360 240 L380 320 L460 560"
-    fill="none" stroke="#987344" stroke-width="6"
-    stroke-dasharray="12 10" stroke-linecap="round"/>
-
-  <!-- Clapper Bridge -->
-  <rect x="348" y="228" width="24" height="24"
-    rx="4" fill="#668b9b" stroke="white" stroke-width="3"/>
-  <text x="390" y="235" font-size="16"
-    font-weight="bold" fill="#19382e">Clapper Bridge</text>
-  <text x="390" y="255" font-size="14" fill="#526f7c">
-    SX752 787
-  </text>
-
-  <!-- Numbered stopping points -->
-  <g fill="#19382e" stroke="white" stroke-width="4">
-    <circle cx="620" cy="540" r="19"/>
-    <circle cx="500" cy="500" r="19"/>
-    <circle cx="460" cy="440" r="19"/>
-    <circle cx="380" cy="320" r="19"/>
-    <circle cx="260" cy="220" r="19"/>
-    <circle cx="180" cy="180" r="19"/>
-    <circle cx="160" cy="240" r="19"/>
-    <circle cx="100" cy="340" r="19"/>
-    <circle cx="260" cy="260" r="19"/>
-    <circle cx="400" cy="320" r="19"/>
-    <circle cx="460" cy="560" r="19"/>
-  </g>
-
-  <g fill="white" font-size="17" text-anchor="middle"
-    font-weight="bold">
-    <text x="620" y="546">1</text>
-    <text x="500" y="506">2</text>
-    <text x="460" y="446">3</text>
-    <text x="380" y="326">4</text>
-    <text x="260" y="226">5</text>
-    <text x="180" y="186">6</text>
-    <text x="160" y="246">7</text>
-    <text x="100" y="346">8</text>
-    <text x="260" y="266">9</text>
-    <text x="400" y="326">10</text>
-    <text x="460" y="566">11</text>
-  </g>
-
-  
-
-  <!-- North arrow -->
-  <path d="M700 180 L700 130 L687 150 M700 130 L713 150"
-    fill="none" stroke="#19382e" stroke-width="4"/>
-  <text x="700" y="115" text-anchor="middle"
-    font-size="19" font-weight="bold" fill="#19382e">N</text>
-
-  <!-- Legend -->
-  <rect x="65" y="680" width="670" height="105"
-    rx="12" fill="#f8f6ef" stroke="#c4d1b9"/>
-  <circle cx="100" cy="720" r="12" fill="#19382e"/>
-  <text x="125" y="727" font-size="17" fill="#19382e">
-    Numbered audio stopping point
-  </text>
-  <path d="M410 720 L475 720" stroke="#987344"
-    stroke-width="5" stroke-dasharray="10 7"/>
-  <text x="490" y="727" font-size="17" fill="#19382e">
-    Indicative route
-  </text>
-  <rect x="88" y="747" width="22" height="18"
-    rx="3" fill="#668b9b"/>
-  <text x="125" y="763" font-size="17" fill="#19382e">
-    Other landmark
-  </text>
-
-  <rect x="55" y="850" width="690" height="105"
-    rx="14" fill="#19382e"/>
-  <text x="400" y="884" text-anchor="middle"
-    font-size="21" font-weight="bold" fill="white">
-    Original illustrative route overview
-  </text>
-  <text x="400" y="915" text-anchor="middle"
-    font-size="16" fill="white">
-    Marker positions based on published grid references
-  </text>
-  <text x="400" y="940" text-anchor="middle"
-    font-size="15" fill="white">
-    Connecting line is approximate · Not for navigation
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1160" role="img" aria-labelledby="title desc">
+<title id="title">Haytor Audio Walk — detailed stop map</title>
+<desc id="desc">An original schematic map plotting the eleven Haytor Audio Walk stops using the grid references in the Dartmoor National Park Authority transcript. Connecting lines are indicative and are not footpath geometry.</desc>
+<defs>
+  <pattern id="grid" width="125" height="150" patternUnits="userSpaceOnUse">
+    <path d="M125 0H0V150" fill="none" stroke="#c8d1bd" stroke-width="1.4"/>
+  </pattern>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0 0L6 3L0 6" fill="none" stroke="#9a7542" stroke-width="1.4"/>
+  </marker>
+  <style>
+    .place{font: bold 17px Arial,sans-serif;fill:#284438}
+    .small{font:14px Arial,sans-serif;fill:#52665a}
+    .gridlabel{font:12px Arial,sans-serif;fill:#758477}
+    .stop{fill:#19382e;stroke:#fff;stroke-width:4}
+    .num{font:bold 17px Arial,sans-serif;fill:#fff;text-anchor:middle}
+    .leader{stroke:#62776a;stroke-width:1.5;fill:none}
+    .ref{font:12px Arial,sans-serif;fill:#6d786d}
+  </style>
+</defs>
+<rect width="900" height="1160" fill="#f6f4ed"/>
+<text x="450" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="bold" fill="#19382e">HAYTOR AUDIO WALK</text>
+<text x="450" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#987344">6.3 miles · 10 km · circular route · 11 audio stops</text>
+<rect x="55" y="125" width="790" height="850" rx="15" fill="#e9eee2" stroke="#c6d0bd" stroke-width="2"/>
+<rect x="90" y="170" width="750" height="750" fill="url(#grid)"/>
+<!-- Coordinate labels: 100 m grid, labelled every 500 m -->
+<g class="gridlabel" text-anchor="middle">
+<text x="140" y="158">E 740</text><text x="265" y="158">E 745</text><text x="390" y="158">E 750</text><text x="515" y="158">E 755</text><text x="640" y="158">E 760</text><text x="765" y="158">E 765</text><text x="840" y="158">E 768</text>
+</g>
+<g class="gridlabel" text-anchor="end">
+<text x="82" y="925">N 770</text><text x="82" y="775">N 775</text><text x="82" y="625">N 780</text><text x="82" y="475">N 785</text><text x="82" y="325">N 790</text>
+</g>
+<!-- Context labels -->
+<text x="690" y="235" class="place">Haytor Down</text>
+<text x="680" y="257" class="small">open moorland</text>
+<text x="105" y="245" class="place">Hound Tor Down</text>
+<text x="105" y="267" class="small">and Becka Brook valley</text>
+<text x="100" y="875" class="place">Haytor Vale</text>
+<text x="100" y="897" class="small">Visitor / Information Centre area</text>
+<text x="690" y="890" class="place">Haytor Rocks</text>
+<text x="690" y="912" class="small">granite outcrops</text>
+<text x="145" y="585" class="place">Holwell Lawn</text>
+<text x="145" y="607" class="small">open grassland</text>
+<text x="300" y="440" class="place">Greator Rocks</text>
+<text x="300" y="462" class="small">granite outcrops</text>
+<text x="510" y="555" class="place">Smallacombe Rocks</text>
+<text x="510" y="577" class="small">and prehistoric remains</text>
+<text x="150" y="205" class="place">Hound Tor Rocks</text>
+<text x="150" y="227" class="small">and medieval settlement</text>
+<!-- Approximate stop-to-stop connectors; deliberately not shown as footpaths -->
+<path d="M765 830 L615 770 L565 680 L465 500 L315 350 L215 290 L190 380 L115 530 L315 410 L465 500 L565 860 L765 830"
+ fill="none" stroke="#987344" stroke-width="5" stroke-dasharray="12 10" stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#arrow)" opacity=".9"/>
+<!-- Stop 1 -->
+<circle class="stop" cx="765" cy="830" r="20"/><text class="num" x="765" y="836">1</text>
+<path class="leader" d="M784 830L805 815"/><text x="805" y="806" class="place" text-anchor="end">Information Centre</text><text x="805" y="825" class="ref" text-anchor="end">SX765 772</text>
+<!-- Stop 2 -->
+<circle class="stop" cx="615" cy="770" r="20"/><text class="num" x="615" y="776">2</text>
+<path class="leader" d="M596 765L535 735"/><text x="530" y="728" class="place" text-anchor="end">Haytor Quarry</text><text x="530" y="747" class="ref" text-anchor="end">SX759 774</text>
+<!-- Stop 3 -->
+<circle class="stop" cx="565" cy="680" r="20"/><text class="num" x="565" y="686">3</text>
+<path class="leader" d="M545 675L475 650"/><text x="468" y="644" class="place" text-anchor="end">Granite Tramway</text><text x="468" y="663" class="ref" text-anchor="end">SX757 777</text>
+<!-- Stop 4 -->
+<circle class="stop" cx="465" cy="500" r="20"/><text class="num" x="465" y="506">4</text>
+<path class="leader" d="M483 490L530 455"/><text x="538" y="449" class="place">Smallacombe Rocks</text><text x="538" y="468" class="ref">SX753 783</text>
+<!-- Stop 5 -->
+<circle class="stop" cx="315" cy="350" r="20"/><text class="num" x="315" y="356">5</text>
+<path class="leader" d="M296 345L245 325"/><text x="238" y="319" class="place" text-anchor="end">Hound Tor village</text><text x="238" y="338" class="ref" text-anchor="end">SX747 788</text>
+<!-- Stop 6 -->
+<circle class="stop" cx="215" cy="290" r="20"/><text class="num" x="215" y="296">6</text>
+<path class="leader" d="M195 285L145 285"/><text x="138" y="279" class="place" text-anchor="end">Hound Tor Rocks</text><text x="138" y="298" class="ref" text-anchor="end">SX743 790</text>
+<!-- Stop 7 -->
+<circle class="stop" cx="190" cy="380" r="20"/><text class="num" x="190" y="386">7</text>
+<path class="leader" d="M170 385L120 410"/><text x="112" y="405" class="place" text-anchor="end">Cairn Circle &amp; Cist</text><text x="112" y="424" class="ref" text-anchor="end">SX742 787</text>
+<!-- Stop 8 -->
+<circle class="stop" cx="115" cy="530" r="20"/><text class="num" x="115" y="536">8</text>
+<path class="leader" d="M135 535L175 555"/><text x="182" y="560" class="place">Holwell Lawn</text><text x="182" y="579" class="ref">SX739 782</text>
+<!-- Stop 9 -->
+<circle class="stop" cx="315" cy="410" r="20"/><text class="num" x="315" y="416">9</text>
+<path class="leader" d="M335 405L380 385"/><text x="388" y="380" class="place">Greator Rocks</text><text x="388" y="399" class="ref">SX747 786</text>
+<!-- Stop 10, same published location as stop 4 -->
+<circle cx="465" cy="500" r="28" fill="none" stroke="#c58b35" stroke-width="3" stroke-dasharray="5 4"/>
+<circle cx="465" cy="500" r="13" fill="#987344" stroke="#fff" stroke-width="2"/><text x="465" y="505" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">10</text>
+<text x="540" y="615" class="small">Stop 10 returns to</text><text x="540" y="635" class="small">Smallacombe Rocks</text>
+<!-- Stop 11 -->
+<circle class="stop" cx="565" cy="860" r="20"/><text class="num" x="565" y="866">11</text>
+<path class="leader" d="M585 860L635 850"/><text x="642" y="846" class="place">Haytor Rocks</text><text x="642" y="865" class="ref">SX757 771</text>
+<!-- Map key and scale -->
+<rect x="80" y="990" width="740" height="120" rx="12" fill="#fffdf7" stroke="#d4d7ca"/>
+<circle cx="112" cy="1025" r="13" fill="#19382e"/><text x="112" y="1030" class="num" font-size="13">1</text>
+<text x="137" y="1031" class="small">Audio stop</text>
+<path d="M300 1025H375" stroke="#987344" stroke-width="4" stroke-dasharray="10 7"/><text x="390" y="1031" class="small">Indicative stop sequence only</text>
+<path d="M110 1070H235" stroke="#19382e" stroke-width="3"/><path d="M110 1063V1077M235 1063V1077" stroke="#19382e" stroke-width="2"/>
+<text x="245" y="1076" class="small">500 m grid interval</text>
+<text x="490" y="1076" class="small">N ↑</text>
+<text x="450" y="1050" class="small">Grid references are from the official walk transcript.</text>
+<rect x="55" y="1120" width="790" height="28" rx="8" fill="#19382e"/>
+<text x="450" y="1139" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#fff">Original schematic · Stop positions plotted from published grid references · Not for navigation</text>
 </svg>
