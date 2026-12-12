@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1090" role="img" aria-labelledby="title desc">
+<title id="title">Haytor Audio Walk — public rights of way map</title>
+<desc id="desc">Original offline vector map showing public footpaths, bridleways and byways from the supplied Dartmoor rights-of-way GeoJSON, with eleven audio stops positioned from the grid references printed on the existing walk map. The dashed line indicates stop order only, not the exact walking route.</desc>
+<style>
+.title{font:bold 32px Arial,sans-serif;fill:#19382e} .sub{font:17px Arial,sans-serif;fill:#987344} .num{font:bold 15px Arial,sans-serif;fill:#fff} .small{font:14px Arial,sans-serif;fill:#52665a} .legend{font:15px Arial,sans-serif;fill:#33483c}
+</style>
+<rect width="1100" height="1090" fill="#f6f4ed"/>
+<text x="550" y="48" text-anchor="middle" class="title">HAYTOR AUDIO WALK</text>
+<text x="550" y="78" text-anchor="middle" class="sub">6.3 miles · circular route · 11 audio stops</text>
+<rect x="45" y="110" width="1010" height="700" rx="16" fill="#e9eee2" stroke="#c6d0bd" stroke-width="2"/>
+<g stroke="#cbd5c5" stroke-width="1" opacity=".65"><path d="M143.3,125 V795 M198.9,125 V795 M254.5,125 V795 M310.1,125 V795 M365.6,125 V795 M421.2,125 V795 M476.8,125 V795 M532.4,125 V795 M588.0,125 V795 M643.6,125 V795 M699.2,125 V795 M754.8,125 V795 M810.4,125 V795 M865.9,125 V795 M921.5,125 V795 M65,802.8 H1035 M65,747.2 H1035 M65,691.6 H1035 M65,636.0 H1035 M65,580.4 H1035 M65,524.9 H1035 M65,469.3 H1035 M65,413.7 H1035 M65,358.1 H1035 M65,302.5 H1035 M65,246.9 H1035 M65,191.3 H1035 M65,135.7 H1035"/>
+</g>
+<g><path d="M765.0,610.9 L767.1,609.3 L770.9,611.1 L773.9,609.5 M850.7,598.0 L821.2,607.5 L807.8,615.2 L790.9,617.4 M866.2,296.7 L864.8,291.4 L860.1,284.1 L857.9,276.3 L852.0,266.9 L842.3,260.4 L837.8,252.2 L831.5,248.3 L830.1,242.6 L824.7,235.8 L813.0,224.7 L808.4,214.1 L809.7,210.2 L808.5,206.2 M827.5,283.1 L827.3,281.1 M574.8,371.8 L575.6,367.3 L574.2,356.3 L571.0,352.6 L572.5,330.6 L569.8,313.6 L564.6,305.1 L562.9,304.5 M616.8,294.6 L618.4,292.1 L616.9,288.3 L620.3,285.3 M620.3,285.3 L618.9,277.8 L621.1,266.3 L620.3,252.2 L614.4,236.7 L610.2,233.6 M701.5,268.4 L708.8,264.3 L716.1,256.4 L733.2,246.0 L732.9,237.8 L723.3,209.2 L716.3,197.8 L713.8,197.6 L709.1,193.8 L710.9,191.4 M620.3,285.3 L623.4,291.0 L627.3,293.1 L636.0,290.5 L648.1,291.4 L652.3,289.2 L660.1,290.8 L675.4,286.5 L683.7,288.4 L694.9,288.4 L699.1,286.6 L700.6,283.8 L701.6,270.4 M827.3,281.1 L827.6,279.1 L831.3,278.2 L838.3,283.0 L841.5,282.7 L830.9,268.4 L826.1,264.1 L816.4,259.5 L809.7,250.4 L803.5,248.8 L785.9,248.8 L769.5,239.2 L758.8,229.5 L753.6,220.6 L741.7,205.8 L728.8,193.5 L727.7,187.3 L722.8,182.8" fill="none" stroke="#6d8b72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>
+<path d="M888.8,557.7 L874.2,546.9 L868.7,545.1 L842.5,529.2 L832.6,527.6 L820.5,521.9 L815.4,522.3 L808.5,520.6 L778.9,510.0 L757.2,495.7 L741.9,483.4 M765.0,610.9 L763.8,606.6 L765.3,604.1 L773.9,609.5 M773.9,609.5 L786.3,616.3 L790.9,617.4 M790.9,617.4 L803.4,622.6 L815.8,633.0 L823.2,633.3 M747.4,696.9 L765.1,703.1 L780.2,715.3 M776.6,772.2 L767.5,748.8 L764.8,747.9 L761.1,752.2 L730.8,739.8 M580.5,449.4 L575.0,454.8 L567.6,455.9 L565.5,454.2 L564.7,445.3 L556.8,441.1 M755.1,422.9 L764.1,419.3 L781.9,408.9 L808.2,390.0 M337.5,313.3 L364.4,313.4 L407.5,317.7 M211.2,279.0 L231.1,296.1 L256.9,304.4 L270.6,302.5 L305.1,304.3 L337.5,313.3 M408.1,312.5 L498.1,253.9 L499.9,250.4 L503.1,249.4 L505.9,250.9 L511.1,245.2 L512.5,241.3 L515.6,240.0 M412.2,400.6 L420.8,419.2 L429.1,430.2 L480.7,451.7 M480.7,451.7 L488.5,451.6 L496.5,449.6 L506.6,442.4 L530.8,431.6 L547.5,434.9 L553.7,437.7 L556.8,441.1 M580.5,449.4 L588.7,443.6 L596.4,436.2 L597.8,433.0 L600.2,421.1 L598.4,410.3 L596.5,407.9 L597.1,403.9 L598.7,402.8 M484.1,382.5 L482.4,398.3 L482.9,416.4 L479.0,438.6 L480.7,451.7 M755.1,422.9 L714.6,441.4" fill="none" stroke="#b17a35" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>
+<path d="M827.5,283.1 L814.5,280.7 L801.1,275.0 L788.4,275.3 L782.7,273.7 L782.5,271.3 M827.5,283.1 L848.3,293.9 L858.9,305.2 M701.5,268.4 L701.6,270.4 M701.6,270.4 L711.4,267.5 L722.1,261.8 L727.5,261.0 L737.8,265.9 L748.0,266.7 L745.7,270.6 L747.2,271.9 L753.5,270.2 L758.6,266.4 L769.4,263.9 L775.6,265.6 L780.9,268.7 L782.5,271.3 M680.9,245.1 L692.5,257.4 L698.9,268.3 L701.5,268.4 M692.3,380.4 L662.3,391.3 L642.5,385.5 L632.7,384.6 L631.4,381.9 L625.2,380.8 L610.8,388.3 L601.9,400.9 L598.7,402.8 M593.6,387.0 L595.8,389.1 L596.4,396.5 L598.6,402.7" fill="none" stroke="#6c7480" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/></g>
+<path d="M699.2,613.8 L632.5,591.6 L610.2,558.2 L565.8,491.5 L499.1,435.9 L454.6,413.7 L443.5,447.0 L410.1,502.6 L499.1,458.1 L565.8,491.5 L610.2,624.9" fill="none" stroke="#987344" stroke-width="3.2" stroke-dasharray="9 8" opacity=".85"/>
+<circle cx="699.2" cy="613.8" r="16" fill="#19382e" stroke="#fff" stroke-width="3"/><text x="699.2" y="618.8" text-anchor="middle" class="num">1</text>
+<circle cx="632.5" cy="591.6" r="16" fill="#19382e" stroke="#fff" stroke-width="3"/><text x="632.5" y="596.6" text-anchor="middle" class="num">2</text>
+<circle cx="610.2" cy="558.2" r="16" fill="#19382e" stroke="#fff" stroke-width="3"/><text x="610.2" y="563.2" text-anchor="middle" class="num">3</text>
+<circle cx="565.8" cy="491.5" r="16" fill="#19382e" stroke="#fff" stroke-width="3"/><text x="565.8" y="496.5" text-anchor="middle" class="num">4</text>
+<circle cx="499.1" cy="435.9" r="16" fill="#19382e" stroke="#fff" stroke-width="3"/><text x="499.1" y="440.9" text-anchor="middle" class="num">5</text>
+<circle cx="454.6" cy="413.7" r="16" fill="#19382e" stroke="#fff" stroke-width="3"/><text x="454.6" y="418.7" text-anchor="middle" class="num">6</text>
+<circle cx="443.5" cy="447.0" r="16" fill="#19382e" stroke="#fff" stroke-width="3"/><text x="443.5" y="452.0" text-anchor="middle" class="num">7</text>
+<circle cx="410.1" cy="502.6" r="16" fill="#19382e" stroke="#fff" stroke-width="3"/><text x="410.1" y="507.6" text-anchor="middle" class="num">8</text>
+<circle cx="499.1" cy="458.1" r="16" fill="#19382e" stroke="#fff" stroke-width="3"/><text x="499.1" y="463.1" text-anchor="middle" class="num">9</text>
+<circle cx="565.8" cy="491.5" r="16" fill="#19382e" stroke="#fff" stroke-width="3"/><text x="565.8" y="496.5" text-anchor="middle" class="num">10</text>
+<circle cx="610.2" cy="624.9" r="16" fill="#19382e" stroke="#fff" stroke-width="3"/><text x="610.2" y="629.9" text-anchor="middle" class="num">11</text>
+<g transform="translate(80 835)"><path d="M0 0V-25 M-7 -14L0 -25L7 -14" stroke="#19382e" stroke-width="2.5" fill="none"/><text x="0" y="18" text-anchor="middle" class="small">N</text></g>
+<path d="M170 835 h55.6 M170 828v14 M225.6 828v14" stroke="#19382e" stroke-width="3" fill="none"/><text x="237.6" y="840" class="small">500 m</text>
+<rect x="70" y="865" width="960" height="145" rx="10" fill="#fffdf7" stroke="#d4d7ca"/>
+<text x="90" y="890" class="legend" font-weight="bold">AUDIO STOPS</text>
+<g class="legend">
+<text x="95" y="916">1  Haytor Information Centre</text><text x="95" y="940">2  Haytor Quarry</text><text x="95" y="964">3  Granite Tramway</text><text x="95" y="988">4  Smallacombe Rocks</text>
+<text x="555" y="916">5  Hound Tor village</text><text x="555" y="940">6  Hound Tor Rocks</text><text x="555" y="964">7  Cairn Circle &amp; Cist</text><text x="555" y="988">8  Holwell Lawn</text>
+<text x="790" y="916">9  Greator Rocks</text><text x="790" y="940">10  Smallacombe Rocks (return)</text><text x="790" y="964">11  Haytor Rocks</text>
+</g>
+<rect x="70" y="1025" width="960" height="42" rx="9" fill="#fffdf7" stroke="#d4d7ca"/>
+<path d="M95 1046h38" stroke="#6d8b72" stroke-width="4"/><text x="142" y="1051" class="legend">Footpath</text>
+<path d="M250 1046h38" stroke="#b17a35" stroke-width="4"/><text x="297" y="1051" class="legend">Bridleway</text>
+<path d="M425 1046h38" stroke="#6c7480" stroke-width="4"/><text x="472" y="1051" class="legend">Byway</text>
+<path d="M590 1046h38" stroke="#987344" stroke-width="3" stroke-dasharray="8 6"/><text x="637" y="1051" class="legend">Audio-stop sequence only</text>
+</svg>
