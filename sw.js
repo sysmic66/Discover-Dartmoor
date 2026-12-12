@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "discover-dartmoor-v71";
+const CACHE_NAME = "discover-dartmoor-v72";
 
 const FILES_TO_CACHE = [
     "./offline-map.svg",
@@ -8,6 +8,8 @@ const FILES_TO_CACHE = [
     "./burrator-arboretum-map.svg",
     "./okehampton-military-ring-road-map.svg",
     "./haytor-audio-offline-map.svg",
+    "./haytor-audio-map.html",
+    "./haytor-public-rights-of-way.geojson",
     "./haytor-quarry-map.svg",
     "./haytor-houndtor-map.svg",
     "./bellever-tor-map.svg",
@@ -46,30 +48,31 @@ self.addEventListener("fetch", event => {
     if (event.request.method !== "GET") return;
 
     if (event.request.mode === "navigate") {
-    event.respondWith(
-        caches.match("./index.html").then(cached => {
-            return cached || fetch(event.request);
-        })
-    );
-    return;
-}
+        event.respondWith(
+            caches.match(event.request).then(cached => {
+                return cached || caches.match("./index.html").then(home => home || fetch(event.request));
+            })
+        );
+        return;
+    }
 
-if (event.request.destination === "image") {
+    const requestUrl = new URL(event.request.url);
+    // Let the browser's HTTP cache honour OpenStreetMap tile expiry headers.
+    if (requestUrl.hostname === "tile.openstreetmap.org") return;
+
+    if (event.request.destination === "image" ||
+        event.request.destination === "script" ||
+        event.request.destination === "style") {
         event.respondWith(
             caches.match(event.request).then(cached => {
                 if (cached) return cached;
-
                 return fetch(event.request).then(response => {
                     if (response.ok || response.type === "opaque") {
                         const responseToCache = response.clone();
-
-                        caches.open(CACHE_NAME).then(cache => {
-                            cache.put(event.request, responseToCache);
-                        });
+                        caches.open(CACHE_NAME).then(cache => cache.put(event.request, responseToCache));
                     }
-
                     return response;
-                });
+                }).catch(() => caches.match(event.request));
             })
         );
     }
