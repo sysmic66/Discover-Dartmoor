@@ -88,33 +88,7 @@ const stops=[
 let current=0;const markers=[];
 function icon(i,active){return L.divIcon({className:'',html:'<span class="stop-marker '+(active?'active':'')+(i===6?' tor-marker':'')+'">'+(i+1)+'</span>',iconSize:[30,30],iconAnchor:[15,15]});}
 stops.forEach((s,i)=>{const m=L.marker(s.ll,{icon:icon(i,false),keyboard:true,title:'Stop '+(i+1)+': '+s.name}).addTo(map);m.on('click',()=>show(i));m.bindTooltip((i+1)+'. '+s.name,{direction:'top'});markers.push(m);});
-// Project each stop independently onto its nearest real route segment.
- // Keep the route's separate OSM ways separate; joining them creates false straight
- // segments between disconnected ways and can pile several markers onto one point.
- function snapStopsToRoute(parts){
-   stops.forEach((s,index)=>{
-     let best=null;
-     parts.forEach(points=>{
-       for(let i=1;i<points.length;i++){
-         const a=points[i-1],b=points[i],lat=s.ll[0]*Math.PI/180;
-         const ax=(a[1]-s.ll[1])*111320*Math.cos(lat),ay=(a[0]-s.ll[0])*111320;
-         const bx=(b[1]-s.ll[1])*111320*Math.cos(lat),by=(b[0]-s.ll[0])*111320;
-         const vx=bx-ax,vy=by-ay,den=vx*vx+vy*vy;
-         const t=den?Math.max(0,Math.min(1,-(ax*vx+ay*vy)/den)):0;
-         const distance=Math.hypot(ax+t*vx,ay+t*vy);
-         if(!best||distance<best.distance){
-           best={distance,ll:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};
-         }
-       }
-     });
-     // Only move a stop when a mapped segment is reasonably close to its location.
-     if(best&&best.distance<180){
-       s.ll=best.ll;
-       if(markers[index])markers[index].setLatLng(best.ll);
-     }
-   });
- }
- snapStopsToRoute([routeFallback]);
+// Stop markers keep their authored coordinates; route geometry never moves them.
 function show(i){current=Math.max(0,Math.min(stops.length-1,i));const s=stops[current];document.getElementById('stopTitle').textContent=(current+1)+'. '+s.name;document.getElementById('counter').textContent='STOP '+(current+1)+' OF '+stops.length;document.getElementById('loc').textContent=s.loc;document.getElementById('desc').textContent=s.desc;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===stops.length-1;document.getElementById('next').textContent=current===stops.length-1?'End of stops':'Next stop →';markers.forEach((m,j)=>m.setIcon(icon(j,j===current)));map.panTo(s.ll,{animate:true,duration:.35});}
 document.getElementById('prev').addEventListener('click',()=>show(current-1));document.getElementById('next').addEventListener('click',()=>show(current+1));
 fetch('./bellever-rights-of-way.geojson').then(r=>{if(!r.ok)throw Error('rights-of-way layer unavailable');return r.json()}).then(data=>{const layer=L.geoJSON(data,{style:f=>({color:f.properties.status==='Bridleway'?'#536c9b':'#8b5a8b',weight:3,opacity:.85,dashArray:'5 5'}),onEachFeature:(f,l)=>l.bindPopup('<strong>'+String(f.properties.name||'Public right of way')+'</strong><br>'+String(f.properties.status||''))}).addTo(map);L.control.layers(null,{'Devon public rights of way':layer},{collapsed:true,position:'bottomright'}).addTo(map);}).catch(()=>{status.textContent+=' Public-rights-of-way overlay could not be loaded.'});
