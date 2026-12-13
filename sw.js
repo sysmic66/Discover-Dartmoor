@@ -1,8 +1,8 @@
-const CACHE_NAME = "discover-dartmoor-v81";
+const CACHE_NAME = "discover-dartmoor-v82";
 const FILES_TO_CACHE = [
   "./offline-map.svg","./lydford-railway-path-map.svg","./shipley-bridge-avon-dam-map.svg",
   "./burrator-arboretum-map.svg","./okehampton-military-ring-road-map.svg","./haytor-audio-offline-map.svg",
-  "./haytor-audio-map.html","./bellever-tor-audio-map.html?v=20261213d","./bellever-rights-of-way.geojson",
+  "./haytor-audio-map.html","./bellever-tor-audio-map.html?v=20261213i","./bellever-rights-of-way.geojson",
   "./haytor-public-rights-of-way.geojson","./haytor-quarry-map.svg","./haytor-houndtor-map.svg",
   "./bellever-tor-map.svg","./haytor-emsworthy-map.svg","./","./index.html","./manifest.json",
   "./icon-192.png","./icon-512.png"
@@ -35,7 +35,7 @@ self.addEventListener("fetch", event => {
       if(cached) return cached;
       try{return await fetch(event.request);}catch(e){
         if(url.pathname.endsWith("/bellever-tor-audio-map.html")) {
-          const map=await caches.match("./bellever-tor-audio-map.html?v=20261213b");
+          const map=await caches.match("./bellever-tor-audio-map.html?v=20261213i");
           if(map) return map;
         }
         return (await caches.match("./index.html"))||Response.error();
