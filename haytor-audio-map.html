@@ -1,67 +1,200 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#19382e">
-<title>Haytor Audio Walk Map · Discover Dartmoor</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<title>Haytor walk: stop map</title>
 <style>
+:root{--bg:#f1f0ec;--ink:#24262a;--mute:#5d6168;--card:#fff;--line:#d6d4cd;--acc:#2f5d2a}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1c1f;--ink:#ecebe6;--mute:#a4a8af;--card:#26282c;--line:#3a3d43;--acc:#9fcf8f}}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;font-family:Arial,sans-serif;background:#f6f4ed;color:#19382e}
-header{padding:13px 16px;background:#19382e;color:#fff}
-header strong{font-family:Georgia,serif;font-size:19px}
-header p{margin:5px 0 0;color:#e3d4b7;font-size:12px}
-#status{padding:9px 14px;background:#e5eadf;font-size:12px;line-height:1.45}
-#map{height:calc(100% - 132px);min-height:390px;background:#e8eddf}
-#legend{position:absolute;z-index:500;bottom:18px;left:12px;background:#fffdf7;padding:10px 12px;border:1px solid #d8d2c2;border-radius:9px;box-shadow:0 2px 10px #0002;font-size:12px;line-height:1.8}
-.key{display:inline-block;width:23px;height:4px;margin-right:7px;vertical-align:middle;border-radius:4px}
-footer{padding:8px 12px;background:#19382e;color:#e8e8df;font-size:11px;text-align:center}
-@media(max-width:480px){#map{height:calc(100% - 145px)}#legend{bottom:54px;font-size:11px}}
+body{margin:0 auto;max-width:520px;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+h1{font-size:1.35rem;margin:0}
+.sub{color:var(--mute);font-size:.92rem;margin:0 0 10px}
+.wrap{overflow:auto;height:440px;border:1px solid var(--line);border-radius:10px;background:#e9e5d5}
+svg{display:block;width:760px;height:600px}
+.m{cursor:pointer}
+.m circle{fill:#2f5d2a;stroke:#fff;stroke-width:2}
+.m text{fill:#fff;font:700 12px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.m.on circle{fill:#4b3b6b;stroke-width:3}
+.m:focus{outline:none}.m:focus-visible circle{stroke:#ffd34d;stroke-width:3}
+.lb{font:italic 12px Georgia,serif;fill:#2c3a22;text-anchor:middle;paint-order:stroke;stroke:#e4ead0;stroke-width:3px;pointer-events:none}
+.gl{font:11px system-ui,sans-serif;fill:#7d8566}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font-size:.8rem;color:var(--mute)}
+.leg i{display:inline-block;width:20px;height:0;vertical-align:middle;margin-right:5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:10px;min-height:140px}
+.card h2{font-size:1.1rem;margin:0 0 2px}.card .g{color:var(--mute);font:.82rem system-ui,sans-serif;margin:0 0 6px}.card p{margin:0}
+.nav{display:flex;justify-content:space-between;margin-top:10px}
+button{font:600 .95rem system-ui,sans-serif;background:none;color:var(--ink);border:1px solid var(--acc);border-radius:6px;padding:9px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{color:var(--mute);font-size:.82rem;margin-top:14px}
 </style>
 </head>
 <body>
-<header><strong>Haytor Audio Walk</strong><p>Interactive route-area map · 6.3 miles · 11 guided stops</p></header>
-<div id="status">Loading the local public rights-of-way data…</div>
-<div id="map" role="application" aria-label="Interactive map of public rights of way around Haytor"></div>
-<div id="legend">
-<div><span class="key" style="background:#397653"></span>Public footpath</div>
-<div><span class="key" style="background:#b17a35"></span>Public bridleway</div>
-<div><span class="key" style="background:#66758a"></span>Byway</div>
+<h1>Haytor walk</h1>
+<p class="sub">Haytor walk map with an Environment Agency LiDAR terrain layer. Swipe the map, tap a stop.</p>
+<div class="wrap" id="wrap">
+<svg id="map" viewBox="0 0 680 540" role="group" aria-label="Map of the Haytor walk stops, north at top">
+  <defs>
+    <linearGradient id="moorBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eee9d8"/><stop offset=".52" stop-color="#e3e3c9"/><stop offset="1" stop-color="#d8dfc2"/></linearGradient>
+    <radialGradient id="hillShade"><stop offset="0" stop-color="#a9b18a" stop-opacity=".62"/><stop offset=".58" stop-color="#c4c9a7" stop-opacity=".34"/><stop offset="1" stop-color="#dfe2c8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="slope" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9da783" stop-opacity=".28"/><stop offset=".5" stop-color="#e8e3cf" stop-opacity="0"/><stop offset="1" stop-color="#7e9272" stop-opacity=".22"/></linearGradient>
+    <pattern id="moorSpeckle" width="26" height="24" patternUnits="userSpaceOnUse"><circle cx="5" cy="7" r=".8" fill="#a8a47d" opacity=".35"/><circle cx="19" cy="17" r=".65" fill="#9eaa80" opacity=".32"/><path d="M11 20l2-3" stroke="#a4a783" stroke-width=".7" opacity=".35"/></pattern>
+  </defs>
+  <rect width="680" height="540" fill="url(#moorBase)"/>
+  <!-- broad, softly shaded upland ridges: drawn as cartographic relief, not survey elevation -->
+  <ellipse cx="170" cy="150" rx="150" ry="112" fill="url(#hillShade)"/>
+  <ellipse cx="430" cy="105" rx="175" ry="120" fill="url(#hillShade)"/>
+  <ellipse cx="500" cy="365" rx="180" ry="125" fill="url(#hillShade)"/>
+  <ellipse cx="245" cy="385" rx="155" ry="120" fill="url(#hillShade)"/>
+  <path d="M0 0H680V540H0Z" fill="url(#moorSpeckle)" opacity=".8"/>
+  <path d="M0 180C85 120 128 110 205 130S330 205 400 170 560 85 680 125V0H0Z" fill="url(#slope)"/>
+  <path d="M0 400C95 345 150 350 220 390S360 470 440 425 575 330 680 370V540H0Z" fill="url(#slope)"/>
+  <g id="terrainContours" fill="none" stroke="#a4a17e" stroke-width="1.05" opacity=".62">
+    <!-- nested contour-like lines around the upland tops -->
+    <path d="M35 120C55 52 150 22 220 54S295 126 260 190 160 238 88 204 20 168 35 120Z"/>
+    <path d="M60 122C78 72 145 48 202 72S270 127 240 174 164 209 105 187 45 158 60 122Z"/>
+    <path d="M88 125C104 91 151 75 190 91S239 130 220 159 168 184 125 169 76 149 88 125Z"/>
+    <path d="M325 92C350 30 450 12 520 48S620 115 585 180 485 220 405 194 300 150 325 92Z"/>
+    <path d="M354 96C376 53 445 39 501 64S579 119 554 164 482 194 424 175 335 139 354 96Z"/>
+    <path d="M386 101C405 72 451 64 487 80S542 119 524 148 476 171 438 158 371 130 386 101Z"/>
+    <path d="M395 360C420 295 515 278 588 316S674 394 642 452 550 505 476 476 370 420 395 360Z"/>
+    <path d="M425 365C448 321 510 310 565 337S635 397 610 438 548 473 496 452 405 410 425 365Z"/>
+    <path d="M455 370C473 342 515 337 549 353S596 397 578 422 540 443 508 430 440 399 455 370Z"/>
+    <path d="M75 370C105 315 190 300 250 330S326 402 294 455 208 505 145 477 48 424 75 370Z"/>
+    <path d="M105 374C128 337 185 326 230 347S295 405 270 441 210 474 164 455 82 412 105 374Z"/>
+  </g>
+  <g id="terrainFeatures" opacity=".85">
+    <!-- beck and drainage lines -->
+    <path d="M280 185C300 210 315 232 302 252S278 279 294 302 322 327 308 354 282 382 296 410" fill="none" stroke="#8eb4b2" stroke-width="3" opacity=".75"/>
+    <path d="M280 185C300 210 315 232 302 252S278 279 294 302 322 327 308 354 282 382 296 410" fill="none" stroke="#f0f0df" stroke-width=".9" opacity=".9"/>
+    <!-- rough moorland and woodland texture blocks -->
+    <path d="M520 205C560 190 620 205 650 245L635 300C585 315 545 290 520 255Z" fill="#9eaf8d" opacity=".28" stroke="#8c9c7d" stroke-width="1"/>
+    <path d="M35 275C65 245 110 250 135 278L120 320 55 325Z" fill="#a6b18a" opacity=".22" stroke="#929d79" stroke-width="1"/>
+    <path d="M440 25l12 10m-4-15 12 10m-4-15 12 10m-4-15 12 10" stroke="#899a7a" stroke-width="2" opacity=".45"/>
+  </g>
+  <!-- Real Environment Agency LiDAR Digital Terrain Model image. The underlying terrain illustration remains as a fallback if offline. -->
+  <g id="lidarLayer" opacity="0.88">
+    <image id="lidarRelief" x="60" y="60" width="572" height="440" preserveAspectRatio="none"
+      href="https://environment.data.gov.uk/spatialdata/lidar-composite-digital-terrain-model-dtm-1m/wms?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;LAYERS=LIDAR_Composite_DTM_1m&amp;STYLES=&amp;CRS=EPSG%3A27700&amp;BBOX=273900%2C77000%2C276500%2C79000&amp;WIDTH=572&amp;HEIGHT=440&amp;FORMAT=image%2Fpng&amp;TRANSPARENT=TRUE" />
+  </g>
+  <g id="decor"></g>
+  <g id="grid"></g>
+  <path id="out" d="" fill="none" stroke="#2f5d2a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path id="back" d="" fill="none" stroke="#c4691f" stroke-width="4" stroke-dasharray="8 6" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="icons"></g><g id="labels"></g><g id="marks"></g>
+  <g transform="translate(60 515)"><line x1="0" y1="0" x2="110" y2="0" stroke="#2c3a22" stroke-width="3"/><line x1="0" y1="-5" x2="0" y2="5" stroke="#2c3a22" stroke-width="2"/><line x1="110" y1="-5" x2="110" y2="5" stroke="#2c3a22" stroke-width="2"/><text x="55" y="-8" class="lb" style="font-style:normal">500 m</text></g>
+  <g transform="translate(640 36)"><path d="M0-18l8 24-8-6-8 6z" fill="#2c3a22"/><text y="22" class="lb" style="font-style:normal;font-weight:700">N</text></g>
+</svg>
 </div>
-<footer>Path data: Dartmoor public rights of way · © OpenStreetMap contributors for the online basemap</footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div class="leg">
+  <span><i style="border-top:4px solid #2f5d2a"></i>Outward</span>
+  <span><i style="border-top:3px dashed #c4691f"></i>Return</span>
+  <span>Outward and return route: traced from DNPA map and transcript; intermediate bends approximate</span>
+</div>
+<p id="lidarStatus" class="note" style="margin:4px 0 0">Loading Environment Agency LiDAR terrain…</p>
+<div class="card" aria-live="polite"><h2 id="t"></h2><p class="g" id="g"></p><p id="d"></p></div>
+<div class="nav"><button id="prev">Previous stop</button><button id="next">Next stop</button></div>
+<p class="note">Stop positions use six-figure grid references (approximately 100 m precision). The numbered stops use the grid references in the Dartmoor National Park Authority audio-walk transcript. The route follows the published DNPA map and transcript; intermediate bends are approximate, not surveyed GPS tracks. Terrain shading and contour-style lines are illustrative unless the live LiDAR layer loads. Always check current access and conditions, and carry a current Ordnance Survey map. <a href="https://www.dartmoor.gov.uk/__data/assets/pdf_file/0025/167254/haytor_audio_walk_map.pdf" target="_blank" rel="noopener">View the original DNPA route map</a>.</p>
 <script>
-(function(){
- const status=document.getElementById('status');
- const map=L.map('map',{zoomControl:true}).setView([50.592,-3.765],13);
- const onlineLayer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-   maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
- });
- if(navigator.onLine){
-   onlineLayer.addTo(map);
-   status.textContent='Online map: detailed streets, places and paths. Switch off your connection to check the saved public-rights-of-way layer.';
- }else{
-   status.textContent='Offline map: the saved public-rights-of-way network is available. Online background mapping is not downloaded, so roads, contours and place labels may be absent.';
- }
- window.addEventListener('online',()=>{if(!map.hasLayer(onlineLayer))onlineLayer.addTo(map);status.textContent='Online map: detailed streets, places and paths.';});
- window.addEventListener('offline',()=>{if(map.hasLayer(onlineLayer))map.removeLayer(onlineLayer);status.textContent='Offline map: saved public-rights-of-way paths remain available. Background map tiles are not stored.';});
- fetch('./haytor-public-rights-of-way.geojson').then(r=>{if(!r.ok)throw new Error('Could not load saved path data');return r.json();}).then(data=>{
-   const paths=L.geoJSON(data,{style:f=>{
-     const type=(f.properties&&f.properties.Status)||'Footpath';
-     const colours={Footpath:'#397653',Bridleway:'#b17a35',Byway:'#66758a'};
-     return {color:colours[type]||'#397653',weight: type==='Footpath'?2.5:3,opacity:.9};
-   },onEachFeature:(f,layer)=>{
-     const p=f.properties||{};
-     layer.bindPopup('<strong>'+String(p.Parish_Sta||'Public right of way').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</strong><br>'+String(p.Status||''));
-   }}).addTo(map);
-   map.fitBounds(paths.getBounds(),{padding:[18,18]});
-   status.textContent=navigator.onLine
-     ? 'Online detailed map with the local Haytor public-rights-of-way network highlighted. Tap a path for its recorded status.'
-     : 'Offline path map ready. The local footpaths, bridleways and byways are saved on this device; the online background map is not available offline.';
- }).catch(err=>{status.textContent='The local path data could not be loaded. Reconnect to the internet and reopen this map.';console.error(err);});
- setTimeout(()=>map.invalidateSize(),250);
-})();
+var S=[
+{n:"Haytor Information Centre",l:"Info centre",ic:"info",e:765,no:772,io:[-34,0],lo:[0,28],t:"Start here, at the car park entrance. Pick up leaflets and learn about the moor, then head up the path towards the quarry."},
+{n:"Haytor Quarry",l:"Quarry",ic:"quarry",e:759,no:774,io:[-36,-6],lo:[-4,-24],t:"A former granite quarry. Look for tool marks on the unsplit stone, the quarry pond and the old winding gear."},
+{n:"Granite Tramway",l:"Tramway",ic:"tram",e:757,no:777,io:[36,0],lo:[36,24],t:"Built in 1820. Horse-drawn trucks ran on granite rails, carrying stone towards the Stover Canal and Teignmouth."},
+{n:"Smallacombe Rocks",l:"Smallacombe Rocks",ic:"tor",e:753,no:783,io:[38,-14],lo:[38,14],t:"Footings of a prehistoric round house, around 3,500 years old, and views over the Becka Brook valley."},
+{n:"Hound Tor Medieval Village",l:"Hound Tor village",ic:"ruins",e:747,no:788,io:[38,-4],lo:[38,22],t:"Ruined longhouses from about the 13th century, built so people and animals shared one roof."},
+{n:"Hound Tor Rocks",l:"Hound Tor Rocks",ic:"tor",e:743,no:790,io:[-34,-4],lo:[-34,24],t:"Craggy granite outcrops. Legend has hounds turned to stone here, and the site is linked with The Hound of the Baskervilles."},
+{n:"Cairn Circle and Cist",l:"Cairn circle",ic:"cairn",e:742,no:787,io:[-34,6],lo:[-34,32],t:"A Bronze Age burial site: a stone-lined chamber that would once have sat under a mound of earth."},
+{n:"Holwell Lawn",l:"Holwell Lawn",ic:"grass",e:739,no:782,io:[32,12],lo:[4,-24],t:"Open moorland, bright with bluebells in May. Watch for birds and grazing livestock."},
+{n:"Greator Rocks",l:"Greator Rocks",ic:"tor",e:747,no:786,io:[38,6],lo:[38,32],t:"Granite outcrops with views across to Haytor Rocks."},
+{n:"Smallacombe Rocks (return)",l:"",ic:"",e:753,no:783,mo:[0,30],t:"Same place as stop 4. You pass the round house again, then head back along the tramway path towards Haytor."},
+{n:"Haytor Rocks",l:"Haytor Rocks",ic:"tor",e:757,no:771,io:[-38,0],lo:[0,30],t:"The finish. Walk between the great granite masses for views to the coast, Newton Abbot and Bovey Tracey."}
+];
+var BR={e:752,no:787};
+function X(e){return 60+(e-739)*22}function Y(n){return 60+(790-n)*22}
+var NS="http://www.w3.org/2000/svg",cur=0,n=S.length;
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+var sd=7;function rnd(){sd=(sd*16807)%2147483647;return sd/2147483647}
+var dg=document.getElementById("decor");
+function near(x,y,r){return S.some(function(s){return Math.hypot(X(s.e)-x,Y(s.no)-y)<r})}
+for(var k=0;k<110;k++){var x=22+rnd()*636,y=22+rnd()*496;if(near(x,y,54))continue;
+  el("path",{d:"M"+x+" "+y+"l-3 -6M"+x+" "+y+"l0 -7M"+x+" "+y+"l3 -6",stroke:"#6c8744","stroke-width":1.2,fill:"none",opacity:.6},dg)}
+for(var k=0;k<26;k++){var x=30+rnd()*620,y=30+rnd()*480;if(near(x,y,60))continue;
+  [[0,0,4],[6,2,3],[-5,3,3.5]].forEach(function(c){el("circle",{cx:x+c[0],cy:y+c[1],r:c[2],fill:"#b9b84c",opacity:.55},dg)})}
+for(var k=0;k<22;k++){var x=30+rnd()*620,y=30+rnd()*480;if(near(x,y,64))continue;
+  el("ellipse",{cx:x,cy:y,rx:4+rnd()*4,ry:3+rnd()*2,fill:"#aaa9a1",stroke:"#84837b",opacity:.85},dg)}
+el("rect",{x:6,y:6,width:668,height:528,fill:"none",stroke:"#6f7a45","stroke-width":2.5,rx:4},dg);
+el("rect",{x:11,y:11,width:658,height:518,fill:"none",stroke:"#6f7a45","stroke-width":.8,rx:3},dg);
+var gr=document.getElementById("grid");
+[740,750,760].forEach(function(e){var x=60+(e-739.5)*22;el("line",{x1:x,y1:20,x2:x,y2:505,stroke:"#a9b57e","stroke-width":1},gr);var t=el("text",{x:x+4,y:530,"class":"gl"},gr);t.textContent="E "+(e/10)});
+[770,780,790].forEach(function(m){var y=60+(790.5-m)*22;el("line",{x1:20,y1:y,x2:660,y2:y,stroke:"#a9b57e","stroke-width":1},gr);var t=el("text",{x:24,y:y-4,"class":"gl"},gr);t.textContent="N "+(m/10)});
+function pt(s){return X(s.e)+","+Y(s.no)}
+// Route is plotted in the same SX grid-reference coordinates as the stops.
+// The numbered stops are the published audio-walk transcript positions.
+// Intermediate bends follow the DNPA route map and transcript; they are
+// indicative route tracing, not a surveyed GPS track.
+function gridPath(points){
+  return points.map(function(p,i){return (i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)}).join(' ');
+}
+// Outward leg: Information Centre, quarry, tramway, Smallacombe, Hound Tor,
+// cairn circle, Holwell Lawn and Greator Rocks.
+var outwardGrid=[
+ [765,772],[764,772.5],[762.5,773.3],[761,774],[759,774],
+ [758.2,775],[757.6,776],[757,777],
+ [756,779],[754.5,781],[753,783],
+ [752.5,784.5],[752,786],[752,787],
+ [750.5,787.6],[749,787.9],[747,788],
+ [745.5,789],[744,790],[743,790],
+ [742.5,789],[742,787],
+ [741,785],[740,783.5],[739,782],
+ [741,783],[743.5,784.5],[745.5,785.5],[747,786]
+];
+// Return leg: retrace from Greator to the clapper bridge, climb back to
+// Smallacombe Rocks, then follow the tramway/path to Haytor Rocks.
+var returnGrid=[
+ [747,786],[748.5,786.5],[750,786.8],[751.2,787],[752,787],
+ [752.5,786],[753,784.5],[753,783],
+ [754,781],[755,778.5],[756,775],[757,771]
+];
+document.getElementById("out").setAttribute("d",gridPath(outwardGrid));
+document.getElementById("back").setAttribute("d",gridPath(returnGrid));
+var IC={
+tor:'<polygon points="-17,9 -11,-5 -3,-12 5,-8 12,-15 19,0 21,9" fill="#9a9a94" stroke="#5f5f5a"/><polygon points="-3,-12 5,-8 12,-15 19,0 9,2" fill="#bdbcb4"/><polygon points="-17,9 -11,-5 -5,3 2,9" fill="#7c7c76"/>',
+quarry:'<ellipse rx="21" ry="12" fill="#8d8d86" stroke="#5f5f5a"/><ellipse rx="12" ry="6" fill="#d8d6cc"/>',
+ruins:'<g fill="none" stroke="#6b5a3e" stroke-width="1.5"><rect x="-16" y="-8" width="14" height="8"/><rect x="2" y="-4" width="14" height="8"/><rect x="-10" y="4" width="10" height="6"/></g>',
+cairn:'<circle r="10" fill="#a8a89f" stroke="#6b6b65"/><circle r="4" fill="#85857e"/>',
+grass:'<g fill="#7a7fd0"><circle cx="-10" cy="-2" r="2.5"/><circle cx="0" cy="4" r="2.5"/><circle cx="9" cy="-4" r="2.5"/><circle cx="4" cy="8" r="2.5"/><circle cx="-6" cy="8" r="2.5"/></g>',
+info:'<rect x="-12" y="-4" width="24" height="14" fill="#d9c9a3" stroke="#6b5a3e"/><polygon points="-14,-4 0,-14 14,-4" fill="#7a6a58"/>',
+tram:'<g stroke="#8b5a2b" stroke-width="2.5"><line x1="-14" y1="-5" x2="14" y2="-5"/><line x1="-14" y1="5" x2="14" y2="5"/><line x1="-8" y1="-8" x2="-8" y2="8"/><line x1="0" y1="-8" x2="0" y2="8"/><line x1="8" y1="-8" x2="8" y2="8"/></g>'};
+var gi=document.getElementById("icons"),gl=document.getElementById("labels"),gm=document.getElementById("marks");
+var bx=X(BR.e),by=Y(BR.no);
+el("circle",{cx:bx,cy:by,r:5,fill:"#8b5a2b",stroke:"#fff","stroke-width":1.5},gi);
+var bt=el("text",{x:bx,y:by-12,"class":"lb"},gl);bt.textContent="Clapper bridge";
+S.forEach(function(s,i){
+  s.x=X(s.e)+(s.mo?s.mo[0]:0);s.y=Y(s.no)+(s.mo?s.mo[1]:0);
+  if(s.ic){var g=el("g",{transform:"translate("+(X(s.e)+s.io[0])+" "+(Y(s.no)+s.io[1])+")"},gi);g.innerHTML=IC[s.ic]}
+  if(s.l){var t=el("text",{x:X(s.e)+s.lo[0],y:Y(s.no)+s.lo[1],"class":"lb"},gl);t.textContent=s.l}
+  var m=el("g",{"class":"m",tabindex:0,role:"button","aria-label":"Stop "+(i+1)+": "+s.n},gm);
+  m.innerHTML='<circle cx="'+s.x+'" cy="'+s.y+'" r="13"/><text x="'+s.x+'" y="'+s.y+'">'+(i+1)+'</text>';
+  m.onclick=function(){show(i)};
+  m.onkeydown=function(k){if(k.key==="Enter"||k.key===" "){k.preventDefault();show(i)}};
+});
+function gref(s){return"Grid reference SX "+s.e+" "+s.no}
+function show(i){
+  cur=i;var s=S[i];
+  document.getElementById("t").textContent=(i+1)+". "+s.n;
+  document.getElementById("g").textContent=gref(s);
+  document.getElementById("d").textContent=s.t;
+  Array.prototype.forEach.call(gm.children,function(c,j){c.classList.toggle("on",j===i)});
+  var w=document.getElementById("wrap");
+  w.scrollTo({left:s.x-w.clientWidth/2,top:s.y-w.clientHeight/2,behavior:"smooth"});
+}
+document.getElementById("prev").onclick=function(){show((cur+n-1)%n)};
+document.getElementById("next").onclick=function(){show((cur+1)%n)};
+var lidar=document.getElementById("lidarRelief"), lidarStatus=document.getElementById("lidarStatus");
+lidar.addEventListener("load",function(){lidarStatus.textContent="Terrain layer: Environment Agency LiDAR DTM (1 m source data). Requires an internet connection. © Environment Agency copyright and/or database right 2022.";});
+lidar.addEventListener("error",function(){document.getElementById("lidarLayer").style.display="none";lidarStatus.textContent="LiDAR layer could not load. Showing the illustrative terrain underneath instead.";});
+show(0);
 </script>
 </body>
 </html>
