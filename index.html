@@ -744,7 +744,7 @@ function openBelleverTorDetails() {
                     Route Map
                 </h3>
 
-                <iframe src="./bellever-tor-audio-map.html"
+                <iframe src="./bellever-tor-audio-map.html?v=20261213b"
                     title="Bellever Tor Trail interactive guided map"
                     style="display:block;width:100%;height:760px;border:0;border-radius:12px;overflow:hidden;"
                     loading="lazy"></iframe>
@@ -19059,7 +19059,7 @@ function goHome(button) {
 <script>
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js")
+        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(registration => registration.update())
             .then(() => console.log("Discover Dartmoor is ready"))
             .catch(error => console.error("Service worker error:", error));
     });
