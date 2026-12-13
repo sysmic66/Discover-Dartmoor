@@ -1,77 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Bellever Tor Trail – Guided Map</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f1f0ec">
+<title>Bellever Tor Trail – Interactive Terrain Map</title>
 <style>
-:root{--bg:#f1f0ec;--ink:#24262a;--mute:#5d6168;--card:#fff;--line:#d6d4cd;--acc:#2f5d2a}
+:root{--bg:#f1f0ec;--ink:#24262a;--mute:#62665f;--card:#fff;--line:#d6d4cd;--green:#19382e;--gold:#987344}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{max-width:520px;height:100vh;height:100dvh;min-height:0;margin:0 auto;padding:8px;background:var(--bg);color:var(--ink);font:15px/1.45 Georgia,"Times New Roman",serif;display:flex;flex-direction:column}
-h1{font-size:1.25rem;line-height:1.2;margin:0;flex:0 0 auto}
-.sub{color:var(--mute);font-size:.82rem;line-height:1.3;margin:3px 0 7px;flex:0 0 auto}
-#map{flex:1 1 0;min-height:0;height:0;width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#e4e8dc}
-.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 0;font-size:.75rem;color:var(--mute);flex:0 0 auto}
-.leg i{display:inline-block;width:20px;height:0;vertical-align:middle;margin-right:5px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 11px;margin-top:6px;min-height:82px;flex:0 0 auto}
-.stophead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.stophead strong{font-size:1.05rem;line-height:1.2}
-.count{font:700 .72rem system-ui,sans-serif;color:var(--mute);white-space:nowrap}
-#desc{font-size:.84rem;line-height:1.35;margin:4px 0 0;color:var(--ink)}
-.controls{display:flex;justify-content:space-between;margin-top:6px;gap:10px;flex:0 0 auto}
-button{font:600 .88rem system-ui,sans-serif;background:none;color:var(--ink);border:1px solid var(--acc);border-radius:6px;padding:8px 14px;cursor:pointer;flex:1}
-button:disabled{opacity:.4}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.controls .next{background:var(--acc);color:#fff}
-.note{color:var(--mute);font-size:.68rem;line-height:1.25;margin:5px 0 0;flex:0 0 auto}
-.pin{width:29px;height:29px;border-radius:50%;background:#2f5d2a;border:2px solid #fff;color:#fff;font-weight:bold;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px #0008}
-.pin.active{background:#c58a36;color:#172d23;width:35px;height:35px;font-size:15px}
-.leaflet-control-attribution{font-size:9px!important}
-.leaflet-control-scale-line{font-size:9px!important}
-@media(max-height:650px){body{padding:6px}h1{font-size:1.12rem}.sub{margin:2px 0 5px}.panel{padding:6px 9px;min-height:72px}#desc{font-size:.78rem}.controls{margin-top:5px}button{padding:7px}.note{font-size:.62rem;margin-top:4px}.leg{margin-top:4px}}
+body{max-width:760px;margin:auto;height:100dvh;min-height:0;padding:8px;background:var(--bg);color:var(--ink);font:15px/1.4 Georgia,"Times New Roman",serif;display:flex;flex-direction:column;gap:5px}
+header{flex:0 0 auto}
+h1{font-size:1.28rem;line-height:1.15;margin:0;color:var(--green)}
+.sub{font: .78rem/1.3 system-ui,sans-serif;color:var(--mute);margin:3px 0 0}
+.mapframe{position:relative;flex:1 1 auto;min-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#e5e8d7;box-shadow:0 1px 3px #0001}
+svg{display:block;width:100%;height:100%;touch-action:pan-y pinch-zoom}
+.pin{cursor:pointer}.pin circle{fill:var(--green);stroke:white;stroke-width:3}.pin text{font:700 17px system-ui,sans-serif;fill:white;text-anchor:middle;dominant-baseline:central;pointer-events:none}.pin.active circle{fill:#c28a3e;stroke:#fff;stroke-width:4}.pin:focus{outline:none}.pin:focus-visible circle{stroke:#182b22;stroke-width:6}
+.mapbadge{position:absolute;top:8px;left:8px;background:#fffE;border:1px solid #d5d5c9;border-radius:7px;padding:5px 8px;font:600 11px system-ui,sans-serif;color:#354638}
+.north{position:absolute;right:10px;top:8px;background:#fffE;border-radius:7px;padding:4px 7px;font:700 12px system-ui,sans-serif;color:var(--green)}
+.key{position:absolute;left:8px;bottom:8px;background:#fffE;border:1px solid #d5d5c9;border-radius:7px;padding:5px 8px;font:11px system-ui,sans-serif;color:#39443b}
+.key i{display:inline-block;width:22px;border-top:4px solid #b56f2c;vertical-align:middle;margin-right:5px}
+.card{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;box-shadow:0 1px 3px #00000008}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2{font-size:1.03rem;line-height:1.2;margin:0;color:var(--green)}
+.count{font:700 .68rem system-ui,sans-serif;color:var(--mute);white-space:nowrap}
+.gridref{font: .68rem system-ui,sans-serif;color:var(--gold);margin:3px 0 0}
+.desc{font-size:.82rem;line-height:1.32;margin:4px 0 0}
+.controls{display:flex;gap:8px;margin-top:7px}
+button{flex:1;min-width:0;border:1px solid var(--green);border-radius:7px;background:white;color:var(--green);font:600 .8rem system-ui,sans-serif;padding:8px 7px}
+button.next{background:var(--green);color:white}
+button:disabled{opacity:.38}
+.foot{flex:0 0 auto;font: .61rem/1.2 system-ui,sans-serif;color:var(--mute);margin:0 2px}
+@media(max-height:650px){body{padding:5px;gap:4px}h1{font-size:1.12rem}.sub{font-size:.69rem}.card{padding:6px 9px}h2{font-size:.94rem}.desc{font-size:.74rem;margin-top:3px}.controls{margin-top:5px}button{padding:6px}.foot{font-size:.56rem}}
+@media(min-width:600px){body{padding:12px}.card{padding:12px 15px}.desc{font-size:.9rem}}
 </style>
 </head>
 <body>
-<h1>Bellever Tor Trail</h1>
-<p class="sub">2.5 miles · Circular walk · Tap a numbered stop or use the controls below.</p>
-<div id="map" role="application" aria-label="Interactive topographic map of Bellever Tor Trail"></div>
-<div class="leg"><span><i style="border-top:4px solid #b56f2c"></i>Indicative walking route</span><span>Topographic terrain</span></div>
-<div class="panel" aria-live="polite">
- <div class="stophead"><strong id="stopTitle">1. Bellever Forest Car Park</strong><span class="count" id="counter">STOP 1 OF 8</span></div>
- <p id="desc">Start at the Bellever Forest car park. Check the route, prepare your footwear and follow the marked forest trail.</p>
- <div class="controls"><button id="prev" onclick="move(-1)" disabled>← Previous stop</button><button class="next" id="next" onclick="move(1)">Next stop →</button></div>
+<header><h1>Bellever Tor Trail</h1><p class="sub">2.5 miles · Circular walk · Tap a numbered stop to explore the route.</p></header>
+<div class="mapframe" id="mapframe" aria-label="Interactive terrain map">
+<svg id="map" viewBox="0 0 900 660" role="group" aria-label="Bellever Tor trail map, north at top" preserveAspectRatio="xMidYMid meet">
+<defs>
+ <linearGradient id="base" x2="1" y2="1"><stop stop-color="#e8e8d5"/><stop offset=".55" stop-color="#dce5d0"/><stop offset="1" stop-color="#d3ddc6"/></linearGradient>
+ <pattern id="grain" width="27" height="25" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r="1.2" fill="#9fa77c" opacity=".35"/><circle cx="20" cy="17" r=".9" fill="#a6a47a" opacity=".35"/><path d="M12 22l3-4" stroke="#9a9d73" opacity=".35"/></pattern>
+ <pattern id="trees" width="34" height="30" patternUnits="userSpaceOnUse"><path d="M9 23L15 7l6 16z" fill="#68865d" opacity=".42"/><path d="M24 25l4-11 4 11z" fill="#54784f" opacity=".38"/></pattern>
+ <linearGradient id="relief" x2="1" y2="1"><stop stop-color="#82946f" stop-opacity=".25"/><stop offset=".5" stop-color="#f2edda" stop-opacity=".03"/><stop offset="1" stop-color="#718768" stop-opacity=".3"/></linearGradient>
+</defs>
+<rect width="900" height="660" fill="url(#base)"/>
+<!-- Cartographic fallback relief, visible if the live terrain service is unavailable -->
+<g id="fallbackRelief" fill="none" stroke="#a0a17b" stroke-width="1.4" opacity=".58">
+ <path d="M-30 110C80 20 210 22 300 90S450 180 560 110 780 25 930 100"/>
+ <path d="M-30 135C90 55 205 55 285 112S450 205 570 135 790 55 930 125"/>
+ <path d="M-20 165C95 88 195 88 270 140S450 230 580 165 800 85 930 155"/>
+ <path d="M-20 450C80 360 205 350 300 405S475 535 590 455 800 360 930 435"/>
+ <path d="M-20 480C90 395 205 385 290 435S475 565 600 485 800 390 930 465"/>
+ <path d="M-20 510C100 425 210 420 285 470S470 595 610 515 805 420 930 495"/>
+ <path d="M120 -20C210 70 210 180 150 260S100 430 185 510 250 630 210 690"/>
+ <path d="M150 -20C240 70 240 180 180 260S130 430 215 510 280 630 240 690"/>
+</g>
+<path d="M0 0H900V660H0Z" fill="url(#grain)" opacity=".7"/>
+<!-- Bellever forest blocks, stream and open moorland context -->
+<path d="M25 70Q125 25 235 80L300 185 240 315 90 300 20 210Z" fill="#9bb18b" opacity=".42" stroke="#7e9874" stroke-width="2"/>
+<path d="M25 70Q125 25 235 80L300 185 240 315 90 300 20 210Z" fill="url(#trees)" opacity=".85"/>
+<path d="M560 25Q730 15 870 100L900 300 770 340 630 245Z" fill="#a6b68f" opacity=".22"/>
+<path d="M365 0C390 85 420 145 395 220S360 350 410 430 465 560 430 660" fill="none" stroke="#8db6b0" stroke-width="7" opacity=".65"/>
+<path d="M365 0C390 85 420 145 395 220S360 350 410 430 465 560 430 660" fill="none" stroke="#f4f0d9" stroke-width="2" opacity=".8"/>
+<g font-family="system-ui,sans-serif" fill="#596f50" opacity=".85"><text x="95" y="120" font-size="22" font-weight="700">BELLEVER FOREST</text><text x="610" y="95" font-size="17">Open moorland</text><text x="535" y="565" font-size="18" font-weight="600">Bellever Tor</text></g>
+<!-- Live Environment Agency 1m DTM terrain image for the Bellever area -->
+<image id="lidar" x="35" y="28" width="830" height="600" preserveAspectRatio="none" opacity=".72" href="https://environment.data.gov.uk/spatialdata/lidar-composite-digital-terrain-model-dtm-1m/wms?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;LAYERS=LIDAR_Composite_DTM_1m&amp;STYLES=&amp;CRS=EPSG%3A27700&amp;BBOX=264200%2C76150%2C265850%2C77350&amp;WIDTH=1100&amp;HEIGHT=800&amp;FORMAT=image%2Fpng&amp;TRANSPARENT=TRUE"/>
+<g id="contours" fill="none" stroke="#8c9874" stroke-width="1" opacity=".48">
+ <path d="M60 125C170 70 270 75 350 130S520 190 630 135 790 75 850 130"/>
+ <path d="M65 145C175 90 270 95 345 150S520 210 635 155 790 95 850 150"/>
+ <path d="M70 165C180 110 270 115 340 170S520 230 640 175 790 115 850 170"/>
+ <path d="M50 450C170 390 270 390 350 450S540 535 650 470 800 405 865 455"/>
+ <path d="M55 475C175 415 275 415 350 475S540 560 655 495 800 430 865 480"/>
+</g>
+<g id="route"></g><g id="markers"></g>
+<g transform="translate(830 48)"><path d="M0 24L0 -14L-9 4L0 -2L9 4Z" fill="#19382e"/><text x="0" y="40" text-anchor="middle" font-family="system-ui" font-size="15" font-weight="700" fill="#19382e">N</text></g>
+<g transform="translate(55 610)" stroke="#344b38" fill="none"><path d="M0 0H130M0 -7V7M130 -7V7" stroke-width="3"/><text x="65" y="-12" text-anchor="middle" fill="#344b38" stroke="none" font-family="system-ui" font-size="13">500 m</text></g>
+</svg>
+<div class="mapbadge">Terrain · numbered guided stops</div><div class="north">N ↑</div><div class="key"><i></i>Indicative walking route</div>
 </div>
-<p class="note">Route bends and stop positions are indicative, not a surveyed GPS track. Use Forestry England waymarkers and carry a current walking map; do not rely on this map alone. Map data © OpenStreetMap contributors · Map style © OpenTopoMap.</p>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<section class="card" aria-live="polite">
+ <div class="topline"><h2 id="stopTitle">1. Bellever Forest Car Park</h2><span class="count" id="counter">STOP 1 OF 8</span></div>
+ <p class="gridref" id="gridref">Start point · Bellever</p>
+ <p class="desc" id="desc">Start at Bellever Forest car park. Check the route, prepare your footwear and follow the marked forest trail.</p>
+ <div class="controls"><button id="prev" disabled>← Previous stop</button><button class="next" id="next">Next stop →</button></div>
+</section>
+<p class="foot" id="terrainStatus">Terrain imagery: Environment Agency LiDAR DTM (1 m source data), where available. Route line and bends are indicative, not a surveyed GPS track. Follow Forestry England waymarkers and carry a current map. Map data and terrain imagery are subject to their respective licences.</p>
 <script>
+(function(){
+const bounds={w:264200,e:265850,s:76150,n:77350};
 const stops=[
-{name:"Bellever Forest Car Park",lat:50.57886,lon:-3.89968,desc:"Start at the Bellever Forest car park. Check the route, prepare your footwear and follow the marked forest trail."},
-{name:"Entering Bellever Forest",lat:50.57765,lon:-3.90305,desc:"Follow the established track beneath the trees. Keep to the signed route and close gates behind you."},
-{name:"Woodland Trails",lat:50.57545,lon:-3.90655,desc:"Continue along the forest tracks. Look and listen for woodland birds, and watch for ponies grazing nearby."},
-{name:"Ancient Hut Circles",lat:50.57345,lon:-3.90925,desc:"Look out for the remains of ancient settlements. These fragile archaeological features are protected; admire them without disturbing the stones."},
-{name:"Open Moorland",lat:50.57185,lon:-3.91125,desc:"The trees give way to more open ground. Conditions can feel very different here, so check the weather and keep your bearings."},
-{name:"Climbing Bellever Tor",lat:50.57125,lon:-3.91335,desc:"The ground becomes steeper and rockier as you approach the tor. Take your time and choose secure footing."},
-{name:"Bellever Tor Summit",lat:50.57193,lon:-3.91539,desc:"Reach the granite summit and enjoy the wide views across the central moor. Keep clear of edges and take care on wet rock."},
-{name:"Return Through Bellever Forest",lat:50.57535,lon:-3.90695,desc:"Follow the marked return route towards the forest and car park. Use the waymarkers and your paper map to complete the circuit."}
+ {name:"Bellever Forest Car Park",e:265594,n:77181,ref:"Start point · Bellever",desc:"Start at Bellever Forest car park. Check the route, prepare your footwear and follow the marked forest trail."},
+ {name:"Entering Bellever Forest",e:265352,n:77053,ref:"Forest track",desc:"Follow the established track beneath the trees. Keep to the signed route and close gates behind you."},
+ {name:"Woodland Trails",e:265098,n:76814,ref:"Forest paths",desc:"Continue along the forest tracks. Look and listen for woodland birds, and watch for ponies grazing nearby."},
+ {name:"Ancient Hut Circles",e:264901,n:76597,ref:"Historic landscape",desc:"Look out for the remains of ancient settlements. These fragile archaeological features are protected; admire them without disturbing the stones."},
+ {name:"Open Moorland",e:264755,n:76423,ref:"Open moorland",desc:"The trees give way to more open ground. Conditions can feel very different here, so check the weather and keep your bearings."},
+ {name:"Climbing Bellever Tor",e:264605,n:76360,ref:"Higher, rockier ground",desc:"The ground becomes steeper and rockier as you approach the tor. Take your time and choose secure footing."},
+ {name:"Bellever Tor Summit",e:264462,n:76439,ref:"Summit · SX 6446 7644",desc:"Reach the granite summit and enjoy the wide views across the central moor. Keep clear of edges and take care on wet rock."},
+ {name:"Return Through Bellever Forest",e:265069,n:76804,ref:"Return leg",desc:"Follow the marked return route towards the forest and car park. Use the waymarkers and your paper map to complete the circuit."}
 ];
-const route=[
-[50.57886,-3.89968],[50.5781,-3.9012],[50.57765,-3.90305],[50.5764,-3.90455],
-[50.57545,-3.90655],[50.5742,-3.90805],[50.57345,-3.90925],[50.5725,-3.9102],
-[50.57185,-3.91125],[50.5714,-3.9122],[50.57125,-3.91335],[50.57155,-3.91455],
-[50.57193,-3.91539],[50.5727,-3.9147],[50.57355,-3.9128],[50.57435,-3.9108],
-[50.57535,-3.90695],[50.5766,-3.9042],[50.57886,-3.89968]
-];
-const map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([50.5748,-3.9075],15);
-L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap contributors, SRTM | Map style © OpenTopoMap (CC-BY-SA)'}).addTo(map);
-L.polyline(route,{color:'#fff',weight:8,opacity:.9,lineCap:'round'}).addTo(map);
-L.polyline(route,{color:'#b56f2c',weight:4,opacity:.95,lineCap:'round',dashArray:'8 7'}).addTo(map);
-const markers=stops.map((s,i)=>L.marker([s.lat,s.lon],{icon:L.divIcon({className:'',html:'<div class="pin" id="pin'+i+'">'+(i+1)+'</div>',iconSize:[35,35],iconAnchor:[17,17]})}).addTo(map).on('click',()=>show(i)));
-const bounds=L.latLngBounds(route);map.fitBounds(bounds.pad(.12));L.control.scale({metric:true,imperial:false,position:'bottomleft',maxWidth:90}).addTo(map);
+const route=[[265594,77181],[265484,77099],[265352,77053],[265242,76916],[265098,76814],[264988,76678],[264901,76597],[264831,76493],[264755,76423],[264686,76374],[264605,76360],[264520,76395],[264462,76439],[264513,76524],[264650,76615],[264794,76700],[265069,76804],[265268,76938],[265594,77181]];
+const X=e=>35+(e-bounds.w)/(bounds.e-bounds.w)*830;
+const Y=n=>28+(bounds.n-n)/(bounds.n-bounds.s)*600;
+const ns="http://www.w3.org/2000/svg",routeG=document.getElementById("route"),marks=document.getElementById("markers");
+const path=route.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ");
+function add(tag,attrs,parent){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.appendChild(el);return el}
+add("path",{d:path,fill:"none",stroke:"#fff", "stroke-width":13,"stroke-linecap":"round","stroke-linejoin":"round",opacity:".9"},routeG);
+add("path",{d:path,fill:"none",stroke:"#b56f2c","stroke-width":6,"stroke-linecap":"round","stroke-linejoin":"round","stroke-dasharray":"13 9"},routeG);
+const nodes=stops.map((s,i)=>{const g=add("g",{class:"pin",tabindex:"0",role:"button","aria-label":"Stop "+(i+1)+": "+s.name},marks);add("circle",{cx:X(s.e),cy:Y(s.n),r:19},g);const t=add("text",{x:X(s.e),y:Y(s.n)+1},g);t.textContent=i+1;g.addEventListener("click",()=>show(i));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(i)}});return g});
 let current=0;
-function show(i){current=Math.max(0,Math.min(stops.length-1,i));const s=stops[current];document.getElementById('stopTitle').textContent=(current+1)+'. '+s.name;document.getElementById('desc').textContent=s.desc;document.getElementById('counter').textContent='STOP '+(current+1)+' OF '+stops.length;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===stops.length-1;document.getElementById('next').textContent=current===stops.length-1?'End of walk':'Next stop →';markers.forEach((m,j)=>{const el=document.getElementById('pin'+j);if(el)el.classList.toggle('active',j===current)});map.panTo([s.lat,s.lon],{animate:true,duration:.35});}
-function move(d){show(current+d)}
-show(0);setTimeout(()=>map.invalidateSize(),200);window.addEventListener('resize',()=>map.invalidateSize());
+function show(i){current=Math.max(0,Math.min(stops.length-1,i));const s=stops[current];document.getElementById("stopTitle").textContent=(current+1)+". "+s.name;document.getElementById("counter").textContent="STOP "+(current+1)+" OF "+stops.length;document.getElementById("gridref").textContent=s.ref;document.getElementById("desc").textContent=s.desc;document.getElementById("prev").disabled=current===0;document.getElementById("next").disabled=current===stops.length-1;document.getElementById("next").textContent=current===stops.length-1?"End of walk":"Next stop →";nodes.forEach((n,j)=>n.classList.toggle("active",j===current))}
+document.getElementById("prev").addEventListener("click",()=>show(current-1));
+document.getElementById("next").addEventListener("click",()=>show(current+1));
+const lidar=document.getElementById("lidar"),status=document.getElementById("terrainStatus");
+lidar.addEventListener("load",()=>{status.textContent="Terrain layer: Environment Agency LiDAR DTM (1 m source data), where available. Route line and bends are indicative, not a surveyed GPS track. Follow Forestry England waymarkers and carry a current map."});
+lidar.addEventListener("error",()=>{lidar.style.display="none";status.textContent="Live LiDAR terrain is unavailable; showing the built-in illustrated relief instead. Route line and bends are indicative, not a surveyed GPS track. Carry a current map and follow local waymarkers."});
+show(0);
+})();
 </script>
-</body></html>
+</body>
+</html>
