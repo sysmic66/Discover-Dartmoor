@@ -54,6 +54,8 @@ fetch('https://www.openstreetmap.org/api/0.6/relation/3950873/full.json',{header
     }).filter(points=>points.length>1);
     if(!parts.length)throw Error('No mapped route geometry');
     drawRoute(parts,true);
+    // Reposition the numbered stops onto the actual mapped route once its geometry loads.
+    snapStopsToRoute(parts);
     document.getElementById('routeStatus').textContent='Mapped trail line · OpenStreetMap contributors';
   })
   .catch(()=>{
