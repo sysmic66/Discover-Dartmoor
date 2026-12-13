@@ -8,10 +8,10 @@
 :root{--bg:#f1f0ec;--ink:#24262a;--mute:#5d6168;--card:#fff;--line:#d6d4cd;--acc:#2f5d2a}
 @media (prefers-color-scheme:dark){:root{--bg:#1b1c1f;--ink:#ecebe6;--mute:#a4a8af;--card:#26282c;--line:#3a3d43;--acc:#9fcf8f}}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:520px;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
-h1{font-size:1.35rem;margin:0}
-.sub{color:var(--mute);font-size:.92rem;margin:0 0 10px}
-.wrap{overflow:auto;height:440px;border:1px solid var(--line);border-radius:10px;background:#e9e5d5}
+body{margin:0 auto;max-width:520px;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding:10px;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+h1{font-size:1.25rem;line-height:1.25;margin:0;flex:0 0 auto}
+.sub{color:var(--mute);font-size:.86rem;line-height:1.3;margin:3px 0 7px;flex:0 0 auto}
+.wrap{overflow:auto;flex:1 1 auto;min-height:180px;height:auto;border:1px solid var(--line);border-radius:10px;background:#e9e5d5}
 svg{display:block;width:760px;height:600px}
 .m{cursor:pointer}
 .m circle{fill:#2f5d2a;stroke:#fff;stroke-width:2}
@@ -20,14 +20,14 @@ svg{display:block;width:760px;height:600px}
 .m:focus{outline:none}.m:focus-visible circle{stroke:#ffd34d;stroke-width:3}
 .lb{font:italic 12px Georgia,serif;fill:#2c3a22;text-anchor:middle;paint-order:stroke;stroke:#e4ead0;stroke-width:3px;pointer-events:none}
 .gl{font:11px system-ui,sans-serif;fill:#7d8566}
-.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font-size:.8rem;color:var(--mute)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 0;font-size:.78rem;color:var(--mute);flex:0 0 auto}
 .leg i{display:inline-block;width:20px;height:0;vertical-align:middle;margin-right:5px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:10px;min-height:140px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin-top:7px;min-height:100px;flex:0 0 auto}
 .card h2{font-size:1.1rem;margin:0 0 2px}.card .g{color:var(--mute);font:.82rem system-ui,sans-serif;margin:0 0 6px}.card p{margin:0}
-.nav{display:flex;justify-content:space-between;margin-top:10px}
+.nav{display:flex;justify-content:space-between;margin-top:7px;gap:10px;flex:0 0 auto}
 button{font:600 .95rem system-ui,sans-serif;background:none;color:var(--ink);border:1px solid var(--acc);border-radius:6px;padding:9px 16px;cursor:pointer}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.note{color:var(--mute);font-size:.82rem;margin-top:14px}
+.note{color:var(--mute);font-size:.75rem;line-height:1.3;margin:6px 0 0;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -90,12 +90,12 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <div class="leg">
   <span><i style="border-top:4px solid #2f5d2a"></i>Outward</span>
   <span><i style="border-top:3px dashed #c4691f"></i>Return</span>
-  <span>Outward and return route: traced from DNPA map and transcript; intermediate bends approximate</span>
+  
 </div>
 <p id="lidarStatus" class="note" style="margin:4px 0 0">Loading Environment Agency LiDAR terrain…</p>
 <div class="card" aria-live="polite"><h2 id="t"></h2><p class="g" id="g"></p><p id="d"></p></div>
 <div class="nav"><button id="prev">Previous stop</button><button id="next">Next stop</button></div>
-<p class="note">Stop positions use six-figure grid references (approximately 100 m precision). The numbered stops use the grid references in the Dartmoor National Park Authority audio-walk transcript. The route follows the published DNPA map and transcript; intermediate bends are approximate, not surveyed GPS tracks. Terrain shading and contour-style lines are illustrative unless the live LiDAR layer loads. Always check current access and conditions, and carry a current Ordnance Survey map. <a href="https://www.dartmoor.gov.uk/__data/assets/pdf_file/0025/167254/haytor_audio_walk_map.pdf" target="_blank" rel="noopener">View the original DNPA route map</a>.</p>
+<p class="note">Route bends are approximate, not a surveyed GPS track. Do not rely on this map as your only navigation aid; carry a current walking map and check access and conditions. <a href="https://www.dartmoor.gov.uk/__data/assets/pdf_file/0025/167254/haytor_audio_walk_map.pdf" target="_blank" rel="noopener">Original DNPA route map</a>.</p>
 <script>
 var S=[
 {n:"Haytor Information Centre",l:"Info centre",ic:"info",e:765,no:772,io:[-34,0],lo:[0,28],t:"Start here, at the car park entrance. Pick up leaflets and learn about the moor, then head up the path towards the quarry."},
