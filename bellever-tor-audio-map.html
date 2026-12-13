@@ -42,7 +42,8 @@ function drawRoute(parts,verified){
   if(group.getBounds().isValid()) map.fitBounds(group.getBounds().pad(.12));
 }
 drawRoute([routeFallback],false);
-fetch('https://www.openstreetmap.org/api/0.6/relation/3950873/full.json',{headers:{'Accept':'application/json'}})
+const overpassQuery='[out:json][timeout:25];relation(3950873);(._;>;);out body;';
+fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(overpassQuery),{headers:{'Accept':'application/json'}})
   .then(r=>{if(!r.ok)throw Error('OSM route unavailable');return r.json();})
   .then(data=>{
     const nodes=new Map(),ways=new Map();
@@ -54,7 +55,7 @@ fetch('https://www.openstreetmap.org/api/0.6/relation/3950873/full.json',{header
     // This prevents the previous first-fit approach leaving overlapping,
     // disconnected-looking fragments when a later way joins two chains.
     const same=(a,b)=>Math.abs(a[0]-b[0])<1e-7&&Math.abs(a[1]-b[1])<1e-7;
-    let chains=relation.members.filter(m=>m.type==='way'&&(!m.role||m.role===''))
+    let chains=relation.members.filter(m=>m.type==='way')
       .map(m=>{
         const way=ways.get(m.ref);
         return way?way.nodes.map(id=>nodes.get(id)).filter(Boolean):[];
@@ -81,10 +82,10 @@ fetch('https://www.openstreetmap.org/api/0.6/relation/3950873/full.json',{header
     chains.sort((a,b)=>b.length-a.length);
     const parts=[chains[0]];
     drawRoute(parts,true);
-    document.getElementById('routeStatus').textContent='Mapped trail line · OpenStreetMap contributors';
+    document.getElementById('routeStatus').textContent='Bellever Trail GPS route · OpenStreetMap contributors';
   })
   .catch(()=>{
-    document.getElementById('routeStatus').textContent='Indicative guide line · mapped trail data unavailable';
+    document.getElementById('routeStatus').textContent='Route data unavailable · showing indicative guide only';
   });
 const stops=[
 {name:'Bellever Forest car park',ll:[50.57886,-3.89968],loc:'Start · Bellever',desc:'Begin at Bellever Forest car park. The walk uses forest tracks before crossing open moorland to Bellever Tor. Check local waymarkers and current diversions before setting out.'},
