@@ -39,8 +39,6 @@ function drawRoute(parts,verified){
     L.polyline(points,{color:verified?'#b57b36':'#b57b36',weight:5,opacity:.98,dashArray:verified?'':'10 9',lineCap:'round',lineJoin:'round'}).addTo(group);
   });
   routeLayer=group.addTo(map);
-  // Keep each numbered stop physically on the displayed trail line.
-  if(typeof snapStopsToRoute==='function') snapStopsToRoute(parts);
   if(group.getBounds().isValid()) map.fitBounds(group.getBounds().pad(.12));
 }
 drawRoute([routeFallback],false);
