@@ -49,13 +49,28 @@ fetch('https://www.openstreetmap.org/api/0.6/relation/3950873/full.json',{header
     data.elements.forEach(el=>{if(el.type==='node')nodes.set(el.id,[el.lat,el.lon]);else if(el.type==='way')ways.set(el.id,el);});
     const relation=data.elements.find(el=>el.type==='relation'&&el.id===3950873);
     if(!relation)throw Error('OSM relation missing');
-    const parts=relation.members.filter(m=>m.type==='way').map(m=>{
-      const way=ways.get(m.ref);return way?way.nodes.map(id=>nodes.get(id)).filter(Boolean):[];
-    }).filter(points=>points.length>1);
+    // Join the relation's ordered way members end-to-end. Drawing every way
+    // independently can make the trail look fragmented or misleading; joining
+    // only matching endpoints avoids inventing straight-line connections.
+    const parts=[];
+    relation.members.filter(m=>m.type==='way').forEach(m=>{
+      const way=ways.get(m.ref);
+      if(!way)return;
+      const pts=way.nodes.map(id=>nodes.get(id)).filter(Boolean);
+      if(pts.length<2)return;
+      const same=(a,b)=>Math.abs(a[0]-b[0])<1e-7&&Math.abs(a[1]-b[1])<1e-7;
+      let joined=false;
+      for(let i=0;i<parts.length&&!joined;i++){
+        const chain=parts[i], first=chain[0], last=chain[chain.length-1];
+        if(same(last,pts[0])){chain.push(...pts.slice(1));joined=true;}
+        else if(same(last,pts[pts.length-1])){pts.reverse();chain.push(...pts.slice(1));joined=true;}
+        else if(same(first,pts[pts.length-1])){chain.unshift(...pts.slice(0,-1));joined=true;}
+        else if(same(first,pts[0])){pts.reverse();chain.unshift(...pts.slice(0,-1));joined=true;}
+      }
+      if(!joined)parts.push(pts);
+    });
     if(!parts.length)throw Error('No mapped route geometry');
     drawRoute(parts,true);
-    // Reposition the numbered stops onto the actual mapped route once its geometry loads.
-    snapStopsToRoute(parts);
     document.getElementById('routeStatus').textContent='Mapped trail line · OpenStreetMap contributors';
   })
   .catch(()=>{
