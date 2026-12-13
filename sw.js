@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "discover-dartmoor-v73";
+const CACHE_NAME = "discover-dartmoor-v74";
 
 const FILES_TO_CACHE = [
     "./offline-map.svg",
@@ -10,6 +10,7 @@ const FILES_TO_CACHE = [
     "./haytor-audio-offline-map.svg",
     "./haytor-audio-map.html",
     "./bellever-tor-audio-map.html",
+    "./bellever-rights-of-way.geojson",
     "./haytor-public-rights-of-way.geojson",
     "./haytor-quarry-map.svg",
     "./haytor-houndtor-map.svg",
@@ -62,7 +63,7 @@ self.addEventListener("fetch", event => {
 
     const requestUrl = new URL(event.request.url);
     // Let the browser's HTTP cache honour OpenStreetMap tile expiry headers.
-    if (requestUrl.hostname === "tile.openstreetmap.org") return;
+    if (requestUrl.hostname === "tile.openstreetmap.org" || requestUrl.hostname.endsWith("opentopomap.org") || requestUrl.hostname === "server.arcgisonline.com") return;
 
     if (event.request.destination === "image" ||
         event.request.destination === "script" ||
