@@ -11,9 +11,9 @@ header{flex:0 0 auto;display:flex;align-items:flex-end;justify-content:space-bet
 .mapnote{position:absolute;z-index:500;left:8px;top:8px;max-width:calc(100% - 100px);background:#fffF;border:1px solid #d5d5c9;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:650;color:#354638;box-shadow:0 1px 4px #0002;pointer-events:none}
 .panel{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 11px;box-shadow:0 1px 3px #00000008}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px}h2{font:700 1rem/1.15 Georgia,serif;color:var(--green);margin:0}.count{font-size:.65rem;font-weight:800;letter-spacing:.04em;color:var(--muted);white-space:nowrap}.loc{font-size:.67rem;color:#9a7541;font-weight:650;margin:3px 0 0}.desc{font-size:.79rem;line-height:1.35;margin:4px 0 0}.controls{display:flex;gap:8px;margin-top:7px}button{flex:1;min-width:0;border:1px solid var(--green);border-radius:7px;background:#fff;color:var(--green);font:650 .78rem system-ui;padding:8px 7px}button.next{background:var(--green);color:#fff}button:disabled{opacity:.38}.fine{flex:0 0 auto;font-size:.58rem;line-height:1.25;color:#626c64;margin:0 2px}
 @media(max-height:620px){body{padding:5px;gap:4px}h1{font-size:1.08rem}.sub{font-size:.65rem}.panel{padding:6px 9px}.desc{font-size:.72rem;margin-top:3px}.controls{margin-top:5px}button{padding:6px}.fine{font-size:.53rem}}
-</style></head><body>
+.route-status{position:absolute;z-index:500;left:14px;bottom:14px;background:rgba(255,255,255,.94);border:1px solid #d9d8d0;border-radius:8px;padding:6px 9px;font-size:11px;color:#35443b;box-shadow:0 1px 5px #0002;pointer-events:none}\n</style></head><body>
 <header><div><h1>Bellever Tor Trail</h1><p class="sub">Interactive topographic map · tap a numbered stop</p></div><span class="distance">4 km · 2.5 miles</span></header>
-<div class="mapwrap"><div id="map" role="application" aria-label="Interactive topographic map of Bellever Tor Trail"></div><div class="mapnote">Topo terrain · rights of way · guided stops</div></div>
+<div class="mapwrap"><div id="routeStatus" class="route-status">Loading mapped trail…</div>\n<div id="map" role="application" aria-label="Interactive topographic map of Bellever Tor Trail"></div><div class="mapnote">Topo terrain · rights of way · guided stops</div></div>
 <section class="panel" aria-live="polite"><div class="panelhead"><h2 id="stopTitle">1. Bellever Forest car park</h2><span class="count" id="counter">STOP 1 OF 7</span></div><p class="loc" id="loc">Start · Bellever</p><p class="desc" id="desc">Begin at Bellever Forest car park. The walk uses forest tracks before crossing open moorland to Bellever Tor. Check local waymarkers and current diversions before setting out.</p><div class="controls"><button id="prev" disabled>← Previous stop</button><button class="next" id="next">Next stop →</button></div></section>
 <p class="fine" id="status">Map layers: OpenTopoMap terrain and Devon public rights-of-way data. The dashed gold guide line is indicative, not an official GPS track; Forestry England publishes the walk as 4 km and notes steep, unsurfaced sections. Follow current waymarkers and carry a suitable map.</p>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -26,9 +26,39 @@ const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZo
 const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
 const imagery=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'});
 topo.addTo(map);L.control.layers({'Terrain & contours':topo,'Street & path map':osm,'Aerial imagery':imagery},null,{collapsed:true,position:'topright'}).addTo(map);
-const route=[[50.57721,-3.90094],[50.57886,-3.89968],[50.57810,-3.90121],[50.57765,-3.90305],[50.57640,-3.90456],[50.57545,-3.90655],[50.57420,-3.90805],[50.57345,-3.90925],[50.57250,-3.91020],[50.57185,-3.91125],[50.57140,-3.91221],[50.57125,-3.91334],[50.57155,-3.91456],[50.57192,-3.91538],[50.57270,-3.91470],[50.57355,-3.91280],[50.57435,-3.91080],[50.57535,-3.90696],[50.57660,-3.90420],[50.57886,-3.89968]];
-L.polyline(route,{color:'#fff',weight:9,opacity:.9,lineCap:'round',lineJoin:'round'}).addTo(map);
-L.polyline(route,{color:'#b57b36',weight:5,opacity:.98,dashArray:'10 9',lineCap:'round',lineJoin:'round'}).addTo(map);
+// Prefer the mapped Bellever Trail relation (OpenStreetMap relation 3950873).
+// If the OSM service is unavailable, retain the clearly labelled indicative guide line.
+const routeFallback=[[50.57721,-3.90094],[50.57886,-3.89968],[50.57810,-3.90121],[50.57765,-3.90305],[50.57640,-3.90456],[50.57545,-3.90655],[50.57420,-3.90805],[50.57345,-3.90925],[50.57250,-3.91020],[50.57185,-3.91125],[50.57140,-3.91221],[50.57125,-3.91334],[50.57155,-3.91456],[50.57192,-3.91538],[50.57270,-3.91470],[50.57355,-3.91280],[50.57435,-3.91080],[50.57535,-3.90696],[50.57660,-3.90420],[50.57886,-3.89968]];
+let routeLayer=null;
+function drawRoute(parts,verified){
+  if(routeLayer)map.removeLayer(routeLayer);
+  const group=L.featureGroup();
+  parts.forEach(points=>{
+    if(points.length<2)return;
+    L.polyline(points,{color:'#fff',weight:9,opacity:.92,lineCap:'round',lineJoin:'round'}).addTo(group);
+    L.polyline(points,{color:verified?'#b57b36':'#b57b36',weight:5,opacity:.98,dashArray:verified?'':'10 9',lineCap:'round',lineJoin:'round'}).addTo(group);
+  });
+  routeLayer=group.addTo(map);
+  if(verified && group.getBounds().isValid())map.fitBounds(group.getBounds().pad(.12));
+}
+drawRoute([routeFallback],false);
+fetch('https://www.openstreetmap.org/api/0.6/relation/3950873/full.json',{headers:{'Accept':'application/json'}})
+  .then(r=>{if(!r.ok)throw Error('OSM route unavailable');return r.json();})
+  .then(data=>{
+    const nodes=new Map(),ways=new Map();
+    data.elements.forEach(el=>{if(el.type==='node')nodes.set(el.id,[el.lat,el.lon]);else if(el.type==='way')ways.set(el.id,el);});
+    const relation=data.elements.find(el=>el.type==='relation'&&el.id===3950873);
+    if(!relation)throw Error('OSM relation missing');
+    const parts=relation.members.filter(m=>m.type==='way').map(m=>{
+      const way=ways.get(m.ref);return way?way.nodes.map(id=>nodes.get(id)).filter(Boolean):[];
+    }).filter(points=>points.length>1);
+    if(!parts.length)throw Error('No mapped route geometry');
+    drawRoute(parts,true);
+    document.getElementById('routeStatus').textContent='Mapped trail line · OpenStreetMap contributors';
+  })
+  .catch(()=>{
+    document.getElementById('routeStatus').textContent='Indicative guide line · mapped trail data unavailable';
+  });
 const stops=[
 {name:'Bellever Forest car park',ll:[50.57721,-3.90094],loc:'Start · Bellever',desc:'Begin at Bellever Forest car park. The walk uses forest tracks before crossing open moorland to Bellever Tor. Check local waymarkers and current diversions before setting out.'},
 {name:'Into the forest',ll:[50.57765,-3.90305],loc:'Woodland tracks',desc:'Follow the established forest track. The route passes through woodland where ponies may be grazing. Keep gates shut and do not feed the ponies.'},
