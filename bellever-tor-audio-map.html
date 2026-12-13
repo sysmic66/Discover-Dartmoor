@@ -6,33 +6,44 @@
 <title>Bellever Tor Trail – Guided Map</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Arial,sans-serif;background:#f6f4ed;color:#19382e}
-body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-.top{padding:9px 12px;background:#19382e;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.top strong{font-size:15px}.top span{font-size:11px;color:#e7d2aa}
-#map{flex:1;min-height:0;width:100%;background:#dfe8d8}
-.panel{background:#f6f4ed;padding:9px 11px 8px;box-shadow:0 -2px 10px #0002;z-index:500}
+:root{--bg:#f1f0ec;--ink:#24262a;--mute:#5d6168;--card:#fff;--line:#d6d4cd;--acc:#2f5d2a}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{max-width:520px;height:100vh;height:100dvh;min-height:0;margin:0 auto;padding:8px;background:var(--bg);color:var(--ink);font:15px/1.45 Georgia,"Times New Roman",serif;display:flex;flex-direction:column}
+h1{font-size:1.25rem;line-height:1.2;margin:0;flex:0 0 auto}
+.sub{color:var(--mute);font-size:.82rem;line-height:1.3;margin:3px 0 7px;flex:0 0 auto}
+#map{flex:1 1 0;min-height:0;height:0;width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#e4e8dc}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 0;font-size:.75rem;color:var(--mute);flex:0 0 auto}
+.leg i{display:inline-block;width:20px;height:0;vertical-align:middle;margin-right:5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 11px;margin-top:6px;min-height:82px;flex:0 0 auto}
 .stophead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.stophead strong{font-size:14px}.count{font-size:11px;color:#82643d;font-weight:bold}
-#desc{font-size:12px;line-height:1.4;margin:5px 0 8px;color:#405248;min-height:32px}
-.controls{display:flex;gap:8px}.controls button{flex:1;border:0;border-radius:7px;padding:11px 8px;font-size:13px;font-weight:bold;background:#19382e;color:white}
-.controls button:disabled{opacity:.4}.controls .next{background:#c9a66b;color:#19382e}
-.note{font-size:10px;line-height:1.35;color:#725d40;margin-top:6px}
-.leaflet-control-attribution{font-size:9px!important}
-.pin{width:29px;height:29px;border-radius:50%;background:#19382e;border:2px solid #fff;color:#fff;font-weight:bold;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px #0008}
+.stophead strong{font-size:1.05rem;line-height:1.2}
+.count{font:700 .72rem system-ui,sans-serif;color:var(--mute);white-space:nowrap}
+#desc{font-size:.84rem;line-height:1.35;margin:4px 0 0;color:var(--ink)}
+.controls{display:flex;justify-content:space-between;margin-top:6px;gap:10px;flex:0 0 auto}
+button{font:600 .88rem system-ui,sans-serif;background:none;color:var(--ink);border:1px solid var(--acc);border-radius:6px;padding:8px 14px;cursor:pointer;flex:1}
+button:disabled{opacity:.4}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.controls .next{background:var(--acc);color:#fff}
+.note{color:var(--mute);font-size:.68rem;line-height:1.25;margin:5px 0 0;flex:0 0 auto}
+.pin{width:29px;height:29px;border-radius:50%;background:#2f5d2a;border:2px solid #fff;color:#fff;font-weight:bold;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px #0008}
 .pin.active{background:#c58a36;color:#172d23;width:35px;height:35px;font-size:15px}
-@media(max-height:650px){.top{padding:6px 10px}.panel{padding:6px 9px}.controls button{padding:8px}.note{font-size:9px}}
+.leaflet-control-attribution{font-size:9px!important}
+.leaflet-control-scale-line{font-size:9px!important}
+@media(max-height:650px){body{padding:6px}h1{font-size:1.12rem}.sub{margin:2px 0 5px}.panel{padding:6px 9px;min-height:72px}#desc{font-size:.78rem}.controls{margin-top:5px}button{padding:7px}.note{font-size:.62rem;margin-top:4px}.leg{margin-top:4px}}
 </style>
 </head>
 <body>
-<div class="top"><strong>⛰ Bellever Tor Trail</strong><span>2.5 miles · Circular</span></div>
-<div id="map" role="application" aria-label="Map of Bellever Tor Trail"></div>
-<div class="panel">
+<h1>Bellever Tor Trail</h1>
+<p class="sub">2.5 miles · Circular walk · Tap a numbered stop or use the controls below.</p>
+<div id="map" role="application" aria-label="Interactive topographic map of Bellever Tor Trail"></div>
+<div class="leg"><span><i style="border-top:4px solid #b56f2c"></i>Indicative walking route</span><span>Topographic terrain</span></div>
+<div class="panel" aria-live="polite">
  <div class="stophead"><strong id="stopTitle">1. Bellever Forest Car Park</strong><span class="count" id="counter">STOP 1 OF 8</span></div>
  <p id="desc">Start at the Bellever Forest car park. Check the route, prepare your footwear and follow the marked forest trail.</p>
- <div class="controls"><button id="prev" onclick="move(-1)" disabled>← Previous</button><button class="next" id="next" onclick="move(1)">Next stop →</button></div>
- <div class="note">The route line and intermediate stop positions are illustrative, not a surveyed GPS track. Use Forestry England waymarkers and a current OS map; do not rely on this map alone. Map tiles © OpenStreetMap contributors · OpenTopoMap.</div>
+ <div class="controls"><button id="prev" onclick="move(-1)" disabled>← Previous stop</button><button class="next" id="next" onclick="move(1)">Next stop →</button></div>
 </div>
+<p class="note">Route bends and stop positions are indicative, not a surveyed GPS track. Use Forestry England waymarkers and carry a current walking map; do not rely on this map alone. Map data © OpenStreetMap contributors · Map style © OpenTopoMap.</p>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const stops=[
@@ -57,10 +68,10 @@ L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attri
 L.polyline(route,{color:'#fff',weight:8,opacity:.9,lineCap:'round'}).addTo(map);
 L.polyline(route,{color:'#b56f2c',weight:4,opacity:.95,lineCap:'round',dashArray:'8 7'}).addTo(map);
 const markers=stops.map((s,i)=>L.marker([s.lat,s.lon],{icon:L.divIcon({className:'',html:'<div class="pin" id="pin'+i+'">'+(i+1)+'</div>',iconSize:[35,35],iconAnchor:[17,17]})}).addTo(map).on('click',()=>show(i)));
-const bounds=L.latLngBounds(route);map.fitBounds(bounds.pad(.12));
+const bounds=L.latLngBounds(route);map.fitBounds(bounds.pad(.12));L.control.scale({metric:true,imperial:false,position:'bottomleft',maxWidth:90}).addTo(map);
 let current=0;
 function show(i){current=Math.max(0,Math.min(stops.length-1,i));const s=stops[current];document.getElementById('stopTitle').textContent=(current+1)+'. '+s.name;document.getElementById('desc').textContent=s.desc;document.getElementById('counter').textContent='STOP '+(current+1)+' OF '+stops.length;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===stops.length-1;document.getElementById('next').textContent=current===stops.length-1?'End of walk':'Next stop →';markers.forEach((m,j)=>{const el=document.getElementById('pin'+j);if(el)el.classList.toggle('active',j===current)});map.panTo([s.lat,s.lon],{animate:true,duration:.35});}
 function move(d){show(current+d)}
-show(0);setTimeout(()=>map.invalidateSize(),200);
+show(0);setTimeout(()=>map.invalidateSize(),200);window.addEventListener('resize',()=>map.invalidateSize());
 </script>
 </body></html>
