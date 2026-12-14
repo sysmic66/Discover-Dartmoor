@@ -22165,7 +22165,33 @@ openCategory = function(category) {
       '<label>Select a photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required style="display:block;width:100%;padding:12px;margin-top:5px;"></label>' +
       '<small style="color:#666;">JPEG, PNG or WebP · maximum 10 MB. Please only upload photos you own or have permission to share.</small>' +
       '<button type="submit" style="background:#19382e;color:white;padding:14px;border:0;border-radius:8px;font-weight:bold;">Submit photo for approval</button><p id="gallery-upload-status" role="status"></p></form>';
-    document.getElementById("gallery-upload-form").addEventListener("submit", async event => {
+    
+const galleryForm = document.getElementById("gallery-upload-form");
+const securityBox = document.createElement("div");
+galleryForm.insertBefore(securityBox, galleryForm.querySelector('button[type="submit"]'));
+
+let galleryToken = "";
+let galleryWidget;
+
+function renderGallerySecurity() {
+    if (!securityBox.isConnected) return;
+    galleryWidget = window.turnstile.render(securityBox, {
+        sitekey: "0x4AAAAAAGunB6-D4YKACe_V",
+        callback: token => { galleryToken = token; },
+        "expired-callback": () => { galleryToken = ""; },
+        "error-callback": () => { galleryToken = ""; }
+    });
+}
+
+if (window.turnstile) {
+    renderGallerySecurity();
+} else {
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.onload = renderGallerySecurity;
+    document.head.appendChild(script);
+}
+document.getElementById("gallery-upload-form").addEventListener("submit", async event => {
       event.preventDefault();
       const form = event.currentTarget, status = document.getElementById("gallery-upload-status");
       const file = form.elements.namedItem("photo").files[0];
@@ -22174,16 +22200,40 @@ openCategory = function(category) {
       if (file.size > 10 * 1024 * 1024) { status.textContent = "That photo is larger than 10 MB. Please choose a smaller image."; return; }
       const submit = form.querySelector('button[type="submit"]'); submit.disabled = true; status.textContent = "Uploading your photo…";
       try {
-        const ext = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
-        const path = "submissions/" + crypto.randomUUID() + "." + ext;
-        const upload = await client.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
-        if (upload.error) throw upload.error;
-        const insert = await client.from("gallery_photos").insert({title:form.elements.namedItem("title").value.trim(),location:form.elements.namedItem("location").value.trim(),photographer:form.elements.namedItem("photographer").value.trim(),category:form.elements.namedItem("category").value,storage_path:path,status:"pending"});
-        if (insert.error) {
-          await client.storage.from(BUCKET).remove([path]);
-          throw insert.error;
-        }
-        form.reset(); status.textContent = "Thank you! Your photo has been submitted and is waiting for approval.";
+        
+if (!galleryToken) {
+    throw new Error("Please complete the security check.");
+}
+
+const payload = new FormData();
+payload.append("photo", file);
+payload.append("token", galleryToken);
+
+for (const name of ["title", "location", "photographer", "category"]) {
+    payload.append(name, form.elements.namedItem(name).value.trim());
+}
+
+galleryToken = "";
+let response;
+
+try {
+    response = await fetch(
+        "https://ndnqvsymagjqhefjlxdb.supabase.co/functions/v1/gallery-upload",
+        { method: "POST", body: payload }
+    );
+} finally {
+    if (galleryWidget !== undefined) {
+        window.turnstile.reset(galleryWidget);
+    }
+}
+
+const result = await response.json();
+
+if (!response.ok || !result.success) {
+    throw new Error(result.error || "Submission failed");
+}
+
+form.reset(); status.textContent = "Thank you! Your photo has been submitted and is waiting for approval.";
       } catch(error) { status.textContent = "Upload failed: " + error.message; }
       finally { submit.disabled = false; }
     });
