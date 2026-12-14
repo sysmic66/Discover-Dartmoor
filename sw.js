@@ -1,4 +1,4 @@
-const CACHE_NAME = "discover-dartmoor-v82";
+const CACHE_NAME = "discover-dartmoor-v83";
 const FILES_TO_CACHE = [
   "./offline-map.svg","./lydford-railway-path-map.svg","./shipley-bridge-avon-dam-map.svg",
   "./burrator-arboretum-map.svg","./okehampton-military-ring-road-map.svg","./haytor-audio-offline-map.svg",
@@ -28,12 +28,11 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if(event.request.method!=="GET") return;
   const url=new URL(event.request.url);
-  if(url.hostname==="tile.openstreetmap.org"||url.hostname.endsWith("opentopomap.org")||url.hostname==="server.arcgisonline.com") return;
+  if(url.origin!==self.location.origin) return;
   if(event.request.mode==="navigate"){
     event.respondWith((async()=>{
-      const cached=await caches.match(event.request);
-      if(cached) return cached;
-      try{return await fetch(event.request);}catch(e){
+      try{return await fetch(event.request);catch(e){
+        const cached=await caches.match(event.request); if(cached)return cached;
         if(url.pathname.endsWith("/bellever-tor-audio-map.html")) {
           const map=await caches.match("./bellever-tor-audio-map.html?v=20261213i");
           if(map) return map;
